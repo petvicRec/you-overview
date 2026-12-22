@@ -27,8 +27,20 @@ const STATUS = {
     {
       name: "Today",
       summary: "Opens first. One day at a glance: what is on, how the goals are going, how much you moved, and one tap for how it was.",
-      pictures: ["today"],
+      pictures: ["add", "voice", "today"],
       features: [
+        {
+          name: "Add anything in one line",
+          about: "Write “Dinner Friday 19:30” or “Gym 4 times a week”. The app shows what it understood, and you save it.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "not tested" },
+        },
+        {
+          name: "Speak instead of typing",
+          about: "Say it, and the phone writes it down by itself. Sound is never sent anywhere. English only.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: ["passed", "With a computer voice. Downloading English on a phone without it was not tested."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
+        },
         {
           name: "The day's schedule",
           about: "What is on now and later today. What is over is folded into one line.",
@@ -450,6 +462,8 @@ const STATUS = {
 
   // What the pictures show, for people who cannot see them.
   pictures: {
+    add: "Adding: one line, and what the app understood of it",
+    voice: "Speaking: the words appear in the line while you talk",
     today: "Today: the day's schedule and goals",
     goals: "Goals: progress of four goals this week",
     goal: "One goal: weeks in a row, the last 12 weeks and every day",
@@ -461,13 +475,13 @@ const STATUS = {
     movement: "Movement: steps of the last 7 days and places",
     phone: "Phone: screen time and the most used apps",
     checkins: "Check-ins: three questions, each with its own time",
-    checkin: "One check-in: the question, how to answer, when and on which days",
+    checkin: "One check-in: the question, when to ask it, how to answer and on which days",
     popup: "A check-in as it pops up, with five moods to tap",
     settings: "Settings: a switch for each kind of tracking",
   },
 
   // The pictures at the top.
-  shelf: ["today", "goal", "week", "popup", "world"],
+  shelf: ["today", "add", "goal", "week", "world"],
 
   roadmap: {
     now: [
@@ -498,7 +512,7 @@ const STATUS = {
     { name: "Share a picture of your map", why: "The world map as an image, made on the phone.", area: "World", size: "small" },
     { name: "Cities and regions", why: "Finer than countries, for places you go often.", area: "World", size: "large" },
     { name: "Goals not to exceed", why: "Such as at most two takeaways a week.", area: "Goals", size: "small" },
-    { name: "Speak your entry", why: "Talk for a minute, and it is written down on the phone itself.", area: "Diary", size: "medium" },
+    { name: "Talk with the app", why: "“How was my week?” answered by the AI built into recent phones, without sending anything anywhere.", area: "Today", size: "large" },
     { name: "Bedtime, estimated", why: "The last and first use of the phone show roughly when you slept.", area: "Phone use", size: "small" },
     { name: "Quiet hours", why: "A reminder to put the phone away in the evening.", area: "Phone use", size: "small" },
     { name: "Usual days", why: "How long you spend at work, on the way and at home in a normal week.", area: "Movement", size: "medium" },
@@ -508,6 +522,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-22", text: "Add anything by writing or saying one line. Shorter forms, with the keyboard ready." },
     { date: "2026-12-22", text: "Your own check-ins: any question, at a random or set time, answered in the notification." },
     { date: "2026-12-22", text: "Clearer screens: named buttons, times picked on a clock, and less to look at." },
     { date: "2026-12-22", text: "This page shows what is missing, a roadmap, ideas and pictures." },
