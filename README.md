@@ -4,7 +4,8 @@ A page that shows what the app can do, what has been tested and what is planned.
 
 ## Update it
 
-1. Edit `status.js`: change states and test results, add a line to `changes`, and set `updated` to today.
+1. Edit `status.js`: change states and test results, move what is done off the `roadmap`, add a line to `changes`, and
+   set `updated` to today. New pictures go in `pictures/` as WebP, 640 wide, and show made-up data only.
 2. Reload the page. All figures are worked out from `status.js`. A red box at the top names anything misspelled.
 
 There is no build step. The data is a script rather than JSON because browsers do not let a page opened from disk
@@ -12,11 +13,14 @@ read a JSON file.
 
 ## What the words mean
 
+**Complete** is the number of `built` features divided by all of them. `ideas` are not counted.
+
 | State | Meaning |
 |---|---|
 | `built` | Finished and in the app |
 | `building` | Being worked on, or in the app but not finished |
-| `planned` | Not started, or only an idea |
+| `planned` | Agreed, but not started |
+| `missing` | A gap: people would expect it, but nobody has decided on it yet |
 
 | Test result | Meaning |
 |---|---|

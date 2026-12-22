@@ -10,227 +10,295 @@
 <link rel="icon" href="data:,">
 <style>
   :root {
-    --background: #08090B; --surface: #101215; --raised: #171A1E; --line: #23272D;
-    --text: #F4F5F7; --muted: #A0A7B0; --faint: #7A828C;
+    --background: #08090B; --surface: #101215; --raised: #171A1E; --line: #23272D; --edge: #353B43;
+    --text: #F4F5F7; --muted: #A0A7B0; --faint: #7F8791;
     --blue: #7AA7FF; --amber: #E3B567; --red: #F08A80;
-    --kinds: 30px 54px 40px 42px;
+    --side: 236px;
   }
   * { box-sizing: border-box; margin: 0; }
-  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     background: var(--background); color: var(--text);
-    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 1264px; margin: 0 auto; padding: 40px 32px 64px; }
   ul, ol { list-style: none; padding: 0; }
-  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  svg { display: block; flex: none; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+  svg, img { display: block; flex: none; }
   [hidden] { display: none !important; }
   .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-  h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
-  h2 { font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
-  h3 { font-size: 15px; line-height: 1.35; font-weight: 600; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+  h1 { font-size: 32px; letter-spacing: -.028em; }
+  h2 { font-size: 22px; letter-spacing: -.022em; }
+  h3 { font-size: 14px; letter-spacing: -.005em; }
   .muted { color: var(--muted); }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
 
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; }
-  header p { color: var(--muted); max-width: 68ch; margin-top: 8px; }
-  .updated { font-size: 13px; }
-  .updated strong { display: block; color: var(--text); font-weight: 500; font-size: 14px; }
+  /* Navigation */
+  .side { position: fixed; inset: 0 auto 0 0; width: var(--side); border-right: 1px solid var(--line); padding: 28px 12px 20px; display: flex; flex-direction: column; overflow-y: auto; }
+  .side .brand { padding: 0 12px 22px; }
+  .side .brand b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
+  .side .brand span { color: var(--faint); font-size: 12px; }
+  .side a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: 8px; color: var(--muted); }
+  .side a:hover { color: var(--text); }
+  .side a[aria-current] { color: var(--text); background: var(--raised); }
+  .side a span { color: var(--faint); font-size: 12px; }
+  .side .group { color: var(--faint); font-size: 12px; padding: 18px 12px 6px; }
+  main { margin-left: var(--side); padding: 44px 48px 80px; }
+  main > * { max-width: 1160px; margin-left: auto; margin-right: auto; }
+  main section.part { padding-top: 72px; }
+  .part > .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; margin-bottom: 20px; }
+  .part > .head p { color: var(--muted); max-width: 62ch; margin-top: 4px; }
 
-  #problems { border-color: var(--red); padding: 16px 20px; margin-bottom: 20px; }
+  #problems { border-color: var(--red); padding: 16px 20px; margin-bottom: 24px; }
   #problems ul { margin-top: 6px; color: var(--muted); }
 
-  /* Scores */
-  .scores { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 16px; }
-  .score { padding: 22px 24px; }
-  .score h2 { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-  .figure { display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; margin: 6px 0 20px; }
-  .figure b { font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: -.035em; }
-  .bar { display: flex; gap: 2px; height: 8px; }
+  /* Overview */
+  .top p { color: var(--muted); max-width: 60ch; margin-top: 8px; font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; }
+  .stats li { padding: 18px 20px 20px; border-left: 1px solid var(--line); }
+  .stats li:first-child { border-left: 0; }
+  .stats b { display: block; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 6px 0 4px; }
+  .stats small { font-size: 13px; color: var(--muted); }
+  .shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 16px; padding: 32px 32px 0; overflow: hidden; height: 400px; }
+
+  .phone { display: block; width: 100%; border-radius: 22px; border: 1px solid var(--edge); padding: 4px; background: #000; transition: border-color .15s; }
+  .phone:hover { border-color: var(--faint); }
+  .phone:focus-visible { border-radius: 22px; }
+  .phone img { width: 100%; height: auto; border-radius: 17px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; font-weight: 400; border-top: 1px solid var(--line); padding: 11px 0; }
+  thead th { border-top: 0; color: var(--faint); font-size: 12px; padding: 14px 0 9px; }
+  tr > :first-child { padding-left: 20px; }
+  tr > :last-child { padding-right: 20px; }
+  .number { text-align: right; white-space: nowrap; }
+  .areas { margin-top: 16px; }
+  .areas td, .areas tbody th { padding-right: 20px; }
+  .areas tbody tr { cursor: pointer; }
+  .areas tbody tr:hover { background: var(--raised); }
+  .areas tbody tr:last-child:hover > :first-child { border-bottom-left-radius: 13px; }
+  .areas tbody tr:last-child:hover > :last-child { border-bottom-right-radius: 13px; }
+  .areas tbody th a { font-weight: 500; }
+  .areas .track { width: 30%; }
+  .areas .number { width: 9%; }
+  .areas .gap { color: var(--muted); width: 27%; padding-left: 28px; }
+  .areas thead th { padding-right: 20px; }
+  .areas thead .gap { color: var(--faint); }
+  .how { color: var(--faint); font-size: 13px; margin-top: 14px; max-width: 96ch; }
+
+  .bar { display: flex; gap: 2px; height: 6px; }
   .bar i { min-width: 3px; border-radius: 2px; }
   .bar .good { background: var(--blue); }
   .bar .some { background: repeating-linear-gradient(115deg, var(--amber) 0 3px, #8A713F 3px 5px); }
-  .bar .none { background: transparent; border: 1px solid #59616B; }
-  .legend { margin-top: 18px; }
-  .legend li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
-  .legend li:last-child { padding-bottom: 0; }
-  .legend .count { margin-left: auto; font-weight: 500; }
+  .bar .none { background: #2B3037; }
 
-  .kinds { width: 100%; border-collapse: collapse; }
-  .kinds th, .kinds td { padding: 9px 0; border-top: 1px solid var(--line); font-weight: 400; text-align: right; white-space: nowrap; }
-  .kinds thead td { border-top: 0; }
-  .kinds thead th { border-top: 0; padding-top: 0; color: var(--muted); font-size: 12px; vertical-align: bottom; }
-  .kinds thead span { display: inline-flex; align-items: center; gap: 6px; }
-  .kinds tr > :first-child { text-align: left; }
-  .kinds tbody tr:last-child > * { padding-bottom: 0; }
-  .kinds .track { width: 36%; padding: 9px 12px 9px 20px; }
-  .kinds td { padding-left: 14px; }
-  .how { color: var(--muted); font-size: 13px; padding: 14px 24px; margin-top: 16px; }
-  .how b { color: var(--text); font-weight: 500; }
-
-  /* Filters */
-  .features { margin-top: 44px; }
-  .title { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
-  .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; margin: 16px 0 14px; }
-  .filters fieldset { border: 0; padding: 0; min-width: 0; }
-  .filters legend, .filters label { display: block; padding: 0; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .choices { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
-  .choices button { min-height: 34px; padding: 0 13px; border-radius: 7px; color: var(--muted); white-space: nowrap; }
-  .choices button:hover { color: var(--text); }
-  .choices button[aria-pressed="true"] { background: var(--text); color: var(--background); font-weight: 500; }
-  select, .plain {
-    font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    height: 42px; padding: 0 14px;
-  }
-  select {
-    appearance: none; padding-right: 36px; background-repeat: no-repeat; background-position: right 13px center;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23A0A7B0' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");
-  }
-  select:hover, .plain:hover { border-color: #3A4048; }
-  .filters .plain { margin-left: auto; }
-  .hint { font-size: 13px; margin-bottom: 14px; }
-  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 12px; margin-bottom: 16px; }
-  .key li { display: flex; align-items: center; gap: 7px; }
-  .key .gap { border-left: 1px solid var(--line); padding-left: 18px; }
-  .empty { padding: 28px 24px; color: var(--muted); }
-
-  /* Map */
-  .map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .area { padding: 16px 0 6px; }
-  .area > header, .area .heads { padding: 0 18px; margin: 0; }
-  .area > header { display: block; }
-  .area > header p { margin-top: 2px; font-size: 13px; }
-  .heads { display: grid; grid-template-columns: 1fr var(--kinds); font-size: 11px; color: var(--faint); text-align: center; padding-top: 10px !important; padding-bottom: 6px !important; }
-  .heads span:first-child { text-align: left; }
-  .heads[hidden] + ul { margin-top: 12px; }
-  .feature { border-top: 1px solid var(--line); }
-  .feature > button { display: grid; grid-template-columns: 14px 1fr var(--kinds); align-items: center; width: 100%; min-height: 40px; padding: 7px 18px; text-align: left; }
-  .feature > button:hover { background: var(--raised); }
-  .feature > button:focus-visible { outline-offset: -2px; }
-  .feature > button > svg { justify-self: center; }
-  .feature > button > svg:first-child { justify-self: start; }
-  .feature .name { padding: 0 8px 0 10px; line-height: 1.3; }
-  .feature .none-yet { grid-column: 3 / -1; text-align: right; color: var(--faint); font-size: 12px; }
-  .detail { padding: 0 18px 14px 42px; font-size: 13px; }
-  .detail p { color: var(--muted); }
-  .detail dl { margin-top: 10px; display: grid; gap: 7px; }
-  .detail dl div { display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
-  .detail dt { color: var(--muted); }
+  /* Areas */
+  .meter { width: 236px; }
+  .meter p { display: flex; justify-content: space-between; margin: 0 0 8px !important; color: var(--muted); font-size: 13px; }
+  .meter b { color: var(--text); font-weight: 600; }
+  .area { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .area.plain { grid-template-columns: minmax(0, 1fr); }
+  .view { position: sticky; top: 24px; }
+  .switch { display: flex; gap: 4px; margin-top: 12px; justify-content: center; }
+  .switch button { padding: 4px 11px; font-size: 12px; border-radius: 7px; color: var(--muted); }
+  .switch button:hover { color: var(--text); }
+  .switch button[aria-pressed="true"] { background: var(--raised); color: var(--text); }
+  .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .list > header { display: flex; justify-content: space-between; padding: 14px 18px 12px; }
+  .list > header span { color: var(--faint); }
+  .list li { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 0 11px; align-items: center; width: 100%; padding: 10px 18px; min-height: 42px; }
+  button.row:hover { background: var(--raised); }
+  button.row:focus-visible { outline-offset: -2px; }
+  .list li:last-child .row:hover { border-radius: 0 0 13px 13px; }
+  .row .why { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
+  .row.tall { align-items: start; padding: 11px 18px 12px; }
+  .row.tall > svg { margin-top: 3px; }
+  .row .side-note { color: var(--faint); font-size: 12px; white-space: nowrap; }
+  .chevron { transition: transform .15s; }
+  [aria-expanded="true"] .chevron { transform: rotate(90deg); }
+  .detail { padding: 0 18px 14px 45px; font-size: 13px; color: var(--muted); }
+  .detail dl { margin-top: 10px; display: grid; gap: 6px; }
+  .detail dl div { display: grid; grid-template-columns: 16px 112px minmax(0, 1fr); gap: 9px; align-items: start; }
+  .detail dl svg { margin-top: 2px; }
+  .detail dd { color: var(--text); }
   .detail dd span { display: block; color: var(--muted); }
 
-  /* Lists */
-  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; align-items: start; }
-  .notes .card { padding: 18px 20px 8px; }
-  .notes h2 { font-size: 15px; margin-bottom: 12px; }
-  .notes li, .notes .day { border-top: 1px solid var(--line); padding: 10px 0; }
-  .notes .day { color: var(--muted); font-size: 13px; }
-  .notes .day + ul li:first-child { border-top: 0; padding-top: 0; }
-  .notes > div > .card + .card { margin-top: 16px; }
+  .tag { display: inline-block; font-size: 12px; line-height: 20px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); white-space: nowrap; }
+  .tag.strong { color: var(--text); border-color: var(--edge); }
 
-  @media (max-width: 1100px) {
-    .map, .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .scores { grid-template-columns: minmax(0, 1fr); }
+  /* Testing */
+  .kinds { margin-bottom: 16px; }
+  .kinds .track { width: 38%; padding-right: 20px; }
+  .kinds .number { width: 14%; }
+  .kinds thead span { display: inline-flex; align-items: center; gap: 6px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 28px 0 14px; }
+  .filters .shown { margin-left: auto; }
+  .choices { display: inline-flex; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .choices button { min-height: 30px; padding: 0 12px; border-radius: 7px; color: var(--muted); white-space: nowrap; }
+  .choices button:hover { color: var(--text); }
+  .choices button[aria-pressed="true"] { background: var(--text); color: var(--background); font-weight: 500; }
+  select {
+    font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; height: 38px;
+    appearance: none; padding: 0 34px 0 13px; background-repeat: no-repeat; background-position: right 12px center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23A0A7B0' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");
   }
-  @media (max-width: 720px) {
-    main { padding: 28px 16px 48px; }
-    h1 { font-size: 24px; }
-    .map, .notes { grid-template-columns: minmax(0, 1fr); }
-    .score { padding: 18px; }
-    .figure b { font-size: 42px; }
-    .how { padding: 14px 18px; }
-    .features, .notes { margin-top: 36px; }
-    .filters { gap: 14px; }
-    .filters fieldset, .filters .pick, .filters .plain { width: 100%; }
-    .choices { display: flex; }
-    .choices button { flex: 1 1 auto; padding: 0 6px; min-height: 40px; }
-    select { width: 100%; height: 46px; font-size: 16px; }
-    .filters .plain { height: 46px; }
-    .key .gap { border: 0; padding: 0; }
-    .area > header, .area .heads { padding-left: 16px; padding-right: 16px; }
-    .feature > button { min-height: 46px; padding-left: 16px; padding-right: 16px; }
-    .kinds .track { display: none; }
-    .kinds thead th { white-space: normal; }
+  select:hover { border-color: var(--edge); }
+  .matrix td, .matrix tbody th { padding-top: 8px; padding-bottom: 8px; }
+  .matrix .check { width: 13%; }
+  .matrix .check svg { margin: 0 auto; }
+  .matrix thead .check { text-align: center; }
+  .matrix .where { color: var(--faint); width: 20%; }
+  .empty { padding: 26px 20px; color: var(--muted); }
+
+  /* Roadmap and ideas */
+  .thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .lane > header { display: flex; justify-content: space-between; padding: 14px 18px 12px; }
+  .lane > header span { color: var(--faint); }
+  .lane li { border-top: 1px solid var(--line); padding: 12px 18px 14px; }
+  .lane li p, .idea p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .lane li b, .idea b { font-weight: 500; }
+  .idea { padding: 16px 18px; display: flex; flex-direction: column; min-height: 142px; }
+  .idea footer { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px; }
+  .thirds.even { align-items: stretch; }
+  .log li { border-top: 1px solid var(--line); padding: 10px 18px; }
+  .log h3 { padding: 14px 18px 12px; }
+  .log .day { border-top: 1px solid var(--line); padding: 10px 18px 0; color: var(--faint); font-size: 12px; }
+  .log .day + ul li:first-child { border-top: 0; padding-top: 4px; }
+
+  dialog { margin: auto; padding: 0; border: 0; background: none; max-width: none; max-height: none; }
+  dialog::backdrop { background: rgb(4 5 6 / .86); }
+  dialog .phone { width: auto; border-radius: 34px; padding: 6px; cursor: zoom-out; }
+  dialog .phone img { height: min(86vh, 1000px); width: auto; border-radius: 27px; }
+
+  @media (max-width: 1240px) {
+    .columns { grid-template-columns: minmax(0, 1fr); }
+    .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .shelf > :nth-child(5) { display: none; }
+  }
+  @media (max-width: 960px) {
+    html { scroll-padding-top: 68px; }
+    .side { position: sticky; top: 0; z-index: 2; inset: auto; width: auto; flex-direction: row; background: var(--background); border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 12px; overflow-x: auto; scrollbar-width: none; }
+    .side { top: 0; }
+    .side .brand, .side .group, .side a span { display: none; }
+    .side a { min-height: 36px; white-space: nowrap; }
+    main { margin-left: 0; padding: 32px 24px 64px; }
+    .thirds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    main section.part { padding-top: 56px; }
+  }
+  @media (max-width: 680px) {
+    main { padding: 24px 16px 48px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 20px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats li { padding: 14px 16px 16px; }
+    .stats li:nth-child(odd) { border-left: 0; }
+    .stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .stats b { font-size: 29px; }
+    .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 20px 20px 0; height: 300px; }
+    .shelf > :nth-child(n + 3) { display: none; }
+    .areas .track, .areas .gap, .kinds .track, .matrix .where { display: none; }
+    .area { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .view { position: static; width: 220px; margin: 0 auto; }
+    .meter { width: 100%; }
+    .thirds { grid-template-columns: minmax(0, 1fr); }
+    .idea { min-height: 0; }
+    tr > :first-child { padding-left: 16px; }
+    tr > :last-child { padding-right: 16px; }
     .kinds thead span { flex-direction: column; align-items: flex-end; gap: 4px; }
-    .kinds td { padding-left: 6px; }
+    .kinds .number { width: 21%; }
+    .matrix .check { width: 15%; font-size: 11px; }
+    .choices button { min-height: 38px; padding: 0 10px; }
+    select { height: 44px; font-size: 16px; }
+    .filters .shown { margin-left: 0; width: 100%; }
+    .row { min-height: 46px; }
   }
-  @media (forced-colors: active) {
-    .bar i { border: 1px solid CanvasText; }
-    .choices button[aria-pressed="true"] { outline: 2px solid Highlight; }
-  }
+  @media (forced-colors: active) { .bar i { border: 1px solid CanvasText; } }
+  @media print { .side { display: none; } main { margin: 0; } }
 </style>
 </head>
 <body>
+<nav class="side" aria-label="Sections">
+  <div class="brand"><b id="app">You</b><span id="updated"></span></div>
+  <a href="#overview">Overview</a>
+  <p class="group">The app</p>
+  <div id="area-links" style="display: contents"></div>
+  <p class="group">The project</p>
+  <a href="#testing">Testing</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#ideas">Ideas <span id="idea-count"></span></a>
+  <a href="#log">Log</a>
+</nav>
+
 <main>
-  <header>
-    <div><h1 id="heading">Project overview</h1><p id="about"></p></div>
-    <p class="updated">Last updated <strong id="updated"></strong></p>
-  </header>
   <noscript><p class="card empty">This page needs JavaScript to read its data.</p></noscript>
   <section id="problems" class="card" role="alert" hidden></section>
-
   <div id="content" hidden>
-    <div class="scores">
-      <section class="card score" aria-labelledby="built-title">
-        <h2 id="built-title">Built</h2>
-        <p class="figure"><b id="built-percent"></b><span class="muted" id="built-text"></span></p>
-        <div class="bar" id="built-bar" aria-hidden="true"></div>
-        <ul class="legend" id="built-legend"></ul>
-      </section>
-      <section class="card score" aria-labelledby="tested-title">
-        <h2 id="tested-title">Tested</h2>
-        <p class="figure"><b id="tested-percent"></b><span class="muted" id="tested-text"></span></p>
-        <table class="kinds">
-          <thead><tr id="kinds-head"></tr></thead>
-          <tbody id="kinds"></tbody>
-        </table>
-      </section>
-    </div>
-    <p class="card how" id="how"></p>
-
-    <section class="features" aria-labelledby="map-title">
-      <div class="title"><h2 id="map-title">Map of the app</h2><p class="muted" id="shown" role="status"></p></div>
-      <div class="filters">
-        <fieldset><legend>State</legend><div class="choices" id="by-state"></div></fieldset>
-        <div class="pick"><label for="by-kind">Tested with</label><select id="by-kind"></select></div>
-        <fieldset><legend>Test result</legend><div class="choices" id="by-result"></div></fieldset>
-        <button type="button" class="plain" id="details" aria-pressed="false">Show details</button>
-      </div>
-      <p class="muted hint" id="hint" hidden></p>
-      <ul class="key" id="key" aria-label="What the signs mean"></ul>
-      <div class="map" id="map"></div>
-      <p class="card empty" id="nothing" hidden>No feature matches these filters.</p>
+    <section id="overview" class="top">
+      <h1>Project overview</h1>
+      <p id="about"></p>
+      <ul class="card stats" id="stats"></ul>
+      <div class="card shelf" id="shelf"></div>
+      <div class="card areas"><table>
+        <thead><tr><th scope="col">Area</th><td class="track" style="border: 0"></td><th scope="col" class="number">Complete</th><th scope="col" class="number">Built</th><th scope="col" class="number">Open</th><th scope="col" class="gap">Comes next</th></tr></thead>
+        <tbody id="areas"></tbody>
+      </table></div>
+      <p class="how" id="how"></p>
     </section>
 
-    <div class="notes">
-      <section class="card"><h2>Recent changes</h2><div id="changes"></div></section>
-      <section class="card"><h2>Known limits</h2><ul id="limits"></ul></section>
-      <div>
-        <section class="card"><h2>Open questions</h2><ul id="questions"></ul></section>
-        <section class="card" id="decided-card"><h2>Decided against for now</h2><ul id="decided"></ul></section>
+    <div id="parts"></div>
+
+    <section class="part" id="testing">
+      <div class="head"><div><h2>Testing</h2><p id="testing-text"></p></div></div>
+      <div class="card kinds"><table><thead><tr id="kinds-head"></tr></thead><tbody id="kinds"></tbody></table></div>
+      <div class="filters">
+        <select id="by-area" aria-label="Area"></select>
+        <select id="by-kind" aria-label="Tested with"></select>
+        <div class="choices" id="by-result" role="group" aria-label="Test result"></div>
+        <span class="muted shown" id="shown" role="status"></span>
       </div>
-    </div>
+      <div class="card matrix"><table>
+        <thead><tr id="matrix-head"></tr></thead><tbody id="matrix"></tbody>
+      </table><p class="empty" id="nothing" hidden>No feature matches these filters.</p></div>
+    </section>
+
+    <section class="part" id="roadmap">
+      <div class="head"><div><h2>Roadmap</h2><p>What is being worked on, what should follow, and what can wait.</p></div></div>
+      <div class="thirds" id="lanes"></div>
+    </section>
+
+    <section class="part" id="ideas">
+      <div class="head"><div><h2>Ideas</h2><p>Things the app could do one day. None is decided, and none counts as missing.</p></div>
+        <div class="choices" id="by-size" role="group" aria-label="Amount of work"></div></div>
+      <div class="thirds even" id="pool"></div>
+    </section>
+
+    <section class="part" id="log">
+      <div class="head"><div><h2>Log</h2></div></div>
+      <div class="thirds log">
+        <div class="card"><h3>Recent changes</h3><div id="changes"></div></div>
+        <div class="card"><h3>Known limits</h3><ul id="limits"></ul></div>
+        <div class="card"><h3>Open questions</h3><ul id="questions"></ul><h3 style="border-top: 1px solid var(--line)">Decided against for now</h3><ul id="decided"></ul></div>
+      </div>
+    </section>
   </div>
 </main>
+<dialog id="large" aria-label="Picture"><button type="button" class="phone"><img alt=""></button></dialog>
 
 <script src="status.js"></script>
 <script>
 "use strict";
-const STATES = { built: "Built", building: "Being built", planned: "Planned" };
+const STATES = { built: "Built", building: "Being built", planned: "Planned", missing: "Missing" };
 const KINDS = { unit: "Unit tests", emulator: "Android emulator", phone: "Real phone", iphone: "iPhone" };
 const SHORT = { unit: "Unit", emulator: "Emulator", phone: "Phone", iphone: "iPhone" };
 const RESULTS = { "passed": "Passed", "partly": "Partly", "not tested": "Not tested" };
-/** What a result means when all kinds of test are taken together. */
-const TOGETHER = {
-  "passed": "Passed in at least one of the four ways of testing.",
-  "partly": "Not passed anywhere yet, but partly checked in at least one way.",
-  "not tested": "Not checked in any way so far. To see what is missing on, say, a real phone, choose it under “Tested with”.",
-};
+const SIZES = { small: "Small", medium: "Medium", large: "Large" };
 const NONE = "not applicable";
-const LOOK = { built: "good", building: "some", planned: "none", "passed": "good", "partly": "some", "not tested": "none" };
+const LOOK = { built: "good", building: "some", planned: "none", missing: "none", "passed": "good", "partly": "some", "not tested": "none" };
 
 const $ = id => document.getElementById(id);
 
@@ -245,19 +313,17 @@ function make(tag, attributes = {}, ...children) {
 /** Squares stand for a feature's state and circles for a test result. Each has its own shape, not only a colour. */
 function sign(name) {
   const box = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  const size = name in STATES ? 14 : 16;
-  box.setAttribute("viewBox", "0 0 16 16");
-  box.setAttribute("width", size);
-  box.setAttribute("height", size);
-  box.setAttribute("aria-hidden", "true");
+  for (const [key, value] of Object.entries({ viewBox: "0 0 16 16", width: 15, height: 15, "aria-hidden": "true" })) box.setAttribute(key, value);
   box.innerHTML = {
-    "built": '<rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#7AA7FF"/>',
-    "building": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2.5" fill="none" stroke="#E3B567" stroke-width="1.5"/><path d="M2.25 8h11.5v3.25a2.5 2.5 0 0 1-2.5 2.5h-6.5a2.5 2.5 0 0 1-2.5-2.5z" fill="#E3B567"/>',
-    "planned": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2.5" fill="none" stroke="#7A828C" stroke-width="1.5" stroke-dasharray="2.5 2.2"/>',
+    "built": '<rect x="1.5" y="1.5" width="13" height="13" rx="3.5" fill="#7AA7FF"/><path d="m4.9 8.3 2.1 2.1 4.1-4.5" fill="none" stroke="#08090B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "building": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" fill="none" stroke="#E3B567" stroke-width="1.5"/><path d="M2.25 8h11.5v2.75a3 3 0 0 1-3 3h-5.5a3 3 0 0 1-3-3z" fill="#E3B567"/>',
+    "planned": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" fill="none" stroke="#A0A7B0" stroke-width="1.5"/>',
+    "missing": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" fill="none" stroke="#7F8791" stroke-width="1.5" stroke-dasharray="2.5 2.2"/>',
     "passed": '<circle cx="8" cy="8" r="7" fill="#7AA7FF"/><path d="m4.9 8.3 2.1 2.1 4.1-4.5" fill="none" stroke="#08090B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     "partly": '<circle cx="8" cy="8" r="6.25" fill="none" stroke="#E3B567" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="#E3B567"/>',
-    "not tested": '<circle cx="8" cy="8" r="6.25" fill="none" stroke="#7A828C" stroke-width="1.5"/>',
-    [NONE]: '<path d="M5.5 8h5" stroke="#7A828C" stroke-width="1.5" stroke-linecap="round"/>',
+    "not tested": '<circle cx="8" cy="8" r="6.25" fill="none" stroke="#7F8791" stroke-width="1.5"/>',
+    [NONE]: '<path d="M5.5 8h5" stroke="#7F8791" stroke-width="1.5" stroke-linecap="round"/>',
+    "open": '<path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="#7F8791" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
   }[name];
   return box;
 }
@@ -269,202 +335,270 @@ const dateText = date => {
 const count = (list, test) => list.reduce((sum, item) => sum + (test(item) ? 1 : 0), 0);
 /** Rounded down, so that 100% always means everything. */
 const percent = (part, whole) => (whole ? Math.floor(part / whole * 100) : 0) + "%";
+const slug = name => "area-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const isBuilt = feature => feature.state === "built";
+/** Whether there is something to test. */
+const isThere = feature => feature.state === "built" || feature.state === "building";
 
 /** Checks the data. Anything missing or misspelled counts as not tested, and is reported at the top of the page. */
 function read(data) {
   const problems = [];
-  const features = [];
-  for (const area of data.areas ?? []) for (const raw of area.features ?? []) {
+  const areas = (data.areas ?? []).map(area => ({ ...area, features: (area.features ?? []).map(raw => {
     const where = `${area.name}, ${raw.name ?? "a feature without a name"}`;
     let state = raw.state;
-    if (!Object.hasOwn(STATES, state)) { problems.push(`${where}: unknown state "${state}". Shown as planned.`); state = "planned"; }
+    if (!Object.hasOwn(STATES, state)) { problems.push(`${where}: unknown state "${state}". Shown as missing.`); state = "missing"; }
+    if (raw.size && !Object.hasOwn(SIZES, raw.size)) problems.push(`${where}: unknown size "${raw.size}".`);
     for (const kind of Object.keys(raw.tests ?? {})) if (!Object.hasOwn(KINDS, kind)) problems.push(`${where}: unknown kind of test "${kind}".`);
     const tests = {};
     for (const kind of Object.keys(KINDS)) {
       const given = raw.tests?.[kind];
       let [result, note] = Array.isArray(given) ? given : [given];
-      result ??= state === "planned" ? NONE : "not tested";
+      // What is still being built is only tested once it says so.
+      result ??= state === "built" ? "not tested" : NONE;
       if (!Object.hasOwn(RESULTS, result) && result !== NONE) { problems.push(`${where}: unknown result "${result}". Counted as not tested.`); result = "not tested"; }
-      // A plan cannot have been tested.
-      if (state === "planned" && result !== NONE) { problems.push(`${where}: is planned, so its tests are not counted.`); result = NONE; }
+      if (!isThere({ state }) && result !== NONE) { problems.push(`${where}: does not exist yet, so its tests are not counted.`); result = NONE; }
       tests[kind] = { result, note };
     }
-    features.push({ name: raw.name ?? "", about: raw.about ?? "", area: area.name, state, tests });
-  }
-  return { features, problems };
-}
-
-/** The best result a feature has so far, over all kinds of test or for one. Null when there is nothing to test. */
-function resultOf(feature, kind) {
-  if (kind !== "any") return feature.tests[kind].result === NONE ? null : feature.tests[kind].result;
-  const results = Object.values(feature.tests).map(test => test.result);
-  return Object.keys(RESULTS).find(result => results.includes(result)) ?? null;
+    return { name: raw.name ?? "", about: raw.about ?? "", area: area.name, size: raw.size, state, tests };
+  }) }));
+  for (const picture of new Set(areas.flatMap(area => area.pictures ?? []))) if (!data.pictures?.[picture]) problems.push(`The picture "${picture}" has no description.`);
+  return { areas, problems };
 }
 
 function bar(amounts) {
-  return amounts.filter(([, amount]) => amount > 0).map(([name, amount]) => {
+  const box = make("div", { class: "bar", "aria-hidden": "true" });
+  for (const [name, amount] of amounts) if (amount > 0) {
     const part = make("i", { class: LOOK[name] });
     part.style.flex = `${amount} 1 0`;
-    return part;
+    box.append(part);
+  }
+  return box;
+}
+/** Planned and missing look the same here: neither is there yet. */
+const progress = features => bar([["built", count(features, isBuilt)], ["building", count(features, f => f.state === "building")], ["missing", count(features, f => !isThere(f))]]);
+
+function phone(name, lazy = true) {
+  const text = STATUS.pictures?.[name] ?? "";
+  const button = make("button", { type: "button", class: "phone", "aria-label": `${text}. Show larger` },
+    make("img", { src: `pictures/${name}.webp`, alt: "", width: 640, height: 1440, ...(lazy ? { loading: "lazy" } : {}) }));
+  button.addEventListener("click", () => {
+    const image = $("large").querySelector("img");
+    image.src = `pictures/${name}.webp`;
+    image.alt = text;
+    $("large").showModal();
   });
+  return button;
 }
 
-function showScores(features) {
-  const states = Object.keys(STATES).map(state => [state, count(features, f => f.state === state)]);
-  const built = states[0][1];
-  $("built-percent").textContent = percent(built, features.length);
-  $("built-text").textContent = `${built} of ${features.length} features are finished`;
-  $("built-bar").append(...bar(states));
-  $("built-legend").append(...states.map(([state, amount]) => make("li", {}, sign(state), STATES[state], make("span", { class: "count" }, String(amount)))));
+/** Buttons of which one is chosen. */
+function choices(box, options, onChoose) {
+  const buttons = Object.entries(options).map(([value, label], index) => {
+    const button = make("button", { type: "button", "aria-pressed": String(index === 0) }, label);
+    button.addEventListener("click", () => {
+      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+      onChoose(value);
+    });
+    return button;
+  });
+  box.append(...buttons);
+  return box;
+}
 
-  const checks = kind => features.map(f => f.tests[kind].result).filter(result => result !== NONE);
-  const all = Object.keys(KINDS).flatMap(checks);
-  const passed = count(all, result => result === "passed");
-  $("tested-percent").textContent = percent(passed, all.length);
-  $("tested-text").textContent = `${passed} of ${all.length} checks have passed`;
-  $("kinds-head").append(
-    make("th", { scope: "col" }, "Tested with"), make("td", { class: "track", "aria-hidden": "true" }),
-    ...Object.entries(RESULTS).map(([result, label]) => make("th", { scope: "col" }, make("span", {}, sign(result), label))),
+function showOverview(areas, features) {
+  const built = count(features, isBuilt);
+  const open = features.length - built;
+  const tested = kind => {
+    const all = features.map(f => f.tests[kind].result).filter(result => result !== NONE);
+    return [count(all, result => result === "passed"), all.length];
+  };
+  const [emulator, emulatorAll] = tested("emulator");
+  const [real, realAll] = tested("phone");
+  const stat = (label, value, text) => make("li", {}, make("span", { class: "muted" }, label), make("b", {}, value), make("small", {}, text));
+  $("stats").append(
+    stat("Complete", percent(built, features.length), `${built} of ${features.length} known features`),
+    stat("Tested on emulator", percent(emulator, emulatorAll), `${emulator} of ${emulatorAll} features`),
+    stat("Tested on phone", percent(real, realAll), real ? `${real} of ${realAll} features` : "Not started"),
+    stat("Still open", String(open), Object.entries(STATES).slice(1).map(([state, label]) => `${count(features, f => f.state === state)} ${label.toLowerCase()}`).join(", ")),
   );
+  $("shelf").append(...(STATUS.shelf ?? []).map(name => phone(name, false)));
+
+  $("areas").append(...areas.map(area => {
+    const own = count(area.features, isBuilt);
+    const next = area.features.find(f => f.state === "building") ?? area.features.find(f => f.state === "planned") ?? area.features.find(f => f.state === "missing");
+    const row = make("tr", {},
+      make("th", { scope: "row" }, make("a", { href: "#" + slug(area.name) }, area.name)),
+      make("td", { class: "track" }, progress(area.features)),
+      make("td", { class: "number" }, percent(own, area.features.length)),
+      make("td", { class: "number" }, String(own)),
+      make("td", { class: "number" }, String(area.features.length - own)),
+      make("td", { class: "gap" }, next?.name ?? "Nothing known"));
+    row.addEventListener("click", event => { if (!event.target.closest("a")) row.querySelector("a").click(); });
+    return row;
+  }));
+  $("how").textContent = `Complete is the number of built features divided by all ${features.length} known ones: built, being built, planned, and missing compared with what people expect from such an app. `
+    + "Ideas are not counted. Percentages are rounded down, and the page works them out from its data. Pictures show made-up data.";
+}
+
+function showFeature(feature) {
+  const button = make("button", { type: "button", class: "row", "aria-expanded": "false" }, sign(feature.state), make("span", {}, feature.name));
+  const arrow = sign("open");
+  arrow.classList.add("chevron");
+  button.append(arrow);
+  const list = make("dl", {}, ...Object.entries(feature.tests).filter(([, test]) => test.result !== NONE || test.note).map(([kind, { result, note }]) =>
+    make("div", {}, sign(result), make("dt", {}, KINDS[kind]), make("dd", {}, RESULTS[result] ?? "Not applicable", ...(note ? [make("span", {}, note)] : [])))));
+  const detail = make("div", { class: "detail" }, make("p", {}, feature.about), list);
+  detail.hidden = true;
+  button.addEventListener("click", () => { detail.hidden = !detail.hidden; button.setAttribute("aria-expanded", String(!detail.hidden)); });
+  return make("li", {}, button, detail);
+}
+
+function showAreas(areas) {
+  for (const area of areas) {
+    const built = area.features.filter(isBuilt);
+    const order = Object.keys(STATES);
+    const open = area.features.filter(f => !isBuilt(f)).sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
+    const share = percent(built.length, area.features.length);
+    $("area-links").append(make("a", { href: "#" + slug(area.name) }, area.name, make("span", {}, share)));
+
+    const columns = make("div", { class: "columns" });
+    if (built.length) columns.append(make("div", { class: "card list" },
+      make("header", {}, make("h3", {}, "Works today"), make("span", {}, String(built.length))),
+      make("ul", {}, ...built.map(showFeature))));
+    if (open.length) columns.append(make("div", { class: "card list" },
+      make("header", {}, make("h3", {}, "Still open"), make("span", {}, String(open.length))),
+      make("ul", {}, ...open.map(f => make("li", {}, make("div", { class: "row tall" }, sign(f.state), make("span", {}, f.name),
+        make("span", { class: "side-note" }, STATES[f.state] + (f.size ? ` · ${SIZES[f.size]}` : "")), make("span", { class: "why" }, f.about)))))));
+
+    const names = area.pictures ?? [];
+    const body = make("div", { class: names.length ? "area" : "area plain" });
+    if (names.length) {
+      const view = make("div", { class: "view" }, phone(names[0]));
+      if (names.length > 1) view.append(choices(make("div", { class: "switch", role: "group", "aria-label": "Picture" }),
+        Object.fromEntries(names.map(name => [name, name[0].toUpperCase() + name.slice(1)])), name => view.firstChild.replaceWith(phone(name))));
+      body.append(view);
+    }
+    body.append(columns);
+    $("parts").append(make("section", { class: "part", id: slug(area.name) },
+      make("div", { class: "head" },
+        make("div", {}, make("h2", {}, area.name), make("p", {}, area.summary ?? "")),
+        make("div", { class: "meter" }, make("p", {}, make("b", {}, `${share} complete`), make("span", {}, `${built.length} of ${area.features.length}`)), progress(area.features))),
+      body));
+  }
+}
+
+function showTesting(features) {
+  const there = features.filter(isThere).filter(f => Object.values(f.tests).some(test => test.result !== NONE));
+  const results = kind => there.map(f => f.tests[kind].result).filter(result => result !== NONE);
+  const all = Object.keys(KINDS).flatMap(results);
+  const passed = count(all, result => result === "passed");
+  $("testing-text").textContent = `Each feature can be checked in up to four ways. ${passed} of ${all.length} checks have passed in full, which is ${percent(passed, all.length)}.`;
+  $("kinds-head").append(make("th", { scope: "col" }, "Tested with"), make("td", { class: "track", style: "border: 0" }),
+    ...Object.entries(RESULTS).map(([result, label]) => make("th", { scope: "col", class: "number" }, make("span", {}, sign(result), label))));
   $("kinds").append(...Object.entries(KINDS).map(([kind, label]) => {
-    const amounts = Object.keys(RESULTS).map(result => [result, count(checks(kind), r => r === result)]);
-    return make("tr", {},
-      make("th", { scope: "row" }, label),
-      make("td", { class: "track", "aria-hidden": "true" }, make("div", { class: "bar" }, ...bar(amounts))),
-      ...amounts.map(([, amount]) => make("td", {}, String(amount))),
-    );
+    const amounts = Object.keys(RESULTS).map(result => [result, count(results(kind), r => r === result)]);
+    return make("tr", {}, make("th", { scope: "row" }, label), make("td", { class: "track" }, bar(amounts)), ...amounts.map(([, amount]) => make("td", { class: "number" }, String(amount))));
   }));
 
-  const present = count(features, f => f.state !== "planned");
-  $("how").append(
-    make("b", {}, "How this is worked out. "),
-    `Built is the number of finished features divided by all ${features.length} listed here, plans included. `
-    + `Tested looks at the ${present} features that are built or being built. Each could be checked in four ways, and every way that makes sense for it counts as one check. `
-    + "Only a full pass counts: “partly” does not. Percentages are rounded down. The page counts all of this from its data.",
-  );
-}
-
-function showFeature(feature, index) {
-  const planned = feature.state === "planned";
-  const id = `feature-${index}`;
-  const button = make("button", { type: "button", "aria-expanded": "false", "aria-controls": id },
-    sign(feature.state),
-    make("span", { class: "name" }, feature.name, make("span", { class: "hidden-text" }, `, ${STATES[feature.state]}.`)),
-  );
-  const detail = make("div", { class: "detail", id }, make("p", {}, feature.about));
-  detail.hidden = true;
-  if (planned) button.append(make("span", { class: "none-yet", "aria-hidden": "true" }, "Planned"));
-  else {
-    const list = make("dl", {}, make("div", {}, make("dt", {}, "State"), make("dd", {}, STATES[feature.state])));
-    const spoken = [];
-    for (const [kind, { result, note }] of Object.entries(feature.tests)) {
-      const label = RESULTS[result] ?? "Not applicable";
-      button.append(sign(result));
-      spoken.push(`${KINDS[kind]}: ${label.toLowerCase()}.`);
-      list.append(make("div", {}, make("dt", {}, KINDS[kind]), make("dd", {}, label, ...(note ? [make("span", {}, note)] : []))));
-    }
-    button.querySelector(".hidden-text").append(" " + spoken.join(" "));
-    detail.append(list);
-  }
-  const open = on => { detail.hidden = !on; button.setAttribute("aria-expanded", on); };
-  button.addEventListener("click", () => open(detail.hidden));
-  return { feature, open, row: make("li", { class: "feature" }, button, detail) };
-}
-
-function showMap(features) {
-  const rows = features.map(showFeature);
-  const areas = [...new Set(features.map(f => f.area))].map(name => {
-    const own = rows.filter(row => row.feature.area === name);
-    const parts = Object.keys(STATES).map(state => [count(own, row => row.feature.state === state), STATES[state].toLowerCase()]).filter(([amount]) => amount);
-    const heads = make("div", { class: "heads", "aria-hidden": "true" }, make("span", {}, "Feature"), ...Object.values(SHORT).map(label => make("span", {}, label)));
-    const card = make("section", { class: "card area" },
-      make("header", {}, make("h3", {}, name), make("p", {}, parts.map(part => part.join(" ")).join(", "))),
-      heads, make("ul", {}, ...own.map(row => row.row)));
-    return { card, heads, own };
+  $("matrix-head").append(make("th", { scope: "col" }, "Feature"), make("th", { scope: "col", class: "where" }, "Area"), ...Object.values(SHORT).map(label => make("th", { scope: "col", class: "check" }, label)));
+  const rows = there.map(feature => {
+    const row = make("tr", {}, make("th", { scope: "row" }, feature.name), make("td", { class: "where" }, feature.area),
+      ...Object.values(feature.tests).map(({ result, note }) => make("td", { class: "check", ...(note ? { title: note } : {}) }, sign(result), make("span", { class: "hidden-text" }, RESULTS[result] ?? "Not applicable"))));
+    return { feature, row };
   });
-  $("map").append(...areas.map(area => area.card));
+  $("matrix").append(...rows.map(row => row.row));
 
-  const chosen = { state: "all", kind: "any", result: "all" };
+  const chosen = { area: "all", kind: "emulator", result: "all" };
   function filter() {
     let shown = 0;
     for (const { feature, row } of rows) {
-      const fits = (chosen.state === "all" || feature.state === chosen.state)
-        && (chosen.kind === "any" || resultOf(feature, chosen.kind) !== null)
-        && (chosen.result === "all" || resultOf(feature, chosen.kind) === chosen.result);
+      const fits = (chosen.area === "all" || feature.area === chosen.area) && (chosen.result === "all" || feature.tests[chosen.kind].result === chosen.result);
       row.hidden = !fits;
       if (fits) shown++;
     }
-    for (const { card, heads, own } of areas) {
-      const visible = own.filter(row => !row.row.hidden);
-      card.hidden = !visible.length;
-      // Plans have no test results, so they need no headings for them.
-      heads.hidden = visible.every(row => row.feature.state === "planned");
-    }
-    $("hint").textContent = chosen.kind === "any" ? TOGETHER[chosen.result] ?? "" : "";
-    $("hint").hidden = !$("hint").textContent;
     $("nothing").hidden = shown > 0;
     $("shown").textContent = shown === rows.length ? `${shown} features` : `${shown} of ${rows.length} features`;
   }
-  function choices(id, options, key) {
-    const buttons = Object.entries({ all: "All", ...options }).map(([value, label]) => {
-      const button = make("button", { type: "button", "aria-pressed": String(value === "all") }, label);
-      button.addEventListener("click", () => {
-        chosen[key] = value;
-        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
-        filter();
-      });
-      return button;
-    });
-    $(id).append(...buttons);
-  }
-  choices("by-state", STATES, "state");
-  choices("by-result", RESULTS, "result");
-  $("by-kind").append(...Object.entries({ any: "All together", ...KINDS }).map(([value, label]) => make("option", { value }, label)));
-  $("by-kind").value = "any";
-  $("by-kind").addEventListener("change", event => { chosen.kind = event.target.value; filter(); });
-  $("details").addEventListener("click", () => {
-    const on = $("details").getAttribute("aria-pressed") !== "true";
-    $("details").setAttribute("aria-pressed", String(on));
-    $("details").textContent = on ? "Hide details" : "Show details";
-    for (const row of rows) row.open(on);
-  });
-  $("key").append(...Object.entries({ ...STATES, ...RESULTS, [NONE]: "Not applicable" }).map(([name, label]) =>
-    make("li", name === "passed" ? { class: "gap" } : {}, sign(name), label)));
+  const pick = (id, options, key) => {
+    $(id).append(...Object.entries(options).map(([value, label]) => make("option", { value }, label)));
+    $(id).value = chosen[key];
+    $(id).addEventListener("change", event => { chosen[key] = event.target.value; filter(); });
+  };
+  pick("by-area", { all: "All areas", ...Object.fromEntries([...new Set(there.map(f => f.area))].map(name => [name, name])) }, "area");
+  pick("by-kind", KINDS, "kind");
+  choices($("by-result"), { all: "All", ...RESULTS }, value => { chosen.result = value; filter(); });
   filter();
 }
 
-function showLists(data) {
+function showPlans(data) {
+  $("lanes").append(...Object.entries({ now: "Now", next: "Next", later: "Later" }).map(([key, label]) => {
+    const items = data.roadmap?.[key] ?? [];
+    return make("div", { class: "card lane" }, make("header", {}, make("h3", {}, label), make("span", {}, String(items.length))),
+      make("ul", {}, ...items.map(item => make("li", {}, make("b", {}, item.name), make("p", {}, item.why)))));
+  }));
+
+  const ideas = (data.ideas ?? []).map(idea => ({ idea, card: make("article", { class: "card idea" }, make("b", {}, idea.name), make("p", {}, idea.why),
+    make("footer", {}, ...(idea.pick ? [make("span", { class: "tag strong" }, "Try first")] : []), make("span", { class: "tag" }, idea.area), make("span", { class: "tag" }, SIZES[idea.size] ?? "Unknown"))) }));
+  $("idea-count").textContent = String(ideas.length);
+  $("pool").append(...ideas.map(({ card }) => card));
+  choices($("by-size"), { all: "All", ...SIZES }, size => { for (const { idea, card } of ideas) card.hidden = size !== "all" && idea.size !== size; });
+}
+
+function showLog(data) {
   const fill = (id, items = []) => $(id).append(...items.map(text => make("li", {}, text)));
   fill("questions", data.questions);
   fill("limits", data.limits);
   fill("decided", data.decided);
-  $("decided-card").hidden = !data.decided?.length;
-  const days = Map.groupBy ? Map.groupBy(data.changes ?? [], change => change.date)
-    : (data.changes ?? []).reduce((map, change) => map.set(change.date, [...(map.get(change.date) ?? []), change]), new Map());
-  for (const [date, changes] of [...days].sort(([a], [b]) => a < b ? 1 : -1)) {
+  const days = new Map();
+  for (const change of data.changes ?? []) days.set(change.date, [...(days.get(change.date) ?? []), change]);
+  for (const [date, changes] of [...days].sort(([a], [b]) => a < b ? 1 : -1))
     $("changes").append(make("p", { class: "day" }, dateText(date)), make("ul", {}, ...changes.map(change => make("li", {}, change.text))));
-  }
+}
+
+/** Marks the section being read in the navigation. */
+function followReading() {
+  const links = [...document.querySelectorAll(".side a")];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current;
+  const update = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const index = end ? sections.length - 1 : Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top < innerHeight * .35));
+    if (index === current) return;
+    current = index;
+    links.forEach((link, i) => i === index ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+    const side = document.querySelector(".side");
+    if (side.scrollWidth > side.clientWidth) side.scrollTo({ left: links[index].offsetLeft - 60 });
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
 }
 
 function showProblems(problems) {
   if (!problems.length) return;
   $("problems").hidden = false;
-  $("problems").append(make("h2", {}, "Check status.js"), make("ul", {}, ...problems.map(text => make("li", {}, text))));
+  $("problems").append(make("h3", {}, "Check status.js"), make("ul", {}, ...problems.map(text => make("li", {}, text))));
 }
 
 if (typeof STATUS === "undefined") {
   showProblems(["The file could not be read. It is missing, or has a typing mistake such as a forgotten comma or quote."]);
 } else {
-  const { features, problems } = read(STATUS);
+  const { areas, problems } = read(STATUS);
+  const features = areas.flatMap(area => area.features);
   document.title = `${STATUS.app}: project overview`;
-  $("heading").textContent = document.title;
+  $("app").textContent = STATUS.app;
   $("about").textContent = STATUS.about;
-  $("updated").textContent = dateText(STATUS.updated);
+  $("updated").textContent = `Updated ${dateText(STATUS.updated)}`;
   showProblems(problems);
-  showScores(features);
-  showMap(features);
-  showLists(STATUS);
   $("content").hidden = false;
+  showOverview(areas, features);
+  showAreas(areas);
+  showTesting(features);
+  showPlans(STATUS);
+  showLog(STATUS);
+  followReading();
+  // The sections did not exist yet when the browser looked for the one in the address.
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  $("large").addEventListener("click", () => $("large").close());
 }
 </script>
 </body>

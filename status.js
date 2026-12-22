@@ -1,17 +1,22 @@
 /*
   The only file to edit when the project changes. index.html reads it and works out every figure itself.
   Keep it public-safe: no names, places, email addresses, diary text, file paths or device numbers.
+  Pictures must show made-up data only.
 
-  state   "built"     finished and in the app
-          "building"  being worked on, or in the app but not finished
-          "planned"   not started, or only an idea
-  tests   unit, emulator, phone and iphone, each one of
-          "passed"          checked, and it works
-          "partly"          some of it is checked
-          "not tested"      nobody has checked it yet (also used when a kind is left out)
-          "not applicable"  this kind of test makes no sense here
-          To add a short note, write ["partly", "What is missing"].
-          Planned features need no tests.
+  areas     What the app consists of. Each has a summary, pictures and features.
+    state   "built"     finished and in the app
+            "building"  being worked on, or in the app but not finished
+            "planned"   agreed, but not started
+            "missing"   a gap: people would expect it, but nobody has decided on it yet
+    size    "small", "medium" or "large": a rough guess at the work, for what is not built
+    tests   for what is built: unit, emulator, phone and iphone, each one of
+            "passed"          checked, and it works
+            "partly"          some of it is checked
+            "not tested"      nobody has checked it yet (also used when a kind is left out)
+            "not applicable"  this kind of test makes no sense here
+            To add a short note, write ["partly", "What is missing"].
+  roadmap   What comes now, next and later.
+  ideas     Things the app could do one day. They do not count as missing.
 */
 const STATUS = {
   updated: "2026-12-22",
@@ -20,7 +25,43 @@ const STATUS = {
 
   areas: [
     {
+      name: "Today",
+      summary: "Opens first. One day at a glance: what is on, how the goals are going, how much you moved, and one tap for how it was.",
+      pictures: ["today"],
+      features: [
+        {
+          name: "The day's schedule",
+          about: "What is on today, with what is happening now marked.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
+        },
+        {
+          name: "Goals at a glance",
+          about: "Each goal with its progress. Add, take back or start a session right there.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
+        },
+        {
+          name: "Activity figures",
+          about: "Steps, distance and screen time, each with its last seven days.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Any other day",
+          about: "A strip of days at the top leads to the ones before and after.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
+        },
+        { name: "Obvious at first sight", about: "A second design pass, so that every screen explains itself.", state: "building", size: "medium" },
+        { name: "Home screen widget", about: "Goals and the next event without opening the app.", state: "missing", size: "medium" },
+        { name: "First-run introduction", about: "The first day starts empty. A short start would show what to set up.", state: "missing", size: "small" },
+      ],
+    },
+    {
       name: "Goals",
+      summary: "What you want to do every week, counted in times, sessions, hours or a unit of your own.",
+      pictures: ["goals", "goal"],
       features: [
         {
           name: "Weekly goals",
@@ -76,10 +117,16 @@ const STATUS = {
           state: "built",
           tests: { unit: "passed", emulator: ["passed", "A real notification arrived on time."], phone: ["not tested", "Also open: reminders after the phone restarts."], iphone: ["not applicable", "Reminders do not exist on iPhone yet."] },
         },
+        { name: "Targets per day or month", about: "Every goal counts a week, from Monday to Sunday.", state: "missing", size: "medium" },
+        { name: "Changing a target keeps the past", about: "A new target is also used for the weeks before it, which changes old results.", state: "missing", size: "small" },
+        { name: "Own order and groups", about: "Goals are listed in the order they were made.", state: "missing", size: "small" },
+        { name: "A note on an entry", about: "Such as which exercise, or how it went.", state: "missing", size: "small" },
       ],
     },
     {
       name: "Calendar",
+      summary: "What you have planned, by day, week, month or as a list, with colours, repeats and reminders.",
+      pictures: ["week", "agenda", "month"],
       features: [
         {
           name: "Day, week and month",
@@ -135,56 +182,18 @@ const STATUS = {
           state: "built",
           tests: { unit: "passed", emulator: ["passed", "Two events at the same time were seen side by side."], phone: "not tested", iphone: "not tested" },
         },
-      ],
-    },
-    {
-      name: "Movement",
-      features: [
-        {
-          name: "Route and distance",
-          about: "Records where you went and how far.",
-          state: "built",
-          tests: { unit: "passed", emulator: ["partly", "A simulated walk of 504 m was recorded as about 480 m."], phone: ["not tested", "Real accuracy and battery use are unknown."], iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
-        },
-        {
-          name: "Stops",
-          about: "Finds places where you stayed 10 minutes or more, which you can name.",
-          state: "built",
-          tests: { unit: "passed", emulator: ["not tested", "Not checked separately."], phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
-        },
-        {
-          name: "Steps",
-          about: "Counts steps for each hour of the day.",
-          state: "built",
-          tests: { unit: "passed", emulator: ["not tested", "The emulator has no step counter."], phone: ["not tested", "Real step counting has not been checked."], iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
-        },
-        {
-          name: "Street map",
-          about: "Shows the day's route and stops on a street map of the world.",
-          state: "built",
-          tests: { unit: ["partly", "Fitting every place on the map is covered."], emulator: "passed", phone: "not tested", iphone: "not tested" },
-        },
-        {
-          name: "Weekly activity charts",
-          about: "The last 7 days of movement and screen time, compared with the week before.",
-          state: "built",
-          tests: { unit: ["partly", "Comparing weeks is covered."], emulator: ["partly", "Looked at, but choosing a day from a chart was not tested."], phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
-        },
-        {
-          name: "Daily step goal",
-          about: "A number of steps to reach each day.",
-          state: "built",
-          tests: { unit: "not tested", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
-        },
-        {
-          name: "Tracking on iPhone",
-          about: "Location and steps on iPhone, as far as its system allows.",
-          state: "planned",
-        },
+        { name: "Events over several days", about: "A trip has to be entered once for each day.", state: "missing", size: "medium" },
+        { name: "Search", about: "Finding when something was, or will be.", state: "missing", size: "small" },
+        { name: "Place of an event", about: "Where it is, with a tap to open the way there.", state: "missing", size: "small" },
+        { name: "Every second week, or chosen days", about: "Repeats are daily, on weekdays, weekly, monthly or yearly.", state: "missing", size: "small" },
+        { name: "Whole names in the week view", about: "Long names are cut off, and so are events next to each other.", state: "missing", size: "small" },
+        { name: "Events from other calendars", about: "Showing what is already in the phone's own calendar.", state: "missing", size: "medium" },
       ],
     },
     {
       name: "Diary",
+      summary: "One line a day about what you did or how you feel. Your moods become a pattern you can see.",
+      pictures: ["diary"],
       features: [
         {
           name: "Daily entry",
@@ -240,10 +249,15 @@ const STATUS = {
           state: "built",
           tests: { unit: "passed", emulator: ["partly", "Not seen on the emulator yet with entries from a month or years ago."], phone: "not tested", iphone: "not tested" },
         },
+        { name: "Your own check-ins", about: "Choose what you are asked and when: at a set time, or at a random one each day.", state: "building", size: "medium" },
+        { name: "Photos", about: "A picture of the day, next to the words.", state: "missing", size: "medium" },
+        { name: "Tags", about: "Such as friends, work or sport, to see what goes with a good day.", state: "missing", size: "medium" },
       ],
     },
     {
       name: "World",
+      summary: "Every country on one map: where you have been, when, and where you want to go.",
+      pictures: ["world"],
       features: [
         {
           name: "Country map",
@@ -281,10 +295,83 @@ const STATUS = {
           state: "built",
           tests: { unit: "not tested", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
+        { name: "A timeline of trips", about: "Visits are shown for each country, but not in the order you made them.", state: "missing", size: "small" },
+        { name: "Exact dates of a visit", about: "A visit has a year and a month, but no days.", state: "missing", size: "small" },
+      ],
+    },
+    {
+      name: "Movement",
+      summary: "Where you went, how far, how many steps, and where you stayed.",
+      pictures: ["movement"],
+      features: [
+        {
+          name: "Route and distance",
+          about: "Records where you went and how far.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["partly", "A simulated walk of 504 m was recorded as about 480 m."], phone: ["not tested", "Real accuracy and battery use are unknown."], iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Stops",
+          about: "Finds places where you stayed 10 minutes or more, which you can name.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["not tested", "Not checked separately."], phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Steps",
+          about: "Counts steps for each hour of the day.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["not tested", "The emulator has no step counter."], phone: ["not tested", "Real step counting has not been checked."], iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Street map",
+          about: "Shows the day's route and stops on a street map of the world.",
+          state: "built",
+          tests: { unit: ["partly", "Fitting every place on the map is covered."], emulator: "passed", phone: "not tested", iphone: "not tested" },
+        },
+        {
+          name: "Weekly activity charts",
+          about: "The last 7 days of movement and screen time, compared with the week before.",
+          state: "built",
+          tests: { unit: ["partly", "Comparing weeks is covered."], emulator: ["partly", "Looked at, but choosing a day from a chart was not tested."], phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Daily step goal",
+          about: "A number of steps to reach each day.",
+          state: "built",
+          tests: { unit: "not tested", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        { name: "Tracking on iPhone", about: "Location and steps, as far as its system allows.", state: "planned", size: "large" },
+        { name: "Walking, cycling or driving", about: "All movement counts as the same kind of distance.", state: "missing", size: "large" },
+        { name: "Correct a route", about: "A wrong reading cannot be removed on its own.", state: "missing", size: "medium" },
+        { name: "A map of all time", about: "Everywhere you have been on one map, not only one day.", state: "missing", size: "medium" },
+      ],
+    },
+    {
+      name: "Phone use",
+      summary: "Which apps and websites you used, how often and for how long.",
+      pictures: ["phone"],
+      features: [
+        {
+          name: "Apps",
+          about: "Which apps you opened, how often and for how long.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "An iPhone does not let an app see this."] },
+        },
+        {
+          name: "Websites in Chrome",
+          about: "Which pages you opened in Chrome.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "An iPhone does not let an app see this."] },
+        },
+        { name: "Limits", about: "Being told when an app has had enough of your day.", state: "missing", size: "medium" },
+        { name: "Kinds of apps", about: "Social, work or video together, instead of one app at a time.", state: "missing", size: "small" },
+        { name: "Other browsers", about: "Only pages in Chrome are recorded.", state: "missing", size: "medium" },
       ],
     },
     {
       name: "Privacy and data",
+      summary: "Everything recorded stays on the phone. Each kind of tracking has its own switch.",
+      pictures: ["settings"],
       features: [
         {
           name: "Tracking switches",
@@ -310,27 +397,22 @@ const STATUS = {
           state: "built",
           tests: { unit: "not tested", emulator: ["passed", "Updating from all three older versions of the stored data worked. For two of them, every old entry was compared and unchanged."], phone: "not tested", iphone: "not tested" },
         },
-        {
-          name: "Backup and restore",
-          about: "An encrypted copy of the data, in case the phone is lost.",
-          state: "planned",
-        },
+        { name: "Backup and restore", about: "An encrypted copy of the data, in case the phone is lost.", state: "planned", size: "medium" },
+        { name: "App lock", about: "Fingerprint or face before the diary and places can be seen.", state: "missing", size: "small" },
+        { name: "Export", about: "Your data as files other programs can read.", state: "missing", size: "small" },
+        { name: "Delete old data by itself", about: "Such as places older than a year.", state: "missing", size: "small" },
       ],
     },
     {
-      name: "App",
+      name: "Platforms",
+      summary: "Android first, iPhone later, from the same code.",
+      pictures: [],
       features: [
         {
-          name: "Today screen",
-          about: "One day at a glance: goals, schedule, activity and diary.",
+          name: "Android version",
+          about: "The whole app. Made for Android 8 and later.",
           state: "built",
-          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
-        },
-        {
-          name: "Redesign",
-          about: "A new look for all screens, from 22 December 2026.",
-          state: "built",
-          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not applicable" },
         },
         {
           name: "iPhone version",
@@ -344,39 +426,85 @@ const STATUS = {
           state: "building",
           tests: { unit: "not applicable", emulator: "not applicable", phone: "not applicable", iphone: ["not applicable", "Not in the app yet, so there is nothing to test."] },
         },
-      ],
-    },
-    {
-      name: "Phone use",
-      features: [
-        {
-          name: "Apps",
-          about: "Which apps you opened, how often and for how long.",
-          state: "built",
-          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "An iPhone does not let an app see this."] },
-        },
-        {
-          name: "Websites in Chrome",
-          about: "Which pages you opened in Chrome.",
-          state: "built",
-          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "An iPhone does not let an app see this."] },
-        },
+        { name: "Reminders on iPhone", about: "Reminders and check-ins exist only on Android so far.", state: "missing", size: "medium" },
+        { name: "Checked with a screen reader", about: "Everything has a spoken label, but nobody has used the app with one, or with very large text.", state: "missing", size: "small" },
       ],
     },
     {
       name: "Two people",
+      summary: "Two phones linked. Each person chooses what the other can see.",
+      pictures: [],
       features: [
-        { name: "Connect two people", about: "Two phones linked, each person choosing what to share.", state: "planned" },
-        { name: "Shared goals", about: "Both add to the same goal.", state: "planned" },
-        { name: "Shared calendar", about: "One person plans something and the other sees it.", state: "planned" },
+        { name: "Connect two people", about: "Two phones linked, without the data being readable by anyone in between.", state: "planned", size: "large" },
+        { name: "Shared goals", about: "Both add to the same goal.", state: "planned", size: "medium" },
+        { name: "Shared calendar", about: "One person plans something and the other sees it.", state: "planned", size: "medium" },
+        { name: "Choose what to share", about: "For each person and each kind of data, and stop at any time.", state: "planned", size: "medium" },
       ],
     },
   ],
 
+  // What the pictures show, for people who cannot see them.
+  pictures: {
+    today: "Today: the day's schedule and goals",
+    goals: "Goals: progress of four goals this week",
+    goal: "One goal: weeks in a row, the last 12 weeks and every day",
+    week: "Calendar: a week with coloured events",
+    agenda: "Calendar: a list of what is coming up",
+    month: "Calendar: a month, with the chosen day below",
+    diary: "Diary: mood on every day and the latest entries",
+    world: "World: countries visited in blue, wishes in amber",
+    movement: "Movement: steps of the last 7 days and places",
+    phone: "Phone: screen time and the most used apps",
+    settings: "Settings: a switch for each kind of tracking",
+  },
+
+  // The pictures at the top.
+  shelf: ["today", "goal", "week", "diary", "world"],
+
+  roadmap: {
+    now: [
+      { name: "Your own check-ins", why: "Questions at a time you set, or at a random one, answered from the notification." },
+      { name: "Obvious at first sight", why: "A design pass over every screen." },
+      { name: "New logo", why: "Three designs are ready to choose from." },
+    ],
+    next: [
+      { name: "A week on a real phone", why: "Steps, route and battery use can only be judged there. Nothing has been checked on one yet." },
+      { name: "Backup and restore", why: "Without it, losing the phone means losing everything." },
+      { name: "App lock", why: "The diary and places deserve more than the phone's own lock." },
+      { name: "Events over several days", why: "The most noticeable gap in the calendar." },
+      { name: "Home screen widget", why: "Adding to a goal without opening the app." },
+    ],
+    later: [
+      { name: "Two people", why: "Shared goals and a shared calendar. Needs a safe way to connect two phones." },
+      { name: "Tracking on iPhone", why: "Location, steps and reminders, as far as its system allows." },
+    ],
+  },
+
+  // pick: true marks the ones suggested to try first.
+  ideas: [
+    { name: "Goals that fill themselves", why: "Arriving at the gym counts as a visit, and a run adds its kilometres.", area: "Goals", size: "medium", pick: true },
+    { name: "Week in review", why: "Every Sunday, one page: goals reached, moods, steps, and what stood out.", area: "Today", size: "medium", pick: true },
+    { name: "What makes a good day", why: "Compares your moods with exercise, steps, screen time and people.", area: "Diary", size: "medium", pick: true },
+    { name: "Find time for goals", why: "Four gym visits a week, and three free evenings: the calendar suggests when.", area: "Calendar", size: "medium" },
+    { name: "Things to do this weekend", why: "Picks from a public list of events, sorted on the phone by what you like. Needs internet for the list.", area: "Calendar", size: "large" },
+    { name: "Ask your phone's assistant", why: "“What is on today?” answered from the app, where the phone allows it.", area: "Today", size: "medium" },
+    { name: "Trip pages", why: "A country, its days, the route, photos and diary together.", area: "World", size: "large" },
+    { name: "Share a picture of your map", why: "The world map as an image, made on the phone.", area: "World", size: "small" },
+    { name: "Cities and regions", why: "Finer than countries, for places you go often.", area: "World", size: "large" },
+    { name: "Goals not to exceed", why: "Such as at most two takeaways a week.", area: "Goals", size: "small" },
+    { name: "Speak your entry", why: "Talk for a minute, and it is written down on the phone itself.", area: "Diary", size: "medium" },
+    { name: "Bedtime, estimated", why: "The last and first use of the phone show roughly when you slept.", area: "Phone use", size: "small" },
+    { name: "Quiet hours", why: "A reminder to put the phone away in the evening.", area: "Phone use", size: "small" },
+    { name: "Usual days", why: "How long you spend at work, on the way and at home in a normal week.", area: "Movement", size: "medium" },
+    { name: "Year in review", why: "Twelve months on one page, in December.", area: "Today", size: "medium" },
+    { name: "Cheer each other on", why: "A small sign when the other one reaches a goal.", area: "Two people", size: "small" },
+  ],
+
   // Newest first.
   changes: [
+    { date: "2026-12-22", text: "This page shows what is missing, a roadmap, ideas and pictures." },
     { date: "2026-12-22", text: "The new parts were tested on the Android emulator. Weekly charts and diary memories only partly." },
-    { date: "2026-12-22", text: "Redesign of all screens." },
+    { date: "2026-12-22", text: "Redesign of all screens, with charts, thinner lines and larger figures." },
     { date: "2026-12-22", text: "Goals: history, weeks in a row, pausing and reminders." },
     { date: "2026-12-22", text: "Diary: mood overview, search, memories, one-tap mood and writing for other days." },
     { date: "2026-12-22", text: "World: countries you want to go to." },
