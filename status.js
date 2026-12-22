@@ -26,8 +26,8 @@ const STATUS = {
   areas: [
     {
       name: "Today",
-      summary: "Opens first. One day at a glance: what is on, how the goals are going, how much you moved, and one tap for how it was.",
-      pictures: ["add", "voice", "today"],
+      summary: "Opens first. What matters now in large letters, the day as one line, goals as rings to tap, and one tap for how it was.",
+      pictures: ["today", "calm", "add", "voice"],
       features: [
         {
           name: "Add anything in one line",
@@ -43,13 +43,13 @@ const STATUS = {
         },
         {
           name: "The day's schedule",
-          about: "What is on now and later today. What is over is folded into one line.",
+          about: "What is on now or comes next, the whole day as one line, and the events. What is over is folded into one row.",
           state: "built",
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "passed" },
         },
         {
           name: "Goals at a glance",
-          about: "Each goal with its progress. Add, take back or start a session right there.",
+          about: "Each goal is a ring. Tap it to add to it or to start a session. Without goals there is no such part.",
           state: "built",
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "passed" },
         },
@@ -455,10 +455,10 @@ const STATUS = {
           tests: { unit: "not applicable", emulator: "not applicable", phone: "not applicable", iphone: ["passed", "On a simulated iPhone, not a real one."] },
         },
         {
-          name: "New logo",
-          about: "A new app icon. Three designs are ready to choose from.",
-          state: "building",
-          tests: { unit: "not applicable", emulator: "not applicable", phone: "not applicable", iphone: ["not applicable", "Not in the app yet, so there is nothing to test."] },
+          name: "App icon",
+          about: "A sloth having tea in a bamboo forest, with its own versions for notifications and icons that follow the wallpaper.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: ["passed", "On a simulated iPhone, not a real one."] },
         },
         { name: "Reminders on iPhone", about: "Reminders and check-ins exist only on Android so far.", state: "missing", size: "medium" },
         { name: "Checked with a screen reader", about: "Everything has a spoken label, but nobody has used the app with one. Very large text was looked at and fits.", state: "missing", size: "small" },
@@ -481,7 +481,8 @@ const STATUS = {
   pictures: {
     add: "Adding: one line, and what the app understood of it",
     voice: "Speaking: the words appear in the line while you talk",
-    today: "Today: the day's schedule and goals",
+    today: "Today: what comes next, the day as a line, and goals as rings to tap",
+    calm: "Today with nothing planned and no goals: only the sloth, the diary and activity",
     goals: "Goals: what counts for today and for this week, with every day marked",
     goal: "One goal: weeks in a row, the last 12 weeks and every day",
     monthly: "A monthly goal: every day of this month, and the last 12 months",
@@ -504,7 +505,6 @@ const STATUS = {
 
   roadmap: {
     now: [
-      { name: "New logo", why: "Three designs are ready to choose from." },
       { name: "A week on a real phone", why: "Steps, route and battery use can only be judged there. Nothing has been checked on one yet." },
     ],
     next: [
@@ -541,6 +541,8 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "Today redesigned: one headline for what matters now, the day as a line, and goals as rings to tap." },
+    { date: "2026-12-23", text: "The app has a new icon: a sloth having tea." },
     { date: "2026-12-23", text: "New check-in notification: faces for moods, and a card to write or speak your answer. Speech is understood by Gemini on phones that have it." },
     { date: "2026-12-22", text: "Calmer goal lists: one round button in the same place in every row, and a quiet minus." },
     { date: "2026-12-22", text: "Checked on a simulated iPhone. Forms now fit above its keyboard, and cut-off words and the world map were fixed." },
@@ -565,7 +567,6 @@ const STATUS = {
     "How should backup work, so that a lost phone does not mean lost data?",
     "Should two phones connect through a small server, or directly?",
     "How accurate is the route on a real phone, and how much battery does it use?",
-    "Which of the three logo designs should the app get?",
   ],
 
   limits: [
