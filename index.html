@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090B">
+<meta name="robots" content="noindex">
+<title>Project overview</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --background: #08090B; --surface: #101215; --raised: #171A1E; --line: #23272D;
+    --text: #F4F5F7; --muted: #A0A7B0; --faint: #7A828C;
+    --blue: #7AA7FF; --amber: #E3B567; --red: #F08A80;
+    --kinds: 30px 54px 40px 42px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--background); color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 1264px; margin: 0 auto; padding: 40px 32px 64px; }
+  ul, ol { list-style: none; padding: 0; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  svg { display: block; flex: none; }
+  [hidden] { display: none !important; }
+  .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+  h2 { font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+  h3 { font-size: 15px; line-height: 1.35; font-weight: 600; }
+  .muted { color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; }
+  header p { color: var(--muted); max-width: 68ch; margin-top: 8px; }
+  .updated { font-size: 13px; }
+  .updated strong { display: block; color: var(--text); font-weight: 500; font-size: 14px; }
+
+  #problems { border-color: var(--red); padding: 16px 20px; margin-bottom: 20px; }
+  #problems ul { margin-top: 6px; color: var(--muted); }
+
+  /* Scores */
+  .scores { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 16px; }
+  .score { padding: 22px 24px; }
+  .score h2 { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .figure { display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; margin: 6px 0 20px; }
+  .figure b { font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: -.035em; }
+  .bar { display: flex; gap: 2px; height: 8px; }
+  .bar i { min-width: 3px; border-radius: 2px; }
+  .bar .good { background: var(--blue); }
+  .bar .some { background: repeating-linear-gradient(115deg, var(--amber) 0 3px, #8A713F 3px 5px); }
+  .bar .none { background: transparent; border: 1px solid #59616B; }
+  .legend { margin-top: 18px; }
+  .legend li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .legend li:last-child { padding-bottom: 0; }
+  .legend .count { margin-left: auto; font-weight: 500; }
+
+  .kinds { width: 100%; border-collapse: collapse; }
+  .kinds th, .kinds td { padding: 9px 0; border-top: 1px solid var(--line); font-weight: 400; text-align: right; white-space: nowrap; }
+  .kinds thead td { border-top: 0; }
+  .kinds thead th { border-top: 0; padding-top: 0; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+  .kinds thead span { display: inline-flex; align-items: center; gap: 6px; }
+  .kinds tr > :first-child { text-align: left; }
+  .kinds tbody tr:last-child > * { padding-bottom: 0; }
+  .kinds .track { width: 36%; padding: 9px 12px 9px 20px; }
+  .kinds td { padding-left: 14px; }
+  .how { color: var(--muted); font-size: 13px; padding: 14px 24px; margin-top: 16px; }
+  .how b { color: var(--text); font-weight: 500; }
+
+  /* Filters */
+  .features { margin-top: 44px; }
+  .title { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+  .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; margin: 16px 0 14px; }
+  .filters fieldset { border: 0; padding: 0; min-width: 0; }
+  .filters legend, .filters label { display: block; padding: 0; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .choices { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .choices button { min-height: 34px; padding: 0 13px; border-radius: 7px; color: var(--muted); white-space: nowrap; }
+  .choices button:hover { color: var(--text); }
+  .choices button[aria-pressed="true"] { background: var(--text); color: var(--background); font-weight: 500; }
+  select, .plain {
+    font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    height: 42px; padding: 0 14px;
+  }
+  select {
+    appearance: none; padding-right: 36px; background-repeat: no-repeat; background-position: right 13px center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23A0A7B0' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");
+  }
+  select:hover, .plain:hover { border-color: #3A4048; }
+  .filters .plain { margin-left: auto; }
+  .hint { font-size: 13px; margin-bottom: 14px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 12px; margin-bottom: 16px; }
+  .key li { display: flex; align-items: center; gap: 7px; }
+  .key .gap { border-left: 1px solid var(--line); padding-left: 18px; }
+  .empty { padding: 28px 24px; color: var(--muted); }
+
+  /* Map */
+  .map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .area { padding: 16px 0 6px; }
+  .area > header, .area .heads { padding: 0 18px; margin: 0; }
+  .area > header { display: block; }
+  .area > header p { margin-top: 2px; font-size: 13px; }
+  .heads { display: grid; grid-template-columns: 1fr var(--kinds); font-size: 11px; color: var(--faint); text-align: center; padding-top: 10px !important; padding-bottom: 6px !important; }
+  .heads span:first-child { text-align: left; }
+  .heads[hidden] + ul { margin-top: 12px; }
+  .feature { border-top: 1px solid var(--line); }
+  .feature > button { display: grid; grid-template-columns: 14px 1fr var(--kinds); align-items: center; width: 100%; min-height: 40px; padding: 7px 18px; text-align: left; }
+  .feature > button:hover { background: var(--raised); }
+  .feature > button:focus-visible { outline-offset: -2px; }
+  .feature > button > svg { justify-self: center; }
+  .feature > button > svg:first-child { justify-self: start; }
+  .feature .name { padding: 0 8px 0 10px; line-height: 1.3; }
+  .feature .none-yet { grid-column: 3 / -1; text-align: right; color: var(--faint); font-size: 12px; }
+  .detail { padding: 0 18px 14px 42px; font-size: 13px; }
+  .detail p { color: var(--muted); }
+  .detail dl { margin-top: 10px; display: grid; gap: 7px; }
+  .detail dl div { display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
+  .detail dt { color: var(--muted); }
+  .detail dd span { display: block; color: var(--muted); }
+
+  /* Lists */
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; align-items: start; }
+  .notes .card { padding: 18px 20px 8px; }
+  .notes h2 { font-size: 15px; margin-bottom: 12px; }
+  .notes li, .notes .day { border-top: 1px solid var(--line); padding: 10px 0; }
+  .notes .day { color: var(--muted); font-size: 13px; }
+  .notes .day + ul li:first-child { border-top: 0; padding-top: 0; }
+  .notes > div > .card + .card { margin-top: 16px; }
+
+  @media (max-width: 1100px) {
+    .map, .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scores { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    main { padding: 28px 16px 48px; }
+    h1 { font-size: 24px; }
+    .map, .notes { grid-template-columns: minmax(0, 1fr); }
+    .score { padding: 18px; }
+    .figure b { font-size: 42px; }
+    .how { padding: 14px 18px; }
+    .features, .notes { margin-top: 36px; }
+    .filters { gap: 14px; }
+    .filters fieldset, .filters .pick, .filters .plain { width: 100%; }
+    .choices { display: flex; }
+    .choices button { flex: 1 1 auto; padding: 0 6px; min-height: 40px; }
+    select { width: 100%; height: 46px; font-size: 16px; }
+    .filters .plain { height: 46px; }
+    .key .gap { border: 0; padding: 0; }
+    .area > header, .area .heads { padding-left: 16px; padding-right: 16px; }
+    .feature > button { min-height: 46px; padding-left: 16px; padding-right: 16px; }
+    .kinds .track { display: none; }
+    .kinds thead th { white-space: normal; }
+    .kinds thead span { flex-direction: column; align-items: flex-end; gap: 4px; }
+    .kinds td { padding-left: 6px; }
+  }
+  @media (forced-colors: active) {
+    .bar i { border: 1px solid CanvasText; }
+    .choices button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1 id="heading">Project overview</h1><p id="about"></p></div>
+    <p class="updated">Last updated <strong id="updated"></strong></p>
+  </header>
+  <noscript><p class="card empty">This page needs JavaScript to read its data.</p></noscript>
+  <section id="problems" class="card" role="alert" hidden></section>
+
+  <div id="content" hidden>
+    <div class="scores">
+      <section class="card score" aria-labelledby="built-title">
+        <h2 id="built-title">Built</h2>
+        <p class="figure"><b id="built-percent"></b><span class="muted" id="built-text"></span></p>
+        <div class="bar" id="built-bar" aria-hidden="true"></div>
+        <ul class="legend" id="built-legend"></ul>
+      </section>
+      <section class="card score" aria-labelledby="tested-title">
+        <h2 id="tested-title">Tested</h2>
+        <p class="figure"><b id="tested-percent"></b><span class="muted" id="tested-text"></span></p>
+        <table class="kinds">
+          <thead><tr id="kinds-head"></tr></thead>
+          <tbody id="kinds"></tbody>
+        </table>
+      </section>
+    </div>
+    <p class="card how" id="how"></p>
+
+    <section class="features" aria-labelledby="map-title">
+      <div class="title"><h2 id="map-title">Map of the app</h2><p class="muted" id="shown" role="status"></p></div>
+      <div class="filters">
+        <fieldset><legend>State</legend><div class="choices" id="by-state"></div></fieldset>
+        <div class="pick"><label for="by-kind">Tested with</label><select id="by-kind"></select></div>
+        <fieldset><legend>Test result</legend><div class="choices" id="by-result"></div></fieldset>
+        <button type="button" class="plain" id="details" aria-pressed="false">Show details</button>
+      </div>
+      <p class="muted hint" id="hint" hidden></p>
+      <ul class="key" id="key" aria-label="What the signs mean"></ul>
+      <div class="map" id="map"></div>
+      <p class="card empty" id="nothing" hidden>No feature matches these filters.</p>
+    </section>
+
+    <div class="notes">
+      <section class="card"><h2>Recent changes</h2><div id="changes"></div></section>
+      <section class="card"><h2>Known limits</h2><ul id="limits"></ul></section>
+      <div>
+        <section class="card"><h2>Open questions</h2><ul id="questions"></ul></section>
+        <section class="card" id="decided-card"><h2>Decided against for now</h2><ul id="decided"></ul></section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="status.js"></script>
+<script>
+"use strict";
+const STATES = { built: "Built", building: "Being built", planned: "Planned" };
+const KINDS = { unit: "Unit tests", emulator: "Android emulator", phone: "Real phone", iphone: "iPhone" };
+const SHORT = { unit: "Unit", emulator: "Emulator", phone: "Phone", iphone: "iPhone" };
+const RESULTS = { "passed": "Passed", "partly": "Partly", "not tested": "Not tested" };
+/** What a result means when all kinds of test are taken together. */
+const TOGETHER = {
+  "passed": "Passed in at least one of the four ways of testing.",
+  "partly": "Not passed anywhere yet, but partly checked in at least one way.",
+  "not tested": "Not checked in any way so far. To see what is missing on, say, a real phone, choose it under “Tested with”.",
+};
+const NONE = "not applicable";
+const LOOK = { built: "good", building: "some", planned: "none", "passed": "good", "partly": "some", "not tested": "none" };
+
+const $ = id => document.getElementById(id);
+
+/** Makes an element. Text always goes in as text, so the data cannot break the page. */
+function make(tag, attributes = {}, ...children) {
+  const element = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  element.append(...children);
+  return element;
+}
+
+/** Squares stand for a feature's state and circles for a test result. Each has its own shape, not only a colour. */
+function sign(name) {
+  const box = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const size = name in STATES ? 14 : 16;
+  box.setAttribute("viewBox", "0 0 16 16");
+  box.setAttribute("width", size);
+  box.setAttribute("height", size);
+  box.setAttribute("aria-hidden", "true");
+  box.innerHTML = {
+    "built": '<rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#7AA7FF"/>',
+    "building": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2.5" fill="none" stroke="#E3B567" stroke-width="1.5"/><path d="M2.25 8h11.5v3.25a2.5 2.5 0 0 1-2.5 2.5h-6.5a2.5 2.5 0 0 1-2.5-2.5z" fill="#E3B567"/>',
+    "planned": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2.5" fill="none" stroke="#7A828C" stroke-width="1.5" stroke-dasharray="2.5 2.2"/>',
+    "passed": '<circle cx="8" cy="8" r="7" fill="#7AA7FF"/><path d="m4.9 8.3 2.1 2.1 4.1-4.5" fill="none" stroke="#08090B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "partly": '<circle cx="8" cy="8" r="6.25" fill="none" stroke="#E3B567" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="#E3B567"/>',
+    "not tested": '<circle cx="8" cy="8" r="6.25" fill="none" stroke="#7A828C" stroke-width="1.5"/>',
+    [NONE]: '<path d="M5.5 8h5" stroke="#7A828C" stroke-width="1.5" stroke-linecap="round"/>',
+  }[name];
+  return box;
+}
+
+const dateText = date => {
+  const time = new Date(date + "T12:00:00");
+  return isNaN(time) ? String(date) : time.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+};
+const count = (list, test) => list.reduce((sum, item) => sum + (test(item) ? 1 : 0), 0);
+/** Rounded down, so that 100% always means everything. */
+const percent = (part, whole) => (whole ? Math.floor(part / whole * 100) : 0) + "%";
+
+/** Checks the data. Anything missing or misspelled counts as not tested, and is reported at the top of the page. */
+function read(data) {
+  const problems = [];
+  const features = [];
+  for (const area of data.areas ?? []) for (const raw of area.features ?? []) {
+    const where = `${area.name}, ${raw.name ?? "a feature without a name"}`;
+    let state = raw.state;
+    if (!Object.hasOwn(STATES, state)) { problems.push(`${where}: unknown state "${state}". Shown as planned.`); state = "planned"; }
+    for (const kind of Object.keys(raw.tests ?? {})) if (!Object.hasOwn(KINDS, kind)) problems.push(`${where}: unknown kind of test "${kind}".`);
+    const tests = {};
+    for (const kind of Object.keys(KINDS)) {
+      const given = raw.tests?.[kind];
+      let [result, note] = Array.isArray(given) ? given : [given];
+      result ??= state === "planned" ? NONE : "not tested";
+      if (!Object.hasOwn(RESULTS, result) && result !== NONE) { problems.push(`${where}: unknown result "${result}". Counted as not tested.`); result = "not tested"; }
+      // A plan cannot have been tested.
+      if (state === "planned" && result !== NONE) { problems.push(`${where}: is planned, so its tests are not counted.`); result = NONE; }
+      tests[kind] = { result, note };
+    }
+    features.push({ name: raw.name ?? "", about: raw.about ?? "", area: area.name, state, tests });
+  }
+  return { features, problems };
+}
+
+/** The best result a feature has so far, over all kinds of test or for one. Null when there is nothing to test. */
+function resultOf(feature, kind) {
+  if (kind !== "any") return feature.tests[kind].result === NONE ? null : feature.tests[kind].result;
+  const results = Object.values(feature.tests).map(test => test.result);
+  return Object.keys(RESULTS).find(result => results.includes(result)) ?? null;
+}
+
+function bar(amounts) {
+  return amounts.filter(([, amount]) => amount > 0).map(([name, amount]) => {
+    const part = make("i", { class: LOOK[name] });
+    part.style.flex = `${amount} 1 0`;
+    return part;
+  });
+}
+
+function showScores(features) {
+  const states = Object.keys(STATES).map(state => [state, count(features, f => f.state === state)]);
+  const built = states[0][1];
+  $("built-percent").textContent = percent(built, features.length);
+  $("built-text").textContent = `${built} of ${features.length} features are finished`;
+  $("built-bar").append(...bar(states));
+  $("built-legend").append(...states.map(([state, amount]) => make("li", {}, sign(state), STATES[state], make("span", { class: "count" }, String(amount)))));
+
+  const checks = kind => features.map(f => f.tests[kind].result).filter(result => result !== NONE);
+  const all = Object.keys(KINDS).flatMap(checks);
+  const passed = count(all, result => result === "passed");
+  $("tested-percent").textContent = percent(passed, all.length);
+  $("tested-text").textContent = `${passed} of ${all.length} checks have passed`;
+  $("kinds-head").append(
+    make("th", { scope: "col" }, "Tested with"), make("td", { class: "track", "aria-hidden": "true" }),
+    ...Object.entries(RESULTS).map(([result, label]) => make("th", { scope: "col" }, make("span", {}, sign(result), label))),
+  );
+  $("kinds").append(...Object.entries(KINDS).map(([kind, label]) => {
+    const amounts = Object.keys(RESULTS).map(result => [result, count(checks(kind), r => r === result)]);
+    return make("tr", {},
+      make("th", { scope: "row" }, label),
+      make("td", { class: "track", "aria-hidden": "true" }, make("div", { class: "bar" }, ...bar(amounts))),
+      ...amounts.map(([, amount]) => make("td", {}, String(amount))),
+    );
+  }));
+
+  const present = count(features, f => f.state !== "planned");
+  $("how").append(
+    make("b", {}, "How this is worked out. "),
+    `Built is the number of finished features divided by all ${features.length} listed here, plans included. `
+    + `Tested looks at the ${present} features that are built or being built. Each could be checked in four ways, and every way that makes sense for it counts as one check. `
+    + "Only a full pass counts: “partly” does not. Percentages are rounded down. The page counts all of this from its data.",
+  );
+}
+
+function showFeature(feature, index) {
+  const planned = feature.state === "planned";
+  const id = `feature-${index}`;
+  const button = make("button", { type: "button", "aria-expanded": "false", "aria-controls": id },
+    sign(feature.state),
+    make("span", { class: "name" }, feature.name, make("span", { class: "hidden-text" }, `, ${STATES[feature.state]}.`)),
+  );
+  const detail = make("div", { class: "detail", id }, make("p", {}, feature.about));
+  detail.hidden = true;
+  if (planned) button.append(make("span", { class: "none-yet", "aria-hidden": "true" }, "Planned"));
+  else {
+    const list = make("dl", {}, make("div", {}, make("dt", {}, "State"), make("dd", {}, STATES[feature.state])));
+    const spoken = [];
+    for (const [kind, { result, note }] of Object.entries(feature.tests)) {
+      const label = RESULTS[result] ?? "Not applicable";
+      button.append(sign(result));
+      spoken.push(`${KINDS[kind]}: ${label.toLowerCase()}.`);
+      list.append(make("div", {}, make("dt", {}, KINDS[kind]), make("dd", {}, label, ...(note ? [make("span", {}, note)] : []))));
+    }
+    button.querySelector(".hidden-text").append(" " + spoken.join(" "));
+    detail.append(list);
+  }
+  const open = on => { detail.hidden = !on; button.setAttribute("aria-expanded", on); };
+  button.addEventListener("click", () => open(detail.hidden));
+  return { feature, open, row: make("li", { class: "feature" }, button, detail) };
+}
+
+function showMap(features) {
+  const rows = features.map(showFeature);
+  const areas = [...new Set(features.map(f => f.area))].map(name => {
+    const own = rows.filter(row => row.feature.area === name);
+    const parts = Object.keys(STATES).map(state => [count(own, row => row.feature.state === state), STATES[state].toLowerCase()]).filter(([amount]) => amount);
+    const heads = make("div", { class: "heads", "aria-hidden": "true" }, make("span", {}, "Feature"), ...Object.values(SHORT).map(label => make("span", {}, label)));
+    const card = make("section", { class: "card area" },
+      make("header", {}, make("h3", {}, name), make("p", {}, parts.map(part => part.join(" ")).join(", "))),
+      heads, make("ul", {}, ...own.map(row => row.row)));
+    return { card, heads, own };
+  });
+  $("map").append(...areas.map(area => area.card));
+
+  const chosen = { state: "all", kind: "any", result: "all" };
+  function filter() {
+    let shown = 0;
+    for (const { feature, row } of rows) {
+      const fits = (chosen.state === "all" || feature.state === chosen.state)
+        && (chosen.kind === "any" || resultOf(feature, chosen.kind) !== null)
+        && (chosen.result === "all" || resultOf(feature, chosen.kind) === chosen.result);
+      row.hidden = !fits;
+      if (fits) shown++;
+    }
+    for (const { card, heads, own } of areas) {
+      const visible = own.filter(row => !row.row.hidden);
+      card.hidden = !visible.length;
+      // Plans have no test results, so they need no headings for them.
+      heads.hidden = visible.every(row => row.feature.state === "planned");
+    }
+    $("hint").textContent = chosen.kind === "any" ? TOGETHER[chosen.result] ?? "" : "";
+    $("hint").hidden = !$("hint").textContent;
+    $("nothing").hidden = shown > 0;
+    $("shown").textContent = shown === rows.length ? `${shown} features` : `${shown} of ${rows.length} features`;
+  }
+  function choices(id, options, key) {
+    const buttons = Object.entries({ all: "All", ...options }).map(([value, label]) => {
+      const button = make("button", { type: "button", "aria-pressed": String(value === "all") }, label);
+      button.addEventListener("click", () => {
+        chosen[key] = value;
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+        filter();
+      });
+      return button;
+    });
+    $(id).append(...buttons);
+  }
+  choices("by-state", STATES, "state");
+  choices("by-result", RESULTS, "result");
+  $("by-kind").append(...Object.entries({ any: "All together", ...KINDS }).map(([value, label]) => make("option", { value }, label)));
+  $("by-kind").value = "any";
+  $("by-kind").addEventListener("change", event => { chosen.kind = event.target.value; filter(); });
+  $("details").addEventListener("click", () => {
+    const on = $("details").getAttribute("aria-pressed") !== "true";
+    $("details").setAttribute("aria-pressed", String(on));
+    $("details").textContent = on ? "Hide details" : "Show details";
+    for (const row of rows) row.open(on);
+  });
+  $("key").append(...Object.entries({ ...STATES, ...RESULTS, [NONE]: "Not applicable" }).map(([name, label]) =>
+    make("li", name === "passed" ? { class: "gap" } : {}, sign(name), label)));
+  filter();
+}
+
+function showLists(data) {
+  const fill = (id, items = []) => $(id).append(...items.map(text => make("li", {}, text)));
+  fill("questions", data.questions);
+  fill("limits", data.limits);
+  fill("decided", data.decided);
+  $("decided-card").hidden = !data.decided?.length;
+  const days = Map.groupBy ? Map.groupBy(data.changes ?? [], change => change.date)
+    : (data.changes ?? []).reduce((map, change) => map.set(change.date, [...(map.get(change.date) ?? []), change]), new Map());
+  for (const [date, changes] of [...days].sort(([a], [b]) => a < b ? 1 : -1)) {
+    $("changes").append(make("p", { class: "day" }, dateText(date)), make("ul", {}, ...changes.map(change => make("li", {}, change.text))));
+  }
+}
+
+function showProblems(problems) {
+  if (!problems.length) return;
+  $("problems").hidden = false;
+  $("problems").append(make("h2", {}, "Check status.js"), make("ul", {}, ...problems.map(text => make("li", {}, text))));
+}
+
+if (typeof STATUS === "undefined") {
+  showProblems(["The file could not be read. It is missing, or has a typing mistake such as a forgotten comma or quote."]);
+} else {
+  const { features, problems } = read(STATUS);
+  document.title = `${STATUS.app}: project overview`;
+  $("heading").textContent = document.title;
+  $("about").textContent = STATUS.about;
+  $("updated").textContent = dateText(STATUS.updated);
+  showProblems(problems);
+  showScores(features);
+  showMap(features);
+  showLists(STATUS);
+  $("content").hidden = false;
+}
+</script>
+</body>
+</html>
