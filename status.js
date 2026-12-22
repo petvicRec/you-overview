@@ -209,7 +209,7 @@ const STATUS = {
     {
       name: "Diary",
       summary: "One line a day about what you did or how you feel, asked at the times you choose. Your moods become a pattern you can see.",
-      pictures: ["diary", "checkins", "checkin", "popup"],
+      pictures: ["diary", "checkins", "checkin", "popup", "answer"],
       features: [
         {
           name: "Daily entry",
