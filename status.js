@@ -71,14 +71,20 @@ const STATUS = {
     },
     {
       name: "Goals",
-      summary: "What you want to do every week, counted in times, sessions, hours or a unit of your own.",
-      pictures: ["goals", "goal"],
+      summary: "What you want to do every day, week or month, counted in times, sessions, hours or a unit of your own.",
+      pictures: ["goals", "goal", "monthly"],
       features: [
         {
-          name: "Weekly goals",
-          about: "A goal has a target for the week, such as 5 times.",
+          name: "Goals per day, week or month",
+          about: "Such as 8 glasses a day, the gym 5 times a week, or dinner with friends twice a month.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "not tested" },
+        },
+        {
+          name: "Progress you can count",
+          about: "A ring with one piece for each time, a mark for every day, how long is left, and whether you are on track.",
+          state: "built",
+          tests: { unit: ["partly", "Being on track or behind is covered."], emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
         {
           name: "Plus, minus and undo",
@@ -112,7 +118,7 @@ const STATUS = {
         },
         {
           name: "History and streaks",
-          about: "A page for each goal: weeks in a row, best, average, the last 12 weeks and every day.",
+          about: "A page for each goal: how many in a row, best, average, the last 14 days, 12 weeks or 12 months, and every day.",
           state: "built",
           tests: { unit: ["partly", "Weekly streaks are covered."], emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
@@ -124,12 +130,11 @@ const STATUS = {
         },
         {
           name: "Goal reminders",
-          about: "A reminder at a set time each day until the week's target is reached.",
+          about: "A reminder at a set time each day until the target is reached.",
           state: "built",
           tests: { unit: "passed", emulator: ["passed", "A real notification arrived on time."], phone: "not tested", iphone: ["not applicable", "Reminders do not exist on iPhone yet."] },
         },
-        { name: "Targets per day or month", about: "Every goal counts a week, from Monday to Sunday.", state: "missing", size: "medium" },
-        { name: "Changing a target keeps the past", about: "A new target is also used for the weeks before it, which changes old results.", state: "missing", size: "small" },
+        { name: "Changing a target keeps the past", about: "A new target is also used for the time before it, which changes old results. The app says so.", state: "missing", size: "small" },
         { name: "Own order and groups", about: "Goals are listed in the order they were made.", state: "missing", size: "small" },
         { name: "A note on an entry", about: "Such as which exercise, or how it went.", state: "missing", size: "small" },
       ],
@@ -412,7 +417,7 @@ const STATUS = {
           name: "Safe updates",
           about: "Updating the app keeps everything recorded with an older version.",
           state: "built",
-          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all five older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: "not tested" },
+          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all six older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: "not tested" },
         },
         {
           name: "Ready for years of data",
@@ -438,6 +443,12 @@ const STATUS = {
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not applicable" },
         },
         {
+          name: "Smooth movement",
+          about: "Pages slide and fade, rings and bars grow, and nothing blinks while it loads.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: ["passed", "Opens in about 0.2 seconds. Of 100 pictures, 97 or more are on time when scrolling and changing tabs, and 94 when swiping through weeks."], phone: "not tested", iphone: "not tested" },
+        },
+        {
           name: "iPhone version",
           about: "The app can be made for iPhone, but tracking and reminders are missing there.",
           state: "building",
@@ -450,7 +461,7 @@ const STATUS = {
           tests: { unit: "not applicable", emulator: "not applicable", phone: "not applicable", iphone: ["not applicable", "Not in the app yet, so there is nothing to test."] },
         },
         { name: "Reminders on iPhone", about: "Reminders and check-ins exist only on Android so far.", state: "missing", size: "medium" },
-        { name: "Checked with a screen reader", about: "Everything has a spoken label, but nobody has used the app with one, or with very large text.", state: "missing", size: "small" },
+        { name: "Checked with a screen reader", about: "Everything has a spoken label, but nobody has used the app with one. Very large text was looked at and fits.", state: "missing", size: "small" },
       ],
     },
     {
@@ -471,8 +482,9 @@ const STATUS = {
     add: "Adding: one line, and what the app understood of it",
     voice: "Speaking: the words appear in the line while you talk",
     today: "Today: the day's schedule and goals",
-    goals: "Goals: progress of four goals this week",
+    goals: "Goals: what counts for today and for this week, with every day marked",
     goal: "One goal: weeks in a row, the last 12 weeks and every day",
+    monthly: "A monthly goal: every day of this month, and the last 12 months",
     week: "Calendar: a week with coloured events",
     agenda: "Calendar: a list of what is coming up",
     month: "Calendar: a month, with the chosen day below",
@@ -528,6 +540,8 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-22", text: "Goals can count for a day, a week or a month, and show whether you are on track." },
+    { date: "2026-12-22", text: "Every screen polished: calmer movement, swiping through the calendar, larger text fits, and a much faster start." },
     { date: "2026-12-22", text: "Storage checked: ten years of data, every older version, crashes. A copy is kept before each change of format." },
     { date: "2026-12-22", text: "Add anything by writing or saying one line. Shorter forms, with the keyboard ready." },
     { date: "2026-12-22", text: "Your own check-ins: any question, at a random or set time, answered in the notification." },
