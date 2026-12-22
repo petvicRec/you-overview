@@ -31,7 +31,7 @@ const STATUS = {
       features: [
         {
           name: "The day's schedule",
-          about: "What is on today, with what is happening now marked.",
+          about: "What is on now and later today. What is over is folded into one line.",
           state: "built",
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
@@ -53,7 +53,6 @@ const STATUS = {
           state: "built",
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
-        { name: "Obvious at first sight", about: "A second design pass, so that every screen explains itself.", state: "building", size: "medium" },
         { name: "Home screen widget", about: "Goals and the next event without opening the app.", state: "missing", size: "medium" },
         { name: "First-run introduction", about: "The first day starts empty. A short start would show what to set up.", state: "missing", size: "small" },
       ],
@@ -115,7 +114,7 @@ const STATUS = {
           name: "Goal reminders",
           about: "A reminder at a set time each day until the week's target is reached.",
           state: "built",
-          tests: { unit: "passed", emulator: ["passed", "A real notification arrived on time."], phone: ["not tested", "Also open: reminders after the phone restarts."], iphone: ["not applicable", "Reminders do not exist on iPhone yet."] },
+          tests: { unit: "passed", emulator: ["passed", "A real notification arrived on time."], phone: "not tested", iphone: ["not applicable", "Reminders do not exist on iPhone yet."] },
         },
         { name: "Targets per day or month", about: "Every goal counts a week, from Monday to Sunday.", state: "missing", size: "medium" },
         { name: "Changing a target keeps the past", about: "A new target is also used for the weeks before it, which changes old results.", state: "missing", size: "small" },
@@ -168,7 +167,7 @@ const STATUS = {
           name: "Event reminders",
           about: "A notification at the start, or up to a day before.",
           state: "built",
-          tests: { unit: "passed", emulator: ["passed", "A real notification arrived on time."], phone: ["not tested", "Also open: reminders after the phone restarts."], iphone: ["not applicable", "Reminders do not exist on iPhone yet."] },
+          tests: { unit: "passed", emulator: ["passed", "A real notification arrived on time."], phone: "not tested", iphone: ["not applicable", "Reminders do not exist on iPhone yet."] },
         },
         {
           name: "Now and next",
@@ -186,14 +185,14 @@ const STATUS = {
         { name: "Search", about: "Finding when something was, or will be.", state: "missing", size: "small" },
         { name: "Place of an event", about: "Where it is, with a tap to open the way there.", state: "missing", size: "small" },
         { name: "Every second week, or chosen days", about: "Repeats are daily, on weekdays, weekly, monthly or yearly.", state: "missing", size: "small" },
-        { name: "Whole names in the week view", about: "Long names are cut off, and so are events next to each other.", state: "missing", size: "small" },
+        { name: "Whole names in the week view", about: "Long names are still cut off.", state: "missing", size: "small" },
         { name: "Events from other calendars", about: "Showing what is already in the phone's own calendar.", state: "missing", size: "medium" },
       ],
     },
     {
       name: "Diary",
-      summary: "One line a day about what you did or how you feel. Your moods become a pattern you can see.",
-      pictures: ["diary"],
+      summary: "One line a day about what you did or how you feel, asked at the times you choose. Your moods become a pattern you can see.",
+      pictures: ["diary", "checkins", "checkin", "popup"],
       features: [
         {
           name: "Daily entry",
@@ -208,16 +207,22 @@ const STATUS = {
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
         {
-          name: "Evening ping",
-          about: "A question at a random time between 18:00 and 22:00.",
+          name: "Your own check-ins",
+          about: "Choose what you are asked, on which days, and whether you answer with words, a mood or both.",
           state: "built",
-          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "The ping does not exist on iPhone yet."] },
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Check-ins do not exist on iPhone yet."] },
         },
         {
-          name: "Answer from the ping",
-          about: "Write the entry in the notification, without opening the app.",
+          name: "Random or set time",
+          about: "At a surprise moment between two times, different every day, or at a time you set.",
           state: "built",
-          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: ["not applicable", "The ping does not exist on iPhone yet."] },
+          tests: { unit: "passed", emulator: ["passed", "Both kinds arrived on time with the app closed, and a set one after a restart."], phone: "not tested", iphone: ["not applicable", "Check-ins do not exist on iPhone yet."] },
+        },
+        {
+          name: "Answer in the notification",
+          about: "Tap a mood or write a sentence right there, or tap it to answer in the app.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Check-ins do not exist on iPhone yet."] },
         },
         {
           name: "One-tap mood",
@@ -249,7 +254,7 @@ const STATUS = {
           state: "built",
           tests: { unit: "passed", emulator: ["partly", "Not seen on the emulator yet with entries from a month or years ago."], phone: "not tested", iphone: "not tested" },
         },
-        { name: "Your own check-ins", about: "Choose what you are asked and when: at a set time, or at a random one each day.", state: "building", size: "medium" },
+        { name: "Look back by question", about: "All answers to one question together, over the months.", state: "missing", size: "small" },
         { name: "Photos", about: "A picture of the day, next to the words.", state: "missing", size: "medium" },
         { name: "Tags", about: "Such as friends, work or sport, to see what goes with a good day.", state: "missing", size: "medium" },
       ],
@@ -395,7 +400,7 @@ const STATUS = {
           name: "Safe updates",
           about: "Updating the app keeps everything recorded with an older version.",
           state: "built",
-          tests: { unit: "not tested", emulator: ["passed", "Updating from all three older versions of the stored data worked. For two of them, every old entry was compared and unchanged."], phone: "not tested", iphone: "not tested" },
+          tests: { unit: "not tested", emulator: ["passed", "Updating from all four older versions of the stored data worked. Every old entry was compared and unchanged."], phone: "not tested", iphone: "not tested" },
         },
         { name: "Backup and restore", about: "An encrypted copy of the data, in case the phone is lost.", state: "planned", size: "medium" },
         { name: "App lock", about: "Fingerprint or face before the diary and places can be seen.", state: "missing", size: "small" },
@@ -455,20 +460,21 @@ const STATUS = {
     world: "World: countries visited in blue, wishes in amber",
     movement: "Movement: steps of the last 7 days and places",
     phone: "Phone: screen time and the most used apps",
+    checkins: "Check-ins: three questions, each with its own time",
+    checkin: "One check-in: the question, how to answer, when and on which days",
+    popup: "A check-in as it pops up, with five moods to tap",
     settings: "Settings: a switch for each kind of tracking",
   },
 
   // The pictures at the top.
-  shelf: ["today", "goal", "week", "diary", "world"],
+  shelf: ["today", "goal", "week", "popup", "world"],
 
   roadmap: {
     now: [
-      { name: "Your own check-ins", why: "Questions at a time you set, or at a random one, answered from the notification." },
-      { name: "Obvious at first sight", why: "A design pass over every screen." },
       { name: "New logo", why: "Three designs are ready to choose from." },
+      { name: "A week on a real phone", why: "Steps, route and battery use can only be judged there. Nothing has been checked on one yet." },
     ],
     next: [
-      { name: "A week on a real phone", why: "Steps, route and battery use can only be judged there. Nothing has been checked on one yet." },
       { name: "Backup and restore", why: "Without it, losing the phone means losing everything." },
       { name: "App lock", why: "The diary and places deserve more than the phone's own lock." },
       { name: "Events over several days", why: "The most noticeable gap in the calendar." },
@@ -502,6 +508,8 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-22", text: "Your own check-ins: any question, at a random or set time, answered in the notification." },
+    { date: "2026-12-22", text: "Clearer screens: named buttons, times picked on a clock, and less to look at." },
     { date: "2026-12-22", text: "This page shows what is missing, a roadmap, ideas and pictures." },
     { date: "2026-12-22", text: "The new parts were tested on the Android emulator. Weekly charts and diary memories only partly." },
     { date: "2026-12-22", text: "Redesign of all screens, with charts, thinner lines and larger figures." },
@@ -523,7 +531,6 @@ const STATUS = {
   limits: [
     "Nothing has been checked on a real phone since the latest changes.",
     "Nobody has used the app for weeks at a time yet.",
-    "Reminders after a phone restart have not been checked.",
     "There is no backup yet. If the phone is lost, so is the data.",
     "Android shows a permanent notification while location or steps are on.",
     "Website tracking works only in Chrome, cannot tell incognito tabs apart, and a Chrome update could break it.",
