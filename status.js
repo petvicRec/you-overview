@@ -406,13 +406,19 @@ const STATUS = {
           name: "Delete all data",
           about: "Removes everything recorded, from inside the app.",
           state: "built",
-          tests: { unit: "not tested", emulator: ["passed", "Includes the newest kinds of data."], phone: "not tested", iphone: "not tested" },
+          tests: { unit: "not tested", emulator: ["passed", "Nothing is left in the file either."], phone: "not tested", iphone: "not tested" },
         },
         {
           name: "Safe updates",
           about: "Updating the app keeps everything recorded with an older version.",
           state: "built",
-          tests: { unit: "not tested", emulator: ["passed", "Updating from all four older versions of the stored data worked. Every old entry was compared and unchanged."], phone: "not tested", iphone: "not tested" },
+          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all five older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: "not tested" },
+        },
+        {
+          name: "Ready for years of data",
+          about: "Stays quick as the data grows, and a crash does not damage it.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: ["passed", "Ten years of heavy made-up use, and stopping the app in the middle of saving."], phone: "not tested", iphone: "not tested" },
         },
         { name: "Backup and restore", about: "An encrypted copy of the data, in case the phone is lost.", state: "planned", size: "medium" },
         { name: "App lock", about: "Fingerprint or face before the diary and places can be seen.", state: "missing", size: "small" },
@@ -522,6 +528,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-22", text: "Storage checked: ten years of data, every older version, crashes. A copy is kept before each change of format." },
     { date: "2026-12-22", text: "Add anything by writing or saying one line. Shorter forms, with the keyboard ready." },
     { date: "2026-12-22", text: "Your own check-ins: any question, at a random or set time, answered in the notification." },
     { date: "2026-12-22", text: "Clearer screens: named buttons, times picked on a clock, and less to look at." },
