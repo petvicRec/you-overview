@@ -540,6 +540,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-22", text: "Calmer goal lists: one round button in the same place in every row, and a quiet minus." },
     { date: "2026-12-22", text: "Checked on a simulated iPhone. Forms now fit above its keyboard, and cut-off words and the world map were fixed." },
     { date: "2026-12-22", text: "Goals can count for a day, a week or a month, and show whether you are on track." },
     { date: "2026-12-22", text: "Every screen polished: calmer movement, swiping through the calendar, larger text fits, and a much faster start." },
