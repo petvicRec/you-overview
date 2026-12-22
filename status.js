@@ -19,7 +19,7 @@
   ideas     Things the app could do one day. They do not count as missing.
 */
 const STATUS = {
-  updated: "2026-12-22",
+  updated: "2026-12-23",
   app: "You",
   about: "A personal app for goals, calendar, diary, countries visited, movement and phone use. Android first, iPhone later.",
 
@@ -39,7 +39,7 @@ const STATUS = {
           name: "Speak instead of typing",
           about: "Say it, and the phone writes it down by itself. Sound is never sent anywhere. English only.",
           state: "built",
-          tests: { unit: "not applicable", emulator: ["passed", "With a computer voice. Downloading English on a phone without it was not tested."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
+          tests: { unit: "not applicable", emulator: ["passed", "With a computer voice, by Android's own recogniser. Gemini on the phone itself, on a Pixel 10 or newer, could not be tested on an emulator."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
         },
         {
           name: "The day's schedule",
@@ -237,7 +237,7 @@ const STATUS = {
         },
         {
           name: "Answer in the notification",
-          about: "Tap a mood or write a sentence right there, or tap it to answer in the app.",
+          about: "Tap a face for your mood. Write or speak on a small card that opens over whatever is on screen.",
           state: "built",
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Check-ins do not exist on iPhone yet."] },
         },
@@ -494,7 +494,8 @@ const STATUS = {
     phone: "Phone: screen time and the most used apps",
     checkins: "Check-ins: three questions, each with its own time",
     checkin: "One check-in: the question, when to ask it, how to answer and on which days",
-    popup: "A check-in as it pops up, with five moods to tap",
+    popup: "A check-in in the notifications, with a face for each mood",
+    answer: "Answering: a small card over whatever is on screen, to write or speak",
     settings: "Settings: a switch for each kind of tracking",
   },
 
@@ -540,6 +541,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "New check-in notification: faces for moods, and a card to write or speak your answer. Speech is understood by Gemini on phones that have it." },
     { date: "2026-12-22", text: "Calmer goal lists: one round button in the same place in every row, and a quiet minus." },
     { date: "2026-12-22", text: "Checked on a simulated iPhone. Forms now fit above its keyboard, and cut-off words and the world map were fixed." },
     { date: "2026-12-22", text: "Goals can count for a day, a week or a month, and show whether you are on track." },
