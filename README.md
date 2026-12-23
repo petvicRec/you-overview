@@ -13,7 +13,7 @@ read a JSON file.
 
 ## What the words mean
 
-**Complete** is the number of `built` features divided by all of them. `ideas` are not counted.
+**Complete** is the number of `built` features divided by all of them. `ideas` are not counted. `direction` holds the big ideas, what similar apps teach, and the rules for choosing.
 
 | State | Meaning |
 |---|---|

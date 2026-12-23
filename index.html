@@ -163,7 +163,25 @@
   .lane li { border-top: 1px solid var(--line); padding: 12px 18px 14px; }
   .lane li p, .idea p { color: var(--muted); font-size: 13px; margin-top: 2px; }
   .lane li b, .idea b { font-weight: 500; }
-  .idea { padding: 16px 18px; display: flex; flex-direction: column; min-height: 142px; }
+  .idea { padding: 16px 18px; display: flex; flex-direction: column; min-height: 132px; }
+  .pool + .pool { margin-top: 28px; }
+  .pool h3 { margin-bottom: 12px; }
+  .vision { padding: 20px 22px; display: flex; flex-direction: column; height: 100%; }
+  .vision .asks { color: var(--faint); font-size: 13px; }
+  .vision h3 { font-size: 19px; line-height: 26px; margin: 2px 0 8px; }
+  .vision p { color: var(--muted); }
+  .vision .example { color: var(--text); border-left: 2px solid var(--blue); padding-left: 14px; margin: 16px 0; }
+  .vision footer { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .big { align-items: stretch; }
+  .similar { margin-top: 16px; }
+  .similar th[scope="row"] { font-weight: 500; white-space: nowrap; }
+  .similar td { color: var(--muted); }
+  .similar :is(th, td):not(:last-child) { padding-right: 24px; }
+  .similar td, .similar tbody th { vertical-align: top; }
+  .rules-title { margin: 32px 0 14px; }
+  .rules { list-style: none; padding: 0; row-gap: 20px; }
+  .rules b { font-weight: 500; }
+  .rules p { color: var(--muted); font-size: 13px; margin-top: 2px; }
   .idea footer { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px; }
   .thirds.even { align-items: stretch; }
   .log li { border-top: 1px solid var(--line); padding: 10px 18px; }
@@ -217,6 +235,12 @@
     select { height: 44px; font-size: 16px; }
     .filters .shown { margin-left: 0; width: 100%; }
     .row { min-height: 46px; }
+    .similar thead { display: none; }
+    .similar tr { display: block; padding: 14px 16px; border-top: 1px solid var(--line); }
+    .similar tbody tr:first-child { border-top: 0; }
+    .similar tr > :is(th, td) { display: block; border: 0; padding: 0; }
+    .similar td { margin-top: 8px; }
+    .similar td::before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; }
   }
   @media (forced-colors: active) { .bar i { border: 1px solid CanvasText; } }
   @media print { .side { display: none; } main { margin: 0; } }
@@ -230,6 +254,7 @@
   <div id="area-links" style="display: contents"></div>
   <p class="group">The project</p>
   <a href="#testing">Testing</a>
+  <a href="#direction">What next</a>
   <a href="#roadmap">Roadmap</a>
   <a href="#ideas">Ideas <span id="idea-count"></span></a>
   <a href="#log">Log</a>
@@ -267,15 +292,25 @@
       </table><p class="empty" id="nothing" hidden>No feature matches these filters.</p></div>
     </section>
 
+    <section class="part" id="direction">
+      <div class="head"><div><h2>What next</h2><p id="lead"></p></div></div>
+      <div class="columns big" id="big"></div>
+      <div class="card similar"><table>
+        <thead><tr><th scope="col">Similar app</th><th scope="col">Does well</th><th scope="col">Worth taking</th><th scope="col">Worth leaving</th></tr></thead>
+        <tbody id="similar"></tbody></table></div>
+      <h3 class="rules-title">What a new part has to live up to</h3>
+      <ul class="thirds even rules" id="rules"></ul>
+    </section>
+
     <section class="part" id="roadmap">
-      <div class="head"><div><h2>Roadmap</h2><p>What is being worked on, what should follow, and what can wait.</p></div></div>
+      <div class="head"><div><h2>Roadmap</h2><p>A suggested order. Nothing here is being built yet.</p></div></div>
       <div class="thirds" id="lanes"></div>
     </section>
 
     <section class="part" id="ideas">
       <div class="head"><div><h2>Ideas</h2><p>Things the app could do one day. None is decided, and none counts as missing.</p></div>
         <div class="choices" id="by-size" role="group" aria-label="Amount of work"></div></div>
-      <div class="thirds even" id="pool"></div>
+      <div id="pool"></div>
     </section>
 
     <section class="part" id="log">
@@ -530,6 +565,17 @@ function showTesting(features) {
   filter();
 }
 
+function showDirection({ lead = "", big = [], similar = [], rules = [] } = {}) {
+  $("lead").textContent = lead;
+  $("big").append(...big.map(idea => make("article", { class: "card vision" },
+    make("span", { class: "asks" }, idea.question), make("h3", {}, idea.name), make("p", {}, idea.about),
+    make("p", { class: "example" }, make("span", { class: "hidden-text" }, "Example: "), idea.example),
+    make("footer", {}, ...idea.uses.map(name => make("span", { class: "tag" }, name))))));
+  $("similar").append(...similar.map(app => make("tr", {}, make("th", { scope: "row" }, app.name),
+    ...[["Does well", app.good], ["Worth taking", app.take], ["Worth leaving", app.leave]].map(([label, text]) => make("td", { "data-label": label }, text)))));
+  $("rules").append(...rules.map(rule => make("li", {}, make("b", {}, rule.name), make("p", {}, rule.why))));
+}
+
 function showPlans(data) {
   $("lanes").append(...Object.entries({ now: "Now", next: "Next", later: "Later" }).map(([key, label]) => {
     const items = data.roadmap?.[key] ?? [];
@@ -538,10 +584,17 @@ function showPlans(data) {
   }));
 
   const ideas = (data.ideas ?? []).map(idea => ({ idea, card: make("article", { class: "card idea" }, make("b", {}, idea.name), make("p", {}, idea.why),
-    make("footer", {}, ...(idea.pick ? [make("span", { class: "tag strong" }, "Try first")] : []), make("span", { class: "tag" }, idea.area), make("span", { class: "tag" }, SIZES[idea.size] ?? "Unknown"))) }));
+    make("footer", {}, ...(idea.pick ? [make("span", { class: "tag strong" }, "Try first")] : []), make("span", { class: "tag" }, SIZES[idea.size] ?? "Unknown"))) }));
   $("idea-count").textContent = String(ideas.length);
-  $("pool").append(...ideas.map(({ card }) => card));
-  choices($("by-size"), { all: "All", ...SIZES }, size => { for (const { idea, card } of ideas) card.hidden = size !== "all" && idea.size !== size; });
+  const groups = [...new Set(ideas.map(({ idea }) => idea.group))].map(name => {
+    const own = ideas.filter(({ idea }) => idea.group === name);
+    return { own, box: make("div", { class: "pool" }, make("h3", {}, name), make("div", { class: "thirds even" }, ...own.map(({ card }) => card))) };
+  });
+  $("pool").append(...groups.map(({ box }) => box));
+  choices($("by-size"), { all: "All", ...SIZES }, size => {
+    for (const { idea, card } of ideas) card.hidden = size !== "all" && idea.size !== size;
+    for (const { own, box } of groups) box.hidden = own.every(({ card }) => card.hidden);
+  });
 }
 
 function showLog(data) {
@@ -594,6 +647,7 @@ if (typeof STATUS === "undefined") {
   showOverview(areas, features);
   showAreas(areas);
   showTesting(features);
+  showDirection(STATUS.direction);
   showPlans(STATUS);
   showLog(STATUS);
   followReading();

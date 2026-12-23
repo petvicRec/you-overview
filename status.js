@@ -15,13 +15,14 @@
             "not tested"      nobody has checked it yet (also used when a kind is left out)
             "not applicable"  this kind of test makes no sense here
             To add a short note, write ["partly", "What is missing"].
+  direction Where the app could go: the big ideas, what similar apps do well, and rules for choosing.
   roadmap   What comes now, next and later.
-  ideas     Things the app could do one day. They do not count as missing.
+  ideas     Things the app could do one day, in groups. They do not count as missing.
 */
 const STATUS = {
   updated: "2026-12-23",
   app: "You",
-  about: "A personal app for goals, calendar, diary, countries visited, movement and phone use. Android first, iPhone later.",
+  about: "One private place for a life: plans, goals, gym, diary, places and things to do. Everything recorded stays on the phone. Android first, iPhone later.",
 
   areas: [
     {
@@ -239,7 +240,7 @@ const STATUS = {
         { name: "Search", about: "Finding when something was, or will be.", state: "missing", size: "small" },
         { name: "Place of an event", about: "Where it is, with a tap to open the way there.", state: "missing", size: "small" },
         { name: "Every second week, or chosen days", about: "Repeats are daily, on weekdays, weekly, monthly or yearly.", state: "missing", size: "small" },
-        { name: "Whole names in the week view", about: "Long names are still cut off.", state: "missing", size: "small" },
+        { name: "Whole names in the week view", about: "Names now wrap and shrink, but three events at the same time still show only a letter or two.", state: "missing", size: "small" },
         { name: "Events from other calendars", about: "Showing what is already in the phone's own calendar.", state: "missing", size: "medium" },
       ],
     },
@@ -577,17 +578,62 @@ const STATUS = {
   // The pictures at the top.
   shelf: ["street", "today", "diary", "workout", "world"],
 
+  // Where the app could go. Examples are made up.
+  direction: {
+    lead: "The app already records a life. Next, the parts should know about each other, so that you type less and understand more. The examples below are made up.",
+    big: [
+      { name: "The day writes itself", question: "What did I do today?",
+        about: "In the evening the diary holds a draft, made on the phone from your places, photos, workouts and plans. Change a word, add how it felt, done.",
+        example: "Climbing until eight, then a walk home by the river. 9,400 steps. How was it?", uses: ["Diary", "Movement", "Calendar", "Gym"] },
+      { name: "What makes a good day", question: "What is good for me?",
+        about: "Every Sunday one page: what you reached, how you felt, and one or two things that go together. Only said once there are enough days to mean it.",
+        example: "8 of your 10 best days had a workout or a long walk. Thursday evening is still free.", uses: ["Diary", "Goals", "Gym", "Phone use"] },
+      { name: "You", question: "Who am I, lately?",
+        about: "A page that is a portrait instead of a list of figures: what you are into, where you have been, who you spend time with, your bests and firsts. It draws itself from everything else.",
+        example: "This year: 3 new countries, 41 climbs, 12 books, and 68 evenings with friends.", uses: ["World", "Gym", "Counters", "Photos"] },
+      { name: "People", question: "Who matters to me?",
+        about: "The people in your plans and diary, each with a birthday, the last time you met, photos together and gift ideas. No contact list to fill in.",
+        example: "You last saw your sister five weeks ago. You both like markets, and there is one on Saturday.", uses: ["Calendar", "Diary", "Things to do"] },
+    ],
+    similar: [
+      { name: "Exist", good: "Finds what goes together, such as mood and activity, and reports it once a week.", take: "The Sunday page, in plain sentences.", leave: "Needs a paid account online." },
+      { name: "Gyroscope", good: "Health, places and mood in one good-looking report.", take: "A report you want to look at.", leave: "A score for your health. A life is not a grade." },
+      { name: "Perfice", good: "Tracks anything, can stay on the device, and shows what affects what.", take: "Counters that take part in the comparisons.", leave: "You set everything up yourself." },
+      { name: "Pixel Journal", good: "Suggests what to write, from workouts, photos, sleep and calendar.", take: "The draft of the day, made on the phone.", leave: "It knows nothing of your goals, counters or gym progress." },
+      { name: "Apple Journal", good: "Starts an entry from recent places, photos and activities.", take: "Beginning from something, never from an empty page.", leave: "Only on Apple devices." },
+      { name: "Day One", good: "“On this day” brings old entries back.", take: "More memories, with their photos and places.", leave: "Many features need a subscription." },
+      { name: "Polarsteps", good: "Follows a trip by itself and makes a travel book of it.", take: "Trip pages.", leave: "Only for travelling." },
+      { name: "Dex", good: "Reminds you of people you would otherwise lose touch with.", take: "People, filled in by your plans and diary.", leave: "Built around contacts and work." },
+      { name: "Sofa", good: "Books, films, shows, games and podcasts in one calm list.", take: "A library of what you love.", leave: "Everything is added by hand." },
+      { name: "Samsung Now Brief", good: "The day at a glance.", take: "Its overview of the day’s events.", leave: "Reviewers find much of the rest irrelevant. Better silent than filler." },
+    ],
+    rules: [
+      { name: "It fills itself, or takes one tap.", why: "People stop using trackers when keeping up becomes a chore." },
+      { name: "It answers a question you really ask.", why: "A chart without a question is decoration." },
+      { name: "It joins the parts there are.", why: "Five tabs stay five. New things appear where you already look." },
+      { name: "It is quiet.", why: "It speaks up when there is something you can do, never to fill a space." },
+      { name: "It is kind.", why: "No life score, and no guilt about a missed day." },
+      { name: "It stays on the phone.", why: "The more it knows about you, the more this matters." },
+    ],
+  },
+
   roadmap: {
     now: [
-      { name: "A week on a real phone", why: "Steps, route and battery use can only be judged there. Nothing has been checked on one yet." },
+      { name: "A week on a real phone", why: "Steps, route, cameras and battery use can only be judged there. Everything below also needs real days to work with." },
+      { name: "Backup and restore", why: "The app now holds photos, workouts and a diary. Losing the phone must not mean losing them." },
     ],
     next: [
-      { name: "Backup and restore", why: "Without it, losing the phone means losing everything." },
+      { name: "Goals that fill themselves", why: "The first step to typing less: a workout, a walk or a place counts by itself." },
+      { name: "The day writes itself", why: "Makes the diary effortless, which is what all the rest learns from." },
+      { name: "The Sunday page", why: "Week in review and what makes a good day, in one place." },
+      { name: "Home screen widget", why: "One tap for a goal, a counter or a mood, without opening the app." },
       { name: "App lock", why: "The diary and places deserve more than the phone's own lock." },
-      { name: "Events over several days", why: "The most noticeable gap in the calendar." },
-      { name: "Home screen widget", why: "Adding to a goal without opening the app." },
     ],
     later: [
+      { name: "You", why: "The portrait. Worth making once there are a few months to draw it from." },
+      { name: "People", why: "Birthdays, last time together, and plans with them." },
+      { name: "A library of what you love", why: "Books, films, series, anime and games." },
+      { name: "Ask about your life", why: "Every part answers one question, on the phone itself." },
       { name: "Two people", why: "Shared goals and a shared calendar. Needs a safe way to connect two phones." },
       { name: "Tracking on iPhone", why: "Location, steps and reminders, as far as its system allows." },
     ],
@@ -595,25 +641,41 @@ const STATUS = {
 
   // pick: true marks the ones suggested to try first.
   ideas: [
-    { name: "Goals that fill themselves", why: "Arriving at the gym counts as a visit, and a run adds its kilometres.", area: "Goals", size: "medium", pick: true },
-    { name: "Week in review", why: "Every Sunday, one page: goals reached, moods, steps, and what stood out.", area: "Today", size: "medium", pick: true },
-    { name: "What makes a good day", why: "Compares your moods with exercise, steps, screen time and people.", area: "Diary", size: "medium", pick: true },
-    { name: "Find time for goals", why: "Four gym visits a week, and three free evenings: the calendar suggests when.", area: "Calendar", size: "medium" },
-    { name: "Ask your phone's assistant", why: "“What is on today?” answered from the app, where the phone allows it.", area: "Today", size: "medium" },
-    { name: "Trip pages", why: "A country, its days, the route, photos and diary together.", area: "World", size: "large" },
-    { name: "Share a picture of your map", why: "The world map as an image, made on the phone.", area: "World", size: "small" },
-    { name: "Cities and regions", why: "Finer than countries, for places you go often.", area: "World", size: "large" },
-    { name: "Goals not to exceed", why: "Such as at most two takeaways a week.", area: "Goals", size: "small" },
-    { name: "Talk with the app", why: "“How was my week?” answered by the AI built into recent phones, without sending anything anywhere.", area: "Today", size: "large" },
-    { name: "Bedtime, estimated", why: "The last and first use of the phone show roughly when you slept.", area: "Phone use", size: "small" },
-    { name: "Quiet hours", why: "A reminder to put the phone away in the evening.", area: "Phone use", size: "small" },
-    { name: "Usual days", why: "How long you spend at work, on the way and at home in a normal week.", area: "Movement", size: "medium" },
-    { name: "Year in review", why: "Twelve months on one page, in December.", area: "Today", size: "medium" },
-    { name: "Cheer each other on", why: "A small sign when the other one reaches a goal.", area: "Two people", size: "small" },
+    { group: "Less typing", name: "Goals that fill themselves", why: "Arriving at the gym counts as a visit, and a walk adds its kilometres.", size: "medium", pick: true },
+    { group: "Less typing", name: "The day writes itself", why: "A draft of the day in the diary, from places, photos, workouts and plans.", size: "large", pick: true },
+    { group: "Less typing", name: "Sleep, weight and heart rate", why: "Read from the phone's own health store, if a watch, a scale or another app records them.", size: "medium" },
+    { group: "Less typing", name: "Find time for goals", why: "Four gym visits a week, and three free evenings: the calendar suggests when.", size: "medium" },
+    { group: "Less typing", name: "Bedtime, estimated", why: "The last and first use of the phone show roughly when you slept.", size: "small" },
+    { group: "Understand yourself", name: "Week in review", why: "Every Sunday, one page: goals reached, moods, steps, and what stood out.", size: "medium", pick: true },
+    { group: "Understand yourself", name: "What makes a good day", why: "Compares your moods with exercise, steps, screen time and people.", size: "medium", pick: true },
+    { group: "Understand yourself", name: "Ask about your life", why: "“When was I last at the dentist?” “How was my summer?” Answered on the phone, with the days it comes from.", size: "large" },
+    { group: "Understand yourself", name: "Search everything", why: "One search for events, diary, places, workouts and photos.", size: "medium" },
+    { group: "Understand yourself", name: "Usual days", why: "How long you spend at work, on the way and at home in a normal week.", size: "medium" },
+    { group: "Who you are", name: "You", why: "A portrait on one page: interests, places, people, bests. It draws itself.", size: "large", pick: true },
+    { group: "Who you are", name: "Firsts and records", why: "First time in a city, longest walk, heaviest lift. Noticed and kept by the app.", size: "small" },
+    { group: "Who you are", name: "Chapters", why: "Stretches of life, such as a home, a job or a summer, each with its photos, places and moods.", size: "medium" },
+    { group: "Who you are", name: "Life in weeks", why: "Every week of your life as a dot, coloured by its chapter.", size: "small" },
+    { group: "Who you are", name: "Year in review", why: "Twelve months on one page, in December.", size: "medium" },
+    { group: "Who you are", name: "A letter to yourself", why: "Write it now. It opens on the day you choose.", size: "small" },
+    { group: "People", name: "People", why: "Who is in your plans and diary, when you last met, and your photos together.", size: "large" },
+    { group: "People", name: "Birthdays and gift ideas", why: "Note an idea when you hear it. It comes back in time.", size: "small" },
+    { group: "People", name: "Cheer each other on", why: "A small sign when the other one reaches a goal.", size: "small" },
+    { group: "What you love", name: "A library of what you love", why: "Books, films, series, anime and games: finished, liked, and what is next.", size: "large" },
+    { group: "What you love", name: "Events you would like", why: "Things to do puts first what fits your interests and what you enjoyed before.", size: "medium" },
+    { group: "What you love", name: "Things to try, with a dice", why: "A list of hobbies and plans. Roll it when you do not know what to do.", size: "small" },
+    { group: "What you love", name: "Favourite places", why: "Cafés, parks and viewpoints you go back to, with a word of your own.", size: "medium" },
+    { group: "The world", name: "Trip pages", why: "A country, its days, the route, photos and diary together.", size: "large" },
+    { group: "The world", name: "Cities and regions", why: "Finer than countries, for places you go often.", size: "large" },
+    { group: "The world", name: "Share a picture of your map", why: "The world map as an image, made on the phone.", size: "small" },
+    { group: "Plans and habits", name: "Goals with a date", why: "Such as running 10 km by June, with the steps on the way.", size: "medium" },
+    { group: "Plans and habits", name: "Goals not to exceed", why: "Such as at most two takeaways a week.", size: "small" },
+    { group: "Plans and habits", name: "Quiet hours", why: "A reminder to put the phone away in the evening.", size: "small" },
+    { group: "Plans and habits", name: "Ask your phone's assistant", why: "“What is on today?” answered from the app, where the phone allows it.", size: "medium" },
   ],
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "New on this page: where the app could go next, and what similar apps teach." },
     { date: "2026-12-23", text: "Things to do: a street of events in seven cities, ideas for a free day, and questions answered on the phone." },
     { date: "2026-12-23", text: "A style of its own: brush strokes and pen lines, faces for moods, an atlas of the world, and the sloth in quiet places." },
     { date: "2026-12-23", text: "The gym: routines, workouts, a rest timer, new bests and a map of your muscles." },
@@ -642,6 +704,8 @@ const STATUS = {
   ],
 
   questions: [
+    "Is there a watch, ring or scale that records sleep, heart rate or weight?",
+    "Which interests matter most: books, films, anime, music, games or something else?",
     "How should backup work, so that a lost phone does not mean lost data?",
     "Should two phones connect through a small server, or directly?",
     "How accurate is the route on a real phone, and how much battery does it use?",
