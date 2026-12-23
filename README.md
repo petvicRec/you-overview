@@ -11,6 +11,17 @@ A page that shows what the app can do, what has been tested and what is planned.
 There is no build step. The data is a script rather than JSON because browsers do not let a page opened from disk
 read a JSON file.
 
+## The map, strong and weak, working together
+
+- The **map** is made from the features. How mature each one is follows from its `state` and `tests`, so there is nothing to
+  keep up to date: a built feature that passed on the emulator "works on the emulator", and one that passed on a phone is "proven".
+- Each area has a `level`, and `best` and `weak` in one sentence each. That is a judgement. Look at it again when an area changes.
+  "strong": complete enough to rely on, and it does something special. "good": useful, with gaps you would notice.
+  "early": a first version, or its core is not proven yet. "none": not started.
+- `verdict` holds the strong and weak sides of the whole app.
+- `together` holds how parts use each other. Only add a link without a `state` if it is really in the app: check the code.
+  When a "planned" or "missing" one is built, remove its `state`.
+
 ## What the words mean
 
 **Complete** is the number of `built` features divided by all of them. `ideas` are not counted. `direction` holds the big ideas, what similar apps teach, and the rules for choosing.

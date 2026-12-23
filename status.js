@@ -4,6 +4,7 @@
   Pictures must show made-up data only.
 
   areas     What the app consists of. Each has a summary, pictures and features.
+    level   how mature the area is, a judgement: "none", "early", "good" or "strong". best and weak say why, in a sentence each.
     state   "built"     finished and in the app
             "building"  being worked on, or in the app but not finished
             "planned"   agreed, but not started
@@ -15,6 +16,9 @@
             "not tested"      nobody has checked it yet (also used when a kind is left out)
             "not applicable"  this kind of test makes no sense here
             To add a short note, write ["partly", "What is missing"].
+  verdict   The strong and weak sides of the app as a whole. Each weak one says what would help.
+  together  How parts work together. columns are the parts from left to right, links go from one to another, with how.
+            state "missing" is a link that would make sense but does not exist, "planned" one that is agreed. both: it goes both ways.
   direction Where the app could go: the big ideas, what similar apps do well, and rules for choosing.
   roadmap   What comes now, next and later.
   ideas     Things the app could do one day, in groups. They do not count as missing.
@@ -27,8 +31,11 @@ const STATUS = {
   areas: [
     {
       name: "Today",
+      level: "strong",
+      best: "The whole day on one page, and one line to add anything.",
+      weak: "Nothing on the home screen of the phone: you have to open the app.",
       summary: "Opens first. What matters now in large letters, the day as one line, goals as rings to tap, and one tap for how it was.",
-      pictures: ["today", "calm", "add", "voice"],
+      pictures: ["today", "calm", "add", "voice", "tour"],
       features: [
         {
           name: "Add anything in one line",
@@ -41,6 +48,12 @@ const STATUS = {
           about: "Say it, and the phone writes it down by itself. Sound is never sent anywhere. English only.",
           state: "built",
           tests: { unit: "not applicable", emulator: ["passed", "With a computer voice, by Android's own recogniser. Gemini on the phone itself, on a Pixel 10 or newer, could not be tested on an emulator."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Tour with things to try",
+          about: "Everything the app does on 17 pages, each with something to play with. Offered on the first day. Nothing done there is saved.",
+          state: "built",
+          tests: { unit: "partly", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles, but the pages were not opened."] },
         },
         {
           name: "The day's schedule",
@@ -67,11 +80,13 @@ const STATUS = {
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
         { name: "Home screen widget", about: "Goals and the next event without opening the app.", state: "missing", size: "medium" },
-        { name: "First-run introduction", about: "The first day starts empty. A short start would show what to set up.", state: "missing", size: "small" },
       ],
     },
     {
       name: "Goals",
+      level: "strong",
+      best: "Counts times, hours or a unit of your own, and always says if you are on track.",
+      weak: "Changing a target also changes how the past looks, and a walk does not count by itself.",
       summary: "What you want to do every day, week or month, counted in times, sessions, hours or a unit of your own.",
       pictures: ["goals", "goal", "monthly"],
       features: [
@@ -142,14 +157,23 @@ const STATUS = {
     },
     {
       name: "Counters, journeys and gym",
+      level: "strong",
+      best: "The gym knows your last weights and your best, and workouts count for goals.",
+      weak: "No whole workout has been logged in a real gym yet.",
       summary: "Count anything you like, follow something big over months with photos, and log your workouts.",
-      pictures: ["journey", "gym", "workout"],
+      pictures: ["lasttime", "journey", "gym", "workout"],
       features: [
         {
           name: "Counters",
           about: "Coffees, push-ups, anything: today, in total and since when. No goal needed.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "Last time",
+          about: "How long since the haircut, the bed sheets or the dentist. One tap when you do it, no due dates, and it learns how long you usually leave it.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "Only compiled for it."] },
         },
         {
           name: "Journeys",
@@ -179,6 +203,9 @@ const STATUS = {
     },
     {
       name: "Calendar",
+      level: "good",
+      best: "Planning is one tap or one line, with repeating events and reminders.",
+      weak: "No events over several days, and nothing from calendars you already use.",
       summary: "What you have planned, by day, week, month or as a list, with colours, repeats and reminders.",
       pictures: ["week", "agenda", "month"],
       features: [
@@ -246,6 +273,9 @@ const STATUS = {
     },
     {
       name: "Things to do",
+      level: "good",
+      best: "Ideas that fit around your plans, and one tap puts them in the calendar.",
+      weak: "Depends on one public list of seven cities, and the answers by the phone's AI were never tried for real.",
       summary: "A public list of events as a street of canal houses: every lit window is something to do.",
       pictures: ["street", "event", "ask"],
       features: [
@@ -271,6 +301,9 @@ const STATUS = {
     },
     {
       name: "Diary",
+      level: "strong",
+      best: "Every day fills itself from the rest of the app, even if you write nothing.",
+      weak: "It does not know who you were with, and the version written by the phone's AI was never tried for real.",
       summary: "Every day fills itself with what happened. Add a line about what you did or how you feel, asked at the times you choose, and your moods become a pattern you can see.",
       pictures: ["diary", "day", "moments", "checkins", "checkin", "popup", "answer"],
       features: [
@@ -357,9 +390,36 @@ const STATUS = {
       ],
     },
     {
+      name: "People",
+      level: "early",
+      best: "A tree that works out who everybody is to you.",
+      weak: "Works with no other part yet: people cannot be added to a day or a plan.",
+      summary: "Your family as a tree that starts with you, and your friends in bubbles, such as school and work.",
+      pictures: ["family", "friends"],
+      features: [
+        {
+          name: "Family tree",
+          about: "Tap a place and write a name. Everybody can get relatives, and the app works out who is an aunt, a cousin or a brother-in-law.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "Only compiled for it."] },
+        },
+        {
+          name: "Friends in bubbles",
+          about: "Groups with a name and colour, and how you know each other. One friend can be in several.",
+          state: "built",
+          tests: { unit: ["partly", "How they are placed is covered."], emulator: "passed", phone: "not tested", iphone: ["not tested", "Only compiled for it."] },
+        },
+        { name: "Whom you met", about: "One tap for who you were with and how they were, and a daily question for it.", state: "planned", size: "medium" },
+        { name: "Birthdays", about: "With a reminder in time for a present.", state: "missing", size: "small" },
+      ],
+    },
+    {
       name: "World",
+      level: "good",
+      best: "A map you want to fill, with states, wishes and always a next goal.",
+      weak: "Stands alone: trips are not linked to the diary, photos or places.",
       summary: "Every country on one map: where you have been, when, and where you want to go.",
-      pictures: ["world"],
+      pictures: ["world", "states"],
       features: [
         {
           name: "Country map",
@@ -392,6 +452,18 @@ const STATUS = {
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
         {
+          name: "States of the USA",
+          about: "Mark single states instead of the whole country, on the map, in the list or in one line.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles, but the pages were not opened."] },
+        },
+        {
+          name: "Born, living and lived",
+          about: "Where you are from and where you live, marked on the map.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles, but the pages were not opened."] },
+        },
+        {
           name: "Want to go",
           about: "Mark countries you would like to visit. Marking a visit fulfils the wish.",
           state: "built",
@@ -403,8 +475,11 @@ const STATUS = {
     },
     {
       name: "Movement",
-      summary: "Where you went, how far, how many steps, and where you stayed.",
-      pictures: ["movement"],
+      level: "early",
+      best: "Your own places, where visits count by themselves.",
+      weak: "Everything depends on real sensors, and their accuracy and battery use are unknown.",
+      summary: "Where you went, how far, how many steps, and how often you are at your own places.",
+      pictures: ["movement", "places", "place"],
       features: [
         {
           name: "Route and distance",
@@ -416,7 +491,37 @@ const STATUS = {
           name: "Stops",
           about: "Finds places where you stayed 10 minutes or more, which you can name.",
           state: "built",
-          tests: { unit: "passed", emulator: ["not tested", "Not checked separately."], phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Your places",
+          about: "Home, work, the gym or a friend's house: a circle on the map, made larger or smaller by dragging its edge.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles, but the pages were not opened."] },
+        },
+        {
+          name: "Visits that count themselves",
+          about: "Only after staying as long as you choose, so cycling past never counts. Shows how often, how long and when you usually come.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With simulated positions."], phone: ["not tested", "Real accuracy indoors is unknown."], iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Where you are now",
+          about: "On Today and in the notification: at the gym, since 18:05. A locked phone does not show it.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["partly", "The locked screen was not looked at."], phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Places that count for goals",
+          about: "Being at the gym ticks off its goal, and time at a place adds to a goal by hours.",
+          state: "built",
+          tests: { unit: "not tested", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Guessing home and work",
+          about: "Spots you keep coming back to are offered, and home and work are recognised by when you are there.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
         },
         {
           name: "Steps",
@@ -443,6 +548,7 @@ const STATUS = {
           tests: { unit: "not tested", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
         },
         { name: "Tracking on iPhone", about: "Location and steps, as far as its system allows.", state: "planned", size: "large" },
+        { name: "Find a place by its address", about: "Would ask a server, so for now places are chosen on the map only.", state: "missing", size: "small" },
         { name: "Walking, cycling or driving", about: "All movement counts as the same kind of distance.", state: "missing", size: "large" },
         { name: "Correct a route", about: "A wrong reading cannot be removed on its own.", state: "missing", size: "medium" },
         { name: "A map of all time", about: "Everywhere you have been on one map, not only one day.", state: "missing", size: "medium" },
@@ -450,6 +556,9 @@ const STATUS = {
     },
     {
       name: "Phone use",
+      level: "early",
+      best: "Time per app and website, next to the rest of your day.",
+      weak: "It only shows. There are no limits, and the version to download leaves websites out.",
       summary: "Which apps and websites you used, how often and for how long.",
       pictures: ["phone"],
       features: [
@@ -472,6 +581,9 @@ const STATUS = {
     },
     {
       name: "Privacy and data",
+      level: "good",
+      best: "Nothing recorded is sent anywhere, updates keep everything, and a backup brings it all back.",
+      weak: "No lock on the app or on the backup file.",
       summary: "Everything recorded stays on the phone. Each kind of tracking has its own switch.",
       pictures: ["settings"],
       features: [
@@ -497,7 +609,7 @@ const STATUS = {
           name: "Safe updates",
           about: "Updating the app keeps everything recorded with an older version.",
           state: "built",
-          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all seven older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: ["passed", "From the previous version of the stored data. Every value was unchanged."] },
+          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all nine older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: ["passed", "From the previous version of the stored data. Every value was unchanged."] },
         },
         {
           name: "Ready for years of data",
@@ -505,7 +617,13 @@ const STATUS = {
           state: "built",
           tests: { unit: "not applicable", emulator: ["passed", "Ten years of heavy made-up use, and stopping the app in the middle of saving."], phone: "not tested", iphone: "not tested" },
         },
-        { name: "Backup and restore", about: "An encrypted copy of the data, in case the phone is lost.", state: "planned", size: "medium" },
+        {
+          name: "Backup and import",
+          about: "Everything in one file, photos included. Import it after a reinstall, on another phone, or in the app under another name.",
+          state: "built",
+          tests: { unit: ["partly", "Everything around it is checked on the emulator."], emulator: ["passed", "Saved, uninstalled, installed and imported: every value and photo was the same. Also under another app name. Damaged files are refused."], phone: "not tested", iphone: ["not applicable", "Backups do not exist on iPhone yet."] },
+        },
+        { name: "Locked backups", about: "A password on the file, and a reminder to save a new one.", state: "missing", size: "small" },
         { name: "App lock", about: "Fingerprint or face before the diary and places can be seen.", state: "missing", size: "small" },
         { name: "Export", about: "Your data as files other programs can read.", state: "missing", size: "small" },
         { name: "Delete old data by itself", about: "Such as places older than a year.", state: "missing", size: "small" },
@@ -513,6 +631,9 @@ const STATUS = {
     },
     {
       name: "Platforms",
+      level: "early",
+      best: "One set of code for both kinds of phone.",
+      weak: "iPhone has no tracking, reminders or backup yet.",
       summary: "Android first, iPhone later, from the same code.",
       pictures: [],
       features: [
@@ -546,6 +667,9 @@ const STATUS = {
     },
     {
       name: "Two people",
+      level: "none",
+      best: "A clear idea of what to share, and what never.",
+      weak: "Not started, and it needs a safe way to connect two phones.",
       summary: "Two phones linked. Each person chooses what the other can see.",
       pictures: [],
       features: [
@@ -560,6 +684,7 @@ const STATUS = {
   // What the pictures show, for people who cannot see them.
   pictures: {
     add: "Adding: one line, and what the app understood of it",
+    tour: "Tour: everything the app does, and what was tried is lit",
     voice: "Speaking: the words appear in the line while you talk",
     today: "Today: what comes next, the day as a line, and goals as rings to tap",
     calm: "Today with nothing planned and no goals: only the sloth, the diary and activity",
@@ -571,8 +696,11 @@ const STATUS = {
     month: "Calendar: a month, with the chosen day below",
     diary: "Diary: today so far, told by the app itself, and a small face for the mood of every day",
     day: "One day of the diary: a photo, a few sentences made from the day, how it was, and its figures",
-    world: "World: countries visited in the colours of an atlas, wishes dashed",
+    world: "World: green where you have been, yellow and dashed where you want to go",
+    states: "The United States: each state marked on its own",
     movement: "Movement: steps of the last 7 days and places",
+    places: "Places: all of them on a map, and where your time goes",
+    place: "One place: its circle to drag, its kind, and how long to stay before it counts",
     phone: "Phone: screen time and the most used apps",
     checkins: "Check-ins: three questions, each with its own time",
     checkin: "One check-in: the question, when to ask it, how to answer and on which days",
@@ -585,11 +713,86 @@ const STATUS = {
     event: "One event: a poster, when, where and what it costs",
     ask: "Asking what to do, answered on the phone",
     moments: "A photo for every day",
+    lasttime: "Last time: how long since the haircut, the bed sheets and the dentist, without due dates",
+    family: "Family: a tree that starts with you, with made-up people",
+    friends: "Friends: bubbles for work, school and climbing, with made-up people",
     settings: "Settings: a switch for each kind of tracking",
   },
 
   // The pictures at the top.
   shelf: ["street", "today", "diary", "workout", "world"],
+
+  // Strong and weak sides of the app as a whole.
+  verdict: {
+    strong: [
+      { name: "It fills itself", why: "Ten other parts fill the diary: places, steps, workouts, plans and more. You only add words if you like." },
+      { name: "Adding is one line", why: "Plans, goals, counters, last times, diary and countries, written or spoken the way you would say it." },
+      { name: "Goals and the gym", why: "The deepest parts. Workouts and visits count by themselves, and every goal says how it is going." },
+      { name: "Your data is safe", why: "Nine older versions were updated with every value kept, and a backup brought everything back after a reinstall." },
+      { name: "Private by design", why: "No account and no server. Even the phone's AI and speech work without sending anything." },
+    ],
+    weak: [
+      { name: "Not proven in real life", why: "Nothing has been checked on a real phone, and nobody has used the app for weeks.", fix: "Use it for a week and note what annoys." },
+      { name: "Parts that stand alone", why: "People works with nothing else yet, and World only with the line for adding.", fix: "Add who you were with to a day, and link trips to days." },
+      { name: "Movement is a guess so far", why: "Steps, route and battery use were only tried on a simulated phone.", fix: "Compare a few real walks with another app." },
+      { name: "No lock", why: "Whoever holds the open phone can read the diary, and a backup file can be read by anybody who has it.", fix: "Fingerprint for the app, and a password for backups." },
+      { name: "The calendar is an island", why: "Work and shared calendars stay outside, so the day is only complete if you enter it twice.", fix: "Show the phone's other calendars, read only." },
+      { name: "iPhone is far behind", why: "No tracking, reminders, check-ins or backup there.", fix: "Leave it until Android has proven itself." },
+    ],
+  },
+
+  // How parts work together.
+  together: {
+    columns: [
+      { name: "What goes in", parts: ["Add line", "Things to do", "Check-ins", "Gym", "Places", "Steps", "Phone use"] },
+      { name: "What is kept", parts: ["Calendar", "Last time", "Counters", "Goals", "Photo of the day", "World", "People"] },
+      { name: "Where it comes together", parts: ["Today", "Journeys", "Diary"] },
+    ],
+    links: [
+      { from: "Add line", to: "Calendar", how: "“Dinner Friday 19:30” becomes an event." },
+      { from: "Add line", to: "Goals", how: "“Gym 4 times a week” becomes a goal." },
+      { from: "Add line", to: "Counters", how: "“Count coffees” becomes a counter." },
+      { from: "Add line", to: "Last time", how: "“Haircut 3 weeks ago” is noted on that day." },
+      { from: "Add line", to: "Diary", how: "A sentence goes into the diary." },
+      { from: "Add line", to: "World", how: "“Been to Japan in 2019” colours the map." },
+      { from: "Things to do", to: "Calendar", how: "An idea is put in the calendar with one tap, and ideas only fill the time that is still free.", both: true },
+      { from: "Gym", to: "Goals", how: "A finished workout counts for the goals of its journey." },
+      { from: "Gym", to: "Journeys", how: "A journey can have a gym of its own." },
+      { from: "Gym", to: "Today", how: "The workout that is going on, and those of the day." },
+      { from: "Gym", to: "Diary", how: "The day tells what you trained and which bests you beat." },
+      { from: "Places", to: "Goals", how: "A visit counts for a goal: once a day, or for the time you were there." },
+      { from: "Places", to: "Diary", how: "The day tells where you were, and for how long." },
+      { from: "Places", to: "Today", how: "Shows where you are now, and since when." },
+      { from: "Steps", to: "Today", how: "Steps and distance with the last seven days." },
+      { from: "Steps", to: "Diary", how: "Each day keeps its steps and distance." },
+      { from: "Phone use", to: "Today", how: "Screen time with the last seven days." },
+      { from: "Phone use", to: "Diary", how: "Each day keeps its screen time." },
+      { from: "Check-ins", to: "Photo of the day", how: "The question for a photo is a check-in, with its own hours." },
+      { from: "Check-ins", to: "Diary", how: "An answer or a mood is added to that day." },
+      { from: "Calendar", to: "Last time", how: "A dentist appointment counts as planned. Afterwards the app asks if it happened." },
+      { from: "Calendar", to: "Today", how: "What is on now, what comes next, and the day as one line." },
+      { from: "Calendar", to: "Diary", how: "What was planned is part of what the day was." },
+      { from: "Goals", to: "Today", how: "Rings to tap." },
+      { from: "Goals", to: "Journeys", how: "Goals can belong to a journey." },
+      { from: "Goals", to: "Diary", how: "The day tells what you did for each goal." },
+      { from: "Counters", to: "Today", how: "One tap adds one." },
+      { from: "Counters", to: "Journeys", how: "Counters can belong to a journey." },
+      { from: "Counters", to: "Diary", how: "The day tells how many." },
+      { from: "Last time", to: "Today", how: "Mentioned when it is about time again." },
+      { from: "Last time", to: "Diary", how: "What was done shows on its day." },
+      { from: "Photo of the day", to: "Diary", how: "The photo leads the page of its day." },
+      { from: "Things to do", to: "Today", how: "A taste of the coming weekend." },
+      { from: "Diary", to: "Today", how: "A mood in one tap, from Today." },
+      { from: "Steps", to: "Goals", how: "A walk or a run could count for a goal by itself.", state: "planned" },
+      { from: "People", to: "Diary", how: "Who you were with, and how they were.", state: "planned" },
+      { from: "Calendar", to: "Goals", how: "A planned workout could show what is still to be planned this week.", state: "missing" },
+      { from: "Calendar", to: "People", how: "“Dinner with Anna” could know who Anna is.", state: "missing" },
+      { from: "Places", to: "World", how: "A new country could be suggested when you are there.", state: "missing" },
+      { from: "World", to: "Diary", how: "A trip could collect its days and photos.", state: "missing" },
+      { from: "Phone use", to: "Goals", how: "Such as at most an hour of social media a day.", state: "missing" },
+      { from: "Add line", to: "People", how: "“Met Tom at the gym” could be understood.", state: "missing" },
+    ],
+  },
 
   // Where the app could go. Examples are made up.
   direction: {
@@ -602,7 +805,7 @@ const STATUS = {
         about: "A page that is a portrait instead of a list of figures: what you are into, where you have been, who you spend time with, your bests and firsts. It draws itself from everything else.",
         example: "This year: 3 new countries, 41 climbs, 12 books, and 68 evenings with friends.", uses: ["World", "Gym", "Counters", "Photos"] },
       { name: "People", question: "Who matters to me?",
-        about: "The people in your plans and diary, each with a birthday, the last time you met, photos together and gift ideas. No contact list to fill in.",
+        about: "The people in your plans and diary, each with a birthday, the last time you met, photos together and gift ideas. The family tree and the bubbles of friends are there already.",
         example: "You last saw your sister five weeks ago. You both like markets, and there is one on Saturday.", uses: ["Calendar", "Diary", "Things to do"] },
     ],
     similar: [
@@ -630,17 +833,16 @@ const STATUS = {
   roadmap: {
     now: [
       { name: "A week on a real phone", why: "Steps, route, cameras and battery use can only be judged there. Everything below also needs real days to work with." },
-      { name: "Backup and restore", why: "The app now holds photos, workouts and a diary. Losing the phone must not mean losing them." },
     ],
     next: [
-      { name: "Goals that fill themselves", why: "The first step to typing less: a workout, a walk or a place counts by itself." },
+      { name: "Goals that fill themselves", why: "Workouts and places count by themselves already. A walk or a run should too." },
+      { name: "Whom you met", why: "The family tree and friends are there. Next: one tap for who you were with, and how they were." },
       { name: "The Sunday page", why: "Week in review and what makes a good day, in one place." },
       { name: "Home screen widget", why: "One tap for a goal, a counter or a mood, without opening the app." },
       { name: "App lock", why: "The diary and places deserve more than the phone's own lock." },
     ],
     later: [
       { name: "You", why: "The portrait. Worth making once there are a few months to draw it from." },
-      { name: "People", why: "Birthdays, last time together, and plans with them." },
       { name: "A library of what you love", why: "Books, films, series, anime and games." },
       { name: "Ask about your life", why: "Every part answers one question, on the phone itself." },
       { name: "Two people", why: "Shared goals and a shared calendar. Needs a safe way to connect two phones." },
@@ -650,7 +852,9 @@ const STATUS = {
 
   // pick: true marks the ones suggested to try first.
   ideas: [
-    { group: "Less typing", name: "Goals that fill themselves", why: "Arriving at the gym counts as a visit, and a walk adds its kilometres.", size: "medium", pick: true },
+    { group: "Less typing", name: "Goals that fill themselves", why: "Being at the gym counts already. Next, a walk adds its kilometres.", size: "medium", pick: true },
+    { group: "Less typing", name: "Speak from anywhere", why: "A button in the phone's quick settings that listens at once. More to say, too: “add two coffees”, “I went to the gym”.", size: "small", pick: true },
+    { group: "Less typing", name: "Google Calendar beside your own", why: "Shows the events the phone already has from Google, read only. The app itself sends nothing.", size: "medium" },
     { group: "Less typing", name: "Sleep, weight and heart rate", why: "Read from the phone's own health store, if a watch, a scale or another app records them.", size: "medium" },
     { group: "Less typing", name: "Find time for goals", why: "Four gym visits a week, and three free evenings: the calendar suggests when.", size: "medium" },
     { group: "Less typing", name: "Bedtime, estimated", why: "The last and first use of the phone show roughly when you slept.", size: "small" },
@@ -683,6 +887,13 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "New on this page: a map of everything in the app, how parts work together, and the strong and weak sides." },
+    { date: "2026-12-23", text: "People: a family tree that starts with you, and friends in bubbles." },
+    { date: "2026-12-23", text: "Backup: everything in one file, to import after a reinstall or on another phone." },
+    { date: "2026-12-23", text: "Last time: how long since the haircut, the bed sheets or the dentist, with no due dates." },
+    { date: "2026-12-23", text: "A tour of the whole app, each page with something to play with." },
+    { date: "2026-12-23", text: "The world map in two colours, with single US states, where you were born and live, and always a next goal." },
+    { date: "2026-12-23", text: "Your own places: draw a circle, choose how long to stay before it counts, and every visit is counted by itself." },
     { date: "2026-12-23", text: "The day writes itself: every day in the diary fills itself, hour by hour, with a few sentences to keep or change." },
     { date: "2026-12-23", text: "New on this page: where the app could go next, and what similar apps teach." },
     { date: "2026-12-23", text: "Things to do: a street of events in seven cities, ideas for a free day, and questions answered on the phone." },
@@ -715,7 +926,6 @@ const STATUS = {
   questions: [
     "Is there a watch, ring or scale that records sleep, heart rate or weight?",
     "Which interests matter most: books, films, anime, music, games or something else?",
-    "How should backup work, so that a lost phone does not mean lost data?",
     "Should two phones connect through a small server, or directly?",
     "How accurate is the route on a real phone, and how much battery does it use?",
   ],
@@ -723,7 +933,7 @@ const STATUS = {
   limits: [
     "Nothing has been checked on a real phone since the latest changes.",
     "Nobody has used the app for weeks at a time yet.",
-    "There is no backup yet. If the phone is lost, so is the data.",
+    "Backups are saved by hand, are not locked with a password, and do not exist on iPhone yet.",
     "Android shows a permanent notification while location or steps are on.",
     "Website tracking works only in Chrome, cannot tell incognito tabs apart, and a Chrome update could break it.",
   ],

@@ -97,6 +97,80 @@
   .bar .some { background: repeating-linear-gradient(115deg, var(--amber) 0 3px, #8A713F 3px 5px); }
   .bar .none { background: #2B3037; }
 
+  /* Map of everything */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .legend button { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); }
+  .legend button:hover { color: var(--text); border-color: var(--edge); }
+  .legend button[aria-pressed="true"] { color: var(--text); background: var(--raised); border-color: var(--faint); }
+  .legend button span { color: var(--faint); }
+  .mind { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); gap: 0 56px; padding: 28px 24px; align-items: center; }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .wires path { fill: none; stroke: var(--edge); stroke-width: 1.4; transition: stroke .15s, opacity .15s; }
+  .wires .lit { stroke: var(--blue); }
+  .heart { position: relative; width: 84px; height: 84px; border-radius: 24px; border: 1px solid var(--edge); background: var(--raised); display: grid; place-items: center; }
+  .heart img { width: 56px; height: 56px; border-radius: 14px; }
+  .wing { display: grid; gap: 20px; }
+  .branch { position: relative; display: flex; align-items: center; gap: 34px; }
+  .left .branch { flex-direction: row-reverse; }
+  .limb { position: relative; width: 158px; flex: none; padding: 9px 12px 10px; border: 1px solid var(--edge); border-radius: 11px; background: var(--raised); }
+  .limb:hover { border-color: var(--faint); }
+  .limb b { display: block; font-weight: 600; line-height: 1.3; }
+  .limb small { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 12px; color: var(--muted); }
+  .steps { display: inline-flex; gap: 2px; vertical-align: 1px; }
+  .steps i { width: 11px; height: 5px; border-radius: 1.5px; background: #2B3037; }
+  .steps i.on { background: var(--blue); }
+  .leaves { min-width: 0; flex: 1; }
+  .leaves button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 23px; font-size: 13px; border-radius: 6px; padding: 0 5px; line-height: 1.3; }
+  .leaves button:hover { background: var(--raised); }
+  .leaves .off button { color: var(--muted); }
+  .left .leaves button { flex-direction: row-reverse; text-align: right; }
+  .folded .leaves { visibility: hidden; height: 0; overflow: hidden; }
+  .hint { color: var(--faint); font-size: 13px; margin-top: 12px; }
+
+  /* Strong and weak */
+  .sides { margin-bottom: 16px; }
+  .sides h3 { padding: 15px 20px 12px; }
+  .sides li { border-top: 1px solid var(--line); padding: 12px 20px 14px; }
+  .sides b { font-weight: 500; }
+  .sides p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .sides .fix { color: var(--text); }
+  .levels td { color: var(--muted); }
+  .levels :is(th, td) { padding-right: 24px; vertical-align: top; }
+  .levels tbody th { font-weight: 500; width: 19%; }
+  .levels .level { width: 15%; white-space: nowrap; color: var(--text); }
+  .levels .level .steps { margin-right: 9px; }
+  .levels .judged { width: 33%; }
+
+  /* Working together */
+  .web { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+  .flow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 148px)); justify-content: space-between; padding: 20px 44px 26px 24px; }
+  .flow > div { position: relative; display: flex; flex-direction: column; }
+  .flow h3 { color: var(--faint); font-size: 12px; font-weight: 400; letter-spacing: 0; min-height: 34px; }
+  .flow .stack { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 14px; }
+  .flow button { min-height: 40px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: 10px; background: var(--raised); text-align: center; line-height: 1.25; transition: opacity .15s, border-color .15s; }
+  .flow button:hover { border-color: var(--faint); }
+  .flow button[aria-pressed="true"] { background: var(--text); color: var(--background); border-color: var(--text); font-weight: 500; }
+  .flow .dim { opacity: .5; }
+  .wires .gap { stroke-dasharray: 4 4; stroke: #4A515A; }
+  .wires .gap.lit { stroke: var(--amber); }
+  .wires .dim { opacity: .22; }
+  .told { border-left: 1px solid var(--line); padding: 20px 22px 22px; }
+  .told h3 { font-size: 19px; }
+  .told h4 { color: var(--faint); font-size: 12px; font-weight: 400; margin: 16px 0 4px; }
+  .told li { padding: 6px 0; font-size: 13px; }
+  .told li button { font-weight: 500; font-size: 14px; }
+  .told li button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .told li p { color: var(--muted); }
+
+  #feature { width: min(460px, calc(100vw - 32px)); padding: 22px 24px 24px; background: var(--surface); color: var(--text); border: 1px solid var(--edge); border-radius: 16px; }
+  #feature header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  #feature h3 { font-size: 19px; line-height: 1.3; }
+  #feature .detail { padding: 0; margin-top: 14px; }
+  #feature .detail > p { color: var(--text); font-size: 14px; }
+  #feature .at { display: flex; align-items: center; gap: 8px; color: var(--muted); margin-top: 6px; }
+  #feature .close { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 20px; line-height: 1; color: var(--muted); flex: none; margin: -4px -8px 0 0; }
+  #feature .close:hover { background: var(--raised); color: var(--text); }
+
   /* Areas */
   .meter { width: 236px; }
   .meter p { display: flex; justify-content: space-between; margin: 0 0 8px !important; color: var(--muted); font-size: 13px; }
@@ -104,7 +178,7 @@
   .area { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 28px; align-items: start; }
   .area.plain { grid-template-columns: minmax(0, 1fr); }
   .view { position: sticky; top: 24px; }
-  .switch { display: flex; gap: 4px; margin-top: 12px; justify-content: center; }
+  .switch { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; justify-content: center; }
   .switch button { padding: 4px 11px; font-size: 12px; border-radius: 7px; color: var(--muted); }
   .switch button:hover { color: var(--text); }
   .switch button[aria-pressed="true"] { background: var(--raised); color: var(--text); }
@@ -199,6 +273,26 @@
     .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .shelf > :nth-child(5) { display: none; }
   }
+  @media (max-width: 1400px) { .mind { gap: 0 30px; padding: 28px 14px; } .branch { gap: 28px; } }
+  /* Too narrow for two wings: the same map as a tree. */
+  @media (max-width: 1220px) {
+    .mind { display: block; padding: 20px 20px 22px; }
+    .mind .wires { display: none; }
+    .heart { width: 60px; height: 60px; border-radius: 18px; }
+    .heart img { width: 40px; height: 40px; border-radius: 10px; }
+    .wing { gap: 0; margin-left: 29px; }
+    .branch, .left .branch { display: block; padding: 14px 0 0 26px; }
+    .branch::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.4px solid var(--edge); }
+    .left .branch:last-child::before { bottom: auto; height: 40px; }
+    .branch::after { content: ""; position: absolute; left: 0; top: 40px; width: 26px; border-top: 1.4px solid var(--edge); }
+    .limb { width: min(100%, 300px); }
+    .leaves { margin: 4px 0 0 14px; border-left: 1.4px solid var(--line); padding-left: 10px; columns: 2; column-gap: 20px; }
+    .leaves li { break-inside: avoid; }
+    .leaves button, .left .leaves button { flex-direction: row; text-align: left; min-height: 30px; }
+    .folded .leaves { display: none; }
+    .web { grid-template-columns: minmax(0, 1fr); }
+    .told { border-left: 0; border-top: 1px solid var(--line); }
+  }
   @media (max-width: 960px) {
     html { scroll-padding-top: 68px; }
     .side { position: sticky; top: 0; z-index: 2; inset: auto; width: auto; flex-direction: row; background: var(--background); border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 12px; overflow-x: auto; scrollbar-width: none; }
@@ -214,6 +308,17 @@
     h1 { font-size: 27px; }
     h2 { font-size: 20px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .leaves { columns: 1; }
+    .leaves button, .left .leaves button { min-height: 38px; }
+    .mind { padding: 16px 14px 18px; }
+    .flow { padding: 14px 24px 18px 12px; grid-template-columns: repeat(3, minmax(0, 88px)); }
+    .flow button { font-size: 12px; padding: 6px 4px; min-height: 44px; }
+    .levels thead { display: none; }
+    .levels tr { display: block; padding: 14px 16px; border-top: 1px solid var(--line); }
+    .levels tbody tr:first-child { border-top: 0; }
+    .levels tr > :is(th, td) { display: block; border: 0; padding: 0; width: auto !important; }
+    .levels td { margin-top: 6px; }
+    .levels .judged::before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; }
     .stats li { padding: 14px 16px 16px; }
     .stats li:nth-child(odd) { border-left: 0; }
     .stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
@@ -250,6 +355,9 @@
 <nav class="side" aria-label="Sections">
   <div class="brand"><b id="app">You</b><span id="updated"></span></div>
   <a href="#overview">Overview</a>
+  <a href="#map">Map of everything</a>
+  <a href="#sides">Strong and weak</a>
+  <a href="#together">Working together</a>
   <p class="group">The app</p>
   <div id="area-links" style="display: contents"></div>
   <p class="group">The project</p>
@@ -274,6 +382,31 @@
         <tbody id="areas"></tbody>
       </table></div>
       <p class="how" id="how"></p>
+    </section>
+
+    <section class="part" id="map">
+      <div class="head"><div><h2>Map of everything</h2><p id="map-text"></p></div>
+        <div class="choices" id="folding" role="group" aria-label="Branches"></div></div>
+      <div class="legend" id="legend" role="group" aria-label="How mature"></div>
+      <div class="card mind" id="mind"></div>
+      <p class="hint">Tap a feature to see what it does and how it was tested. Tap an area to fold it.</p>
+    </section>
+
+    <section class="part" id="sides">
+      <div class="head"><div><h2>Strong and weak</h2><p>A judgement, with its reasons. Nothing is called proven before it was used on a real phone.</p></div></div>
+      <div class="columns sides">
+        <div class="card"><h3>Strong</h3><ul id="strong"></ul></div>
+        <div class="card"><h3>Weak</h3><ul id="weak"></ul></div>
+      </div>
+      <div class="card levels"><table>
+        <thead><tr><th scope="col">Area</th><th scope="col">Maturity</th><th scope="col">Best at</th><th scope="col">Weakest at</th></tr></thead>
+        <tbody id="levels"></tbody></table></div>
+      <p class="how" id="levels-text"></p>
+    </section>
+
+    <section class="part" id="together">
+      <div class="head"><div><h2>Working together</h2><p id="together-text"></p></div></div>
+      <div class="card web"><div class="flow" id="flow"></div><div class="told" id="told" aria-live="polite"></div></div>
     </section>
 
     <div id="parts"></div>
@@ -325,6 +458,8 @@
 </main>
 <dialog id="large" aria-label="Picture"><button type="button" class="phone"><img alt=""></button></dialog>
 
+<dialog id="feature" aria-labelledby="feature-name"></dialog>
+
 <script src="status.js"></script>
 <script>
 "use strict";
@@ -333,6 +468,9 @@ const KINDS = { unit: "Unit tests", emulator: "Android emulator", phone: "Real p
 const SHORT = { unit: "Unit", emulator: "Emulator", phone: "Phone", iphone: "iPhone" };
 const RESULTS = { "passed": "Passed", "partly": "Partly", "not tested": "Not tested" };
 const SIZES = { small: "Small", medium: "Medium", large: "Large" };
+/** How far a feature is, worked out from its state and its tests. */
+const MATURITY = { proven: "Proven on a real phone", checked: "Works on the emulator", unproven: "Built, not fully checked", building: "Being built", planned: "Planned", missing: "Missing" };
+const LEVELS = { none: "Not started", early: "Early", good: "Good", strong: "Strong" };
 const NONE = "not applicable";
 const LOOK = { built: "good", building: "some", planned: "none", missing: "none", "passed": "good", "partly": "some", "not tested": "none" };
 
@@ -352,6 +490,8 @@ function sign(name) {
   for (const [key, value] of Object.entries({ viewBox: "0 0 16 16", width: 15, height: 15, "aria-hidden": "true" })) box.setAttribute(key, value);
   box.innerHTML = {
     "built": '<rect x="1.5" y="1.5" width="13" height="13" rx="3.5" fill="#7AA7FF"/><path d="m4.9 8.3 2.1 2.1 4.1-4.5" fill="none" stroke="#08090B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "proven": '<rect x="1.5" y="1.5" width="13" height="13" rx="3.5" fill="#F4F5F7"/><path d="m3.4 8.4 2 2 3.6-4.2M7.6 9.9l.6.5 3.9-4.4" fill="none" stroke="#08090B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    "unproven": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" fill="none" stroke="#7AA7FF" stroke-width="1.5"/><path d="M2.25 8h11.5v2.75a3 3 0 0 1-3 3h-5.5a3 3 0 0 1-3-3z" fill="#7AA7FF"/>',
     "building": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" fill="none" stroke="#E3B567" stroke-width="1.5"/><path d="M2.25 8h11.5v2.75a3 3 0 0 1-3 3h-5.5a3 3 0 0 1-3-3z" fill="#E3B567"/>',
     "planned": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" fill="none" stroke="#A0A7B0" stroke-width="1.5"/>',
     "missing": '<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" fill="none" stroke="#7F8791" stroke-width="1.5" stroke-dasharray="2.5 2.2"/>',
@@ -360,7 +500,7 @@ function sign(name) {
     "not tested": '<circle cx="8" cy="8" r="6.25" fill="none" stroke="#7F8791" stroke-width="1.5"/>',
     [NONE]: '<path d="M5.5 8h5" stroke="#7F8791" stroke-width="1.5" stroke-linecap="round"/>',
     "open": '<path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="#7F8791" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
-  }[name];
+  }[name === "checked" ? "built" : name];
   return box;
 }
 
@@ -374,6 +514,7 @@ const percent = (part, whole) => (whole ? Math.floor(part / whole * 100) : 0) + 
 const slug = name => "area-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const isBuilt = feature => feature.state === "built";
 /** Whether there is something to test. */
+const maturity = ({ state, tests }) => state !== "built" ? state : tests.phone.result === "passed" ? "proven" : tests.emulator.result === "passed" ? "checked" : "unproven";
 const isThere = feature => feature.state === "built" || feature.state === "building";
 
 /** Checks the data. Anything missing or misspelled counts as not tested, and is reported at the top of the page. */
@@ -397,6 +538,12 @@ function read(data) {
     }
     return { name: raw.name ?? "", about: raw.about ?? "", area: area.name, size: raw.size, state, tests };
   }) }));
+  for (const area of areas) if (!Object.hasOwn(LEVELS, area.level)) problems.push(`${area.name}: unknown level "${area.level}".`);
+  const parts = (data.together?.columns ?? []).flatMap(column => column.parts);
+  for (const { from, to, state } of data.together?.links ?? []) {
+    for (const name of [from, to]) if (!parts.includes(name)) problems.push(`Working together: there is no part "${name}".`);
+    if (state && !["planned", "missing"].includes(state)) problems.push(`Working together, ${from} and ${to}: unknown state "${state}".`);
+  }
   for (const picture of new Set(areas.flatMap(area => area.pictures ?? []))) if (!data.pictures?.[picture]) problems.push(`The picture "${picture}" has no description.`);
   return { areas, problems };
 }
@@ -475,14 +622,15 @@ function showOverview(areas, features) {
     + "Ideas are not counted. Percentages are rounded down, and the page works them out from its data. Pictures show made-up data.";
 }
 
+const findings = feature => make("dl", {}, ...Object.entries(feature.tests).filter(([, test]) => test.result !== NONE || test.note).map(([kind, { result, note }]) =>
+  make("div", {}, sign(result), make("dt", {}, KINDS[kind]), make("dd", {}, RESULTS[result] ?? "Not applicable", ...(note ? [make("span", {}, note)] : [])))));
+
 function showFeature(feature) {
   const button = make("button", { type: "button", class: "row", "aria-expanded": "false" }, sign(feature.state), make("span", {}, feature.name));
   const arrow = sign("open");
   arrow.classList.add("chevron");
   button.append(arrow);
-  const list = make("dl", {}, ...Object.entries(feature.tests).filter(([, test]) => test.result !== NONE || test.note).map(([kind, { result, note }]) =>
-    make("div", {}, sign(result), make("dt", {}, KINDS[kind]), make("dd", {}, RESULTS[result] ?? "Not applicable", ...(note ? [make("span", {}, note)] : [])))));
-  const detail = make("div", { class: "detail" }, make("p", {}, feature.about), list);
+  const detail = make("div", { class: "detail" }, make("p", {}, feature.about), findings(feature));
   detail.hidden = true;
   button.addEventListener("click", () => { detail.hidden = !detail.hidden; button.setAttribute("aria-expanded", String(!detail.hidden)); });
   return make("li", {}, button, detail);
@@ -520,6 +668,194 @@ function showAreas(areas) {
         make("div", { class: "meter" }, make("p", {}, make("b", {}, `${share} complete`), make("span", {}, `${built.length} of ${area.features.length}`)), progress(area.features))),
       body));
   }
+}
+
+const steps = level => make("span", { class: "steps", "aria-hidden": "true" }, ...["early", "good", "strong"].map((_, index) => make("i", index < Object.keys(LEVELS).indexOf(level) ? { class: "on" } : {})));
+
+/** Everything about one feature, over the map. */
+function openFeature(feature) {
+  const box = $("feature");
+  const close = make("button", { type: "button", class: "close", "aria-label": "Close" }, "×");
+  close.addEventListener("click", () => box.close());
+  box.replaceChildren(
+    make("header", {}, make("div", {}, make("h3", { id: "feature-name" }, feature.name), make("p", { class: "muted" }, feature.area)), close),
+    make("p", { class: "at" }, sign(maturity(feature)), MATURITY[maturity(feature)] + (feature.size ? ` · ${SIZES[feature.size]} amount of work` : "")),
+    make("div", { class: "detail" }, make("p", {}, feature.about), findings(feature)));
+  box.showModal();
+}
+
+/** Lines behind a drawing. [lines] gives each as [path, class], in the drawing's own measures. */
+function wires(box, lines) {
+  let svg = box.querySelector(":scope > .wires");
+  if (!svg) {
+    svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "wires");
+    svg.setAttribute("aria-hidden", "true");
+    box.prepend(svg);
+  }
+  svg.replaceChildren(...lines.map(([path, name]) => {
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    line.setAttribute("d", path);
+    line.setAttribute("class", name);
+    return line;
+  }));
+}
+/** Where an element is inside a drawing. */
+function spot(element, box) {
+  const own = element.getBoundingClientRect(), all = box.getBoundingClientRect();
+  return { left: own.left - all.left - box.clientLeft, right: own.right - all.left - box.clientLeft, middle: own.top + own.height / 2 - all.top - box.clientTop };
+}
+const curve = (x1, y1, x2, y2) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+
+function showMap(areas, features) {
+  $("map-text").textContent = `All ${features.length} known features in ${areas.length} areas: what works, how far it was checked, and what is still open.`;
+  const box = $("mind");
+  // Two sides of about the same height, read clockwise from the top right.
+  const half = areas.reduce((sum, area) => sum + area.features.length + 2, 0) / 2;
+  let sum = 0;
+  const right = areas.filter(area => (sum += area.features.length + 2) - (area.features.length + 2) / 2 <= half);
+  const left = areas.filter(area => !right.includes(area));
+  let only = null;
+  const branches = [];
+  const small = matchMedia("(max-width: 1220px)");
+
+  const branch = area => {
+    const limb = make("button", { type: "button", class: "limb", "aria-expanded": "true" }, make("b", {}, area.name),
+      make("small", {}, make("span", {}, steps(area.level), " ", LEVELS[area.level] ?? ""), make("span", {}, `${count(area.features, isBuilt)}/${area.features.length}`)));
+    const order = Object.keys(MATURITY);
+    const leaves = [...area.features].sort((a, b) => order.indexOf(maturity(a)) - order.indexOf(maturity(b))).map(feature => {
+      const button = make("button", { type: "button" }, sign(maturity(feature)), make("span", {}, feature.name), make("span", { class: "hidden-text" }, `, ${MATURITY[maturity(feature)]}`));
+      button.addEventListener("click", () => openFeature(feature));
+      return { feature, item: make("li", isThere(feature) ? {} : { class: "off" }, button) };
+    });
+    const element = make("div", { class: "branch" }, limb, make("ul", { class: "leaves" }, ...leaves.map(leaf => leaf.item)));
+    const own = { limb, leaves, element, folded: false, lit: false };
+    limb.addEventListener("click", () => { own.folded = !own.folded; draw(); });
+    element.addEventListener("pointerenter", () => { own.lit = true; draw(); });
+    element.addEventListener("pointerleave", () => { own.lit = false; draw(); });
+    branches.push(own);
+    return element;
+  };
+  const heart = make("div", { class: "heart" }, make("img", { src: "icon.png", alt: STATUS.app }));
+  const wings = [make("div", { class: "wing left" }, ...left.map(branch)), make("div", { class: "wing right" }, ...right.map(branch))];
+  let tree;
+
+  function draw() {
+    for (const { leaves, element, limb, folded } of branches) {
+      for (const { feature, item } of leaves) item.hidden = only !== null && maturity(feature) !== only;
+      element.classList.toggle("folded", folded);
+      limb.setAttribute("aria-expanded", String(!folded));
+    }
+    // As a tree, the lines are borders.
+    if (tree !== small.matches) {
+      tree = small.matches;
+      box.append(...(tree ? [heart, wings[1], wings[0]] : [wings[0], heart, wings[1]]));
+    }
+    if (tree) return;
+    const middle = spot(heart, box);
+    const lines = [];
+    for (const { leaves, limb, folded, lit } of branches) {
+      const onLeft = wings[0].contains(limb), at = spot(limb, box), name = lit ? "lit" : "";
+      lines.push([curve(onLeft ? middle.left : middle.right, middle.middle, onLeft ? at.right : at.left, at.middle), name]);
+      if (!folded) for (const { item } of leaves) if (!item.hidden) {
+        const leaf = spot(item, box);
+        lines.push([curve(onLeft ? at.left : at.right, at.middle, onLeft ? leaf.right : leaf.left, leaf.middle), name]);
+      }
+    }
+    lines.sort((a, b) => a[1].length - b[1].length);
+    wires(box, lines);
+  }
+
+  const buttons = Object.entries(MATURITY).map(([key, label]) => {
+    const button = make("button", { type: "button", "aria-pressed": "false" }, sign(key), label, make("span", {}, String(count(features, f => maturity(f) === key))));
+    button.addEventListener("click", () => {
+      only = only === key ? null : key;
+      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button && only !== null));
+      draw();
+    });
+    return button;
+  });
+  $("legend").append(...buttons);
+  const fold = folded => { for (const one of branches) one.folded = folded; draw(); };
+  choices($("folding"), { open: "Show all", closed: "Areas only" }, value => fold(value === "closed"));
+  // On a phone everything at once is too long a list.
+  if (matchMedia("(max-width: 680px)").matches) $("folding").lastElementChild.click();
+  new ResizeObserver(draw).observe(box);
+  draw();
+}
+
+function showSides(data, areas) {
+  const fill = (id, items = []) => $(id).append(...items.map(({ name, why, fix }) => make("li", {}, make("b", {}, name), make("p", {}, why), ...(fix ? [make("p", { class: "fix" }, `What would help: ${fix[0].toLowerCase()}${fix.slice(1)}`)] : []))));
+  fill("strong", data.verdict?.strong);
+  fill("weak", data.verdict?.weak);
+  const order = Object.keys(LEVELS).reverse();
+  $("levels").append(...[...areas].sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level)).map(area => make("tr", {},
+    make("th", { scope: "row" }, make("a", { href: "#" + slug(area.name) }, area.name)),
+    make("td", { class: "level" }, steps(area.level), LEVELS[area.level] ?? ""),
+    make("td", { class: "judged", "data-label": "Best at" }, area.best ?? ""), make("td", { class: "judged", "data-label": "Weakest at" }, area.weak ?? ""))));
+  $("levels-text").textContent = "Strong: complete enough to rely on, and it does something special. Good: useful, with gaps you would notice. Early: a first version, or its core is not proven yet.";
+}
+
+function showTogether({ columns = [], links = [] } = {}) {
+  const real = links.filter(link => !link.state);
+  $("together-text").textContent = `${real.length} ways in which parts use each other today, and ${links.length - real.length} that would make sense but do not exist yet (dashed). Tap a part to see its own.`;
+  const box = $("flow");
+  const nodes = new Map();
+  const at = new Map();
+  let chosen = "Goals";
+  columns.forEach((column, index) => box.append(make("div", {}, make("h3", {}, column.name), make("div", { class: "stack" }, ...column.parts.map(name => {
+    const node = make("button", { type: "button" }, name);
+    node.addEventListener("click", () => { chosen = chosen === name ? null : name; update(); });
+    nodes.set(name, node);
+    at.set(name, index);
+    return node;
+  })))));
+
+  function draw() {
+    const lines = links.filter(({ from, to }) => nodes.has(from) && nodes.has(to)).map(({ from, to, state }) => {
+      const a = spot(nodes.get(from), box), b = spot(nodes.get(to), box), mine = chosen === from || chosen === to;
+      const bow = 14 + Math.abs(a.middle - b.middle) * .16;
+      const forth = at.get(from) < at.get(to);
+      // Those in one column are joined by a bow on the side.
+      const path = at.get(from) === at.get(to) ? `M${a.right} ${a.middle}C${a.right + bow} ${a.middle} ${b.right + bow} ${b.middle} ${b.right} ${b.middle}`
+        : curve(forth ? a.right : a.left, a.middle, forth ? b.left : b.right, b.middle);
+      return [path, [state ? "gap" : "", chosen ? mine ? "lit" : "dim" : ""].join(" ").trim()];
+    });
+    lines.sort((a, b) => a[1].includes("lit") - b[1].includes("lit"));
+    wires(box, lines);
+  }
+
+  function update() {
+    const own = links.filter(link => link.from === chosen || link.to === chosen);
+    for (const [name, node] of nodes) {
+      node.setAttribute("aria-pressed", String(name === chosen));
+      node.classList.toggle("dim", chosen !== null && name !== chosen && !own.some(link => link.from === name || link.to === name));
+    }
+    const list = (title, items) => items.length ? [make("h4", {}, title), make("ul", {}, ...items.map(link => {
+      const name = link.from === chosen ? link.to : link.from;
+      const go = make("button", { type: "button" }, name);
+      go.addEventListener("click", () => { chosen = name; update(); });
+      return make("li", {}, go, make("p", {}, link.how + (link.state === "planned" ? " On the roadmap." : "")));
+    }))] : [];
+    const there = own.filter(link => !link.state);
+    if (chosen) $("told").replaceChildren(make("h3", {}, chosen),
+      ...list("Works both ways with", there.filter(link => link.both)),
+      ...list("Gets something from", there.filter(link => !link.both && link.to === chosen)),
+      ...list("Gives something to", there.filter(link => !link.both && link.from === chosen)),
+      ...list("Not yet", own.filter(link => link.state)));
+    else {
+      const most = [...nodes.keys()].map(name => [name, count(real, link => link.from === name || link.to === name)]).sort((a, b) => b[1] - a[1]);
+      const lines = (title, items) => [make("h4", {}, title), make("ul", {}, ...items.map(([name, many]) => {
+        const go = make("button", { type: "button" }, name);
+        go.addEventListener("click", () => { chosen = name; update(); });
+        return make("li", {}, go, make("p", {}, `${many} ${many === 1 ? "link" : "links"}`));
+      }))];
+      $("told").replaceChildren(make("h3", {}, "All parts"), ...lines("Most connected", most.slice(0, 4)), ...lines("Least connected", most.slice(-4).reverse()));
+    }
+    draw();
+  }
+  new ResizeObserver(draw).observe(box);
+  update();
 }
 
 function showTesting(features) {
@@ -645,6 +981,9 @@ if (typeof STATUS === "undefined") {
   showProblems(problems);
   $("content").hidden = false;
   showOverview(areas, features);
+  showMap(areas, features);
+  showSides(STATUS, areas);
+  showTogether(STATUS.together);
   showAreas(areas);
   showTesting(features);
   showDirection(STATUS.direction);
@@ -654,6 +993,8 @@ if (typeof STATUS === "undefined") {
   // The sections did not exist yet when the browser looked for the one in the address.
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   $("large").addEventListener("click", () => $("large").close());
+  // A tap beside it closes it.
+  $("feature").addEventListener("click", event => { if (event.target === $("feature")) { const box = $("feature").getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) $("feature").close(); } });
 }
 </script>
 </body>
