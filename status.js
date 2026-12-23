@@ -47,9 +47,9 @@ const STATUS = {
         },
         {
           name: "Speak instead of typing",
-          about: "Say it, and the phone writes it down by itself. Sound is never sent anywhere. English only.",
+          about: "Say it, and the phone writes it down by itself. In the diary it waits while you think, and it spells the names you saved your way. Sound is never sent anywhere. English only.",
           state: "built",
-          tests: { unit: "not applicable", emulator: ["passed", "With a computer voice, by Android's own recogniser. Gemini on the phone itself, on a Pixel 10 or newer, could not be tested on an emulator."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
+          tests: { unit: ["partly", "How saved names are spelled."], emulator: ["partly", "With a computer voice, by Android's own recogniser, before it learned to listen through pauses. Gemini on the phone itself, on a Pixel 10 or newer, could not be tested on an emulator."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
         },
         {
           name: "Tour with things to try",
@@ -394,9 +394,9 @@ const STATUS = {
     {
       name: "People", icon: "people",
       level: "early",
-      best: "A tree that works out who everybody is to you.",
+      best: "Everybody in one picture that you can zoom, and it works out who they are to you.",
       weak: "Works with no other part yet: people cannot be added to a day or a plan.",
-      summary: "Your family as a tree that starts with you, and your friends in bubbles, such as school and work.",
+      summary: "One picture with you in the middle: your family as a tree, and your friends in bubbles that hang from you.",
       pictures: ["family", "friends"],
       features: [
         {
@@ -410,6 +410,12 @@ const STATUS = {
           about: "Groups with a name and colour, and how you know each other. One friend can be in several.",
           state: "built",
           tests: { unit: ["partly", "How they are placed is covered."], emulator: "passed", phone: "not tested", iphone: ["not tested", "Only compiled for it."] },
+        },
+        {
+          name: "Everybody in one picture",
+          about: "Zoom with two fingers or buttons. A tap on a face lights up the way from you to them.",
+          state: "built",
+          tests: { unit: ["partly", "Where everybody is placed is covered."], emulator: ["passed", "Also with 74 people and with large text."], phone: "not tested", iphone: ["not tested", "Only compiled for it."] },
         },
         { name: "Whom you met", about: "One tap for who you were with and how they were, and a daily question for it.", state: "planned", size: "medium" },
         { name: "Birthdays", about: "With a reminder in time for a present.", state: "missing", size: "small" },
@@ -496,6 +502,12 @@ const STATUS = {
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
         },
         {
+          name: "A map of where your time goes",
+          about: "Everywhere you were in a day, week, month, year or ever. It glows warmer the longer you stayed, and a tap on a warm spot gives it a name.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With a made-up year of 154,500 positions."], phone: ["not tested", "Not seen with real positions yet."], iphone: ["not tested", "The code compiles, but the map was not opened."] },
+        },
+        {
           name: "Your places",
           about: "Home, work, the gym or a friend's house: a circle on the map, made larger or smaller by dragging its edge.",
           state: "built",
@@ -553,7 +565,6 @@ const STATUS = {
         { name: "Find a place by its address", about: "Would ask a server, so for now places are chosen on the map only.", state: "missing", size: "small" },
         { name: "Walking, cycling or driving", about: "All movement counts as the same kind of distance.", state: "missing", size: "large" },
         { name: "Correct a route", about: "A wrong reading cannot be removed on its own.", state: "missing", size: "medium" },
-        { name: "A map of all time", about: "Everywhere you have been on one map, not only one day.", state: "missing", size: "medium" },
       ],
     },
     {
@@ -701,7 +712,7 @@ const STATUS = {
     world: "World: green where you have been, yellow and dashed where you want to go",
     states: "The United States: each state marked on its own",
     movement: "Movement: steps of the last 7 days and places",
-    places: "Places: all of them on a map, and where your time goes",
+    places: "Places: a map that glows where most time was spent, with made-up places",
     place: "One place: its circle to drag, its kind, and how long to stay before it counts",
     phone: "Phone: screen time and the most used apps",
     checkins: "Check-ins: three questions, each with its own time",
@@ -716,8 +727,8 @@ const STATUS = {
     ask: "Asking what to do, answered on the phone",
     moments: "A photo for every day",
     lasttime: "Last time: how long since the haircut, the bed sheets and the dentist, without due dates",
-    family: "Family: a tree that starts with you, with made-up people",
-    friends: "Friends: bubbles for work, school and climbing, with made-up people",
+    family: "People: the way from you to a cousin lit up in the family tree, with made-up people",
+    friends: "People: the family tree with bubbles of friends below it, with made-up people",
     settings: "Settings: a switch for each kind of tracking",
   },
 
@@ -926,6 +937,8 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "People is one picture now: family and friends around you, with zoom, and a tap shows how somebody belongs to you." },
+    { date: "2026-12-23", text: "One map of where your time goes, by day, week, month or year: it glows where you stay longest, and a tap gives a warm spot a name." },
     { date: "2026-12-23", text: "The map of everything is new and at the top: tap a part to look inside, point at it to see what it works with, and find any feature by its name." },
     { date: "2026-12-23", text: "New on this page: 143 things in a life that could be tracked, what to add first, what people get from it, and what makes such an app good to use. More ideas, and a new order for the roadmap." },
     { date: "2026-12-23", text: "New on this page: a map of everything in the app, how parts work together, and the strong and weak sides." },
