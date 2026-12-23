@@ -140,6 +140,43 @@ const STATUS = {
       ],
     },
     {
+      name: "Counters, journeys and gym",
+      summary: "Count anything you like, follow something big over months with photos, and log your workouts.",
+      pictures: ["journey", "gym", "workout"],
+      features: [
+        {
+          name: "Counters",
+          about: "Coffees, push-ups, anything: today, in total and since when. No goal needed.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "Journeys",
+          about: "Something you work on for months, such as the gym or a language, with its goals and its own page.",
+          state: "built",
+          tests: { unit: "partly", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "Photos over time",
+          about: "The same picture every so often, then slide between before and after, or play them all.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: ["passed", "With made-up photos."], phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "Workouts",
+          about: "Routines, sets and weights with last time next to them, a rest timer, and over a hundred exercises.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "Your best",
+          about: "The most you can lift per exercise, how it grows, goals for it, and which muscles you trained.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+      ],
+    },
+    {
       name: "Calendar",
       summary: "What you have planned, by day, week, month or as a list, with colours, repeats and reminders.",
       pictures: ["week", "agenda", "month"],
@@ -207,9 +244,34 @@ const STATUS = {
       ],
     },
     {
+      name: "Things to do",
+      summary: "A public list of events as a street of canal houses: every lit window is something to do.",
+      pictures: ["street", "event", "ask"],
+      features: [
+        {
+          name: "Events per day and city",
+          about: "Seven cities. Yellow windows are free, white ones need a ticket. Works offline with the last list.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "passed" },
+        },
+        {
+          name: "Plan a day",
+          about: "Fills the free parts of a day with ideas that fit your calendar. Change any of them, then put them in the calendar.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "Ask about events",
+          about: "“Something free on Sunday evening”. Answered on the phone itself, with its own AI where it has one.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["partly", "The app's own answers passed. Google's AI does not run on an emulator, so a stand-in was used for it."], phone: "not tested", iphone: ["passed", "With Apple's AI, on a simulated iPhone."] },
+        },
+      ],
+    },
+    {
       name: "Diary",
       summary: "One line a day about what you did or how you feel, asked at the times you choose. Your moods become a pattern you can see.",
-      pictures: ["diary", "checkins", "checkin", "popup", "answer"],
+      pictures: ["diary", "moments", "checkins", "checkin", "popup", "answer"],
       features: [
         {
           name: "Daily entry",
@@ -272,7 +334,12 @@ const STATUS = {
           tests: { unit: "passed", emulator: ["partly", "Not seen on the emulator yet with entries from a month or years ago."], phone: "not tested", iphone: ["partly", "Seen with an entry from a month ago."] },
         },
         { name: "Look back by question", about: "All answers to one question together, over the months.", state: "missing", size: "small" },
-        { name: "Photos", about: "A picture of the day, next to the words.", state: "missing", size: "medium" },
+        {
+          name: "Photo of the day",
+          about: "Once a day, at a moment you do not choose, the phone asks for a picture of now. Both cameras, and all days in one place.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With the emulator's made-up cameras."], phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
         { name: "Tags", about: "Such as friends, work or sport, to see what goes with a good day.", state: "missing", size: "medium" },
       ],
     },
@@ -403,7 +470,7 @@ const STATUS = {
         },
         {
           name: "Kept on the phone",
-          about: "No account, no server, no analytics. Only the street map uses the internet.",
+          about: "No account, no server, no analytics. The internet is used only for the street map and a public list of events.",
           state: "built",
           tests: { unit: "not applicable", emulator: ["not tested", "Built this way, but not checked by a test."], phone: "not tested", iphone: "not tested" },
         },
@@ -417,7 +484,7 @@ const STATUS = {
           name: "Safe updates",
           about: "Updating the app keeps everything recorded with an older version.",
           state: "built",
-          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all six older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: ["passed", "From the previous version of the stored data. Every value was unchanged."] },
+          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all seven older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: ["passed", "From the previous version of the stored data. Every value was unchanged."] },
         },
         {
           name: "Ready for years of data",
@@ -446,7 +513,7 @@ const STATUS = {
           name: "Smooth movement",
           about: "Pages slide and fade, rings and bars grow, and nothing blinks while it loads.",
           state: "built",
-          tests: { unit: "not applicable", emulator: ["passed", "Opens in about 0.2 seconds. Of 100 pictures, 97 or more are on time when scrolling and changing tabs, and 94 when swiping through weeks."], phone: "not tested", iphone: "not tested" },
+          tests: { unit: "not applicable", emulator: ["passed", "Opens in about 0.1 seconds. Of 100 pictures, 97 or more are on time when scrolling and changing tabs, and 94 when swiping through weeks."], phone: "not tested", iphone: "not tested" },
         },
         {
           name: "iPhone version",
@@ -489,19 +556,26 @@ const STATUS = {
     week: "Calendar: a week with coloured events",
     agenda: "Calendar: a list of what is coming up",
     month: "Calendar: a month, with the chosen day below",
-    diary: "Diary: mood on every day and the latest entries",
-    world: "World: countries visited in blue, wishes in amber",
+    diary: "Diary: a small face for the mood of every day, and the latest entries",
+    world: "World: countries visited in the colours of an atlas, wishes dashed",
     movement: "Movement: steps of the last 7 days and places",
     phone: "Phone: screen time and the most used apps",
     checkins: "Check-ins: three questions, each with its own time",
     checkin: "One check-in: the question, when to ask it, how to answer and on which days",
     popup: "A check-in in the notifications, with a face for each mood",
     answer: "Answering: a small card over whatever is on screen, to write or speak",
+    journey: "A journey: how long you have been at it, before and after, and its goals",
+    gym: "The gym: routines, muscles trained in the last 7 days, and your best",
+    workout: "A workout: sets to tick off, the rest timer, and a new best",
+    street: "Things to do: a street where every house is a day, and the plan for that day",
+    event: "One event: a poster, when, where and what it costs",
+    ask: "Asking what to do, answered on the phone",
+    moments: "A photo for every day",
     settings: "Settings: a switch for each kind of tracking",
   },
 
   // The pictures at the top.
-  shelf: ["today", "add", "goal", "week", "world"],
+  shelf: ["street", "today", "diary", "workout", "world"],
 
   roadmap: {
     now: [
@@ -525,7 +599,6 @@ const STATUS = {
     { name: "Week in review", why: "Every Sunday, one page: goals reached, moods, steps, and what stood out.", area: "Today", size: "medium", pick: true },
     { name: "What makes a good day", why: "Compares your moods with exercise, steps, screen time and people.", area: "Diary", size: "medium", pick: true },
     { name: "Find time for goals", why: "Four gym visits a week, and three free evenings: the calendar suggests when.", area: "Calendar", size: "medium" },
-    { name: "Things to do this weekend", why: "Picks from a public list of events, sorted on the phone by what you like. Needs internet for the list.", area: "Calendar", size: "large" },
     { name: "Ask your phone's assistant", why: "“What is on today?” answered from the app, where the phone allows it.", area: "Today", size: "medium" },
     { name: "Trip pages", why: "A country, its days, the route, photos and diary together.", area: "World", size: "large" },
     { name: "Share a picture of your map", why: "The world map as an image, made on the phone.", area: "World", size: "small" },
@@ -541,6 +614,11 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "Things to do: a street of events in seven cities, ideas for a free day, and questions answered on the phone." },
+    { date: "2026-12-23", text: "A style of its own: brush strokes and pen lines, faces for moods, an atlas of the world, and the sloth in quiet places." },
+    { date: "2026-12-23", text: "The gym: routines, workouts, a rest timer, new bests and a map of your muscles." },
+    { date: "2026-12-23", text: "Photo of the day, at a moment you do not choose." },
+    { date: "2026-12-23", text: "Journeys with photos over time, and counters for anything." },
     { date: "2026-12-23", text: "Today redesigned: one headline for what matters now, the day as a line, and goals as rings to tap." },
     { date: "2026-12-23", text: "The app has a new icon: a sloth having tea." },
     { date: "2026-12-23", text: "New check-in notification: faces for moods, and a card to write or speak your answer. Speech is understood by Gemini on phones that have it." },
