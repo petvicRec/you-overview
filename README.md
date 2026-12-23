@@ -22,6 +22,16 @@ read a JSON file.
 - `together` holds how parts use each other. Only add a link without a `state` if it is really in the app: check the code.
   When a "planned" or "missing" one is built, remove its `state`.
 
+## What can be tracked, and why
+
+`life.js` holds everything in a life that could be recorded (`areas`), what to add first (`first`), what people get from it
+(`worth`), what makes it good to use (`lessons`, `moments`), and what to leave alone (`leave`). Its first lines explain the words.
+
+- When something is built, set it to `"now"` in `areas`, take it out of `first`, and set its line in `moments` to `true`.
+- Every figure from research needs a `source` that was opened and says so. "sure" tells how well it is shown: a link between two
+  things is `"only linked"`, never more.
+- These things are not counted as features: they are what could be, not what was promised.
+
 ## What the words mean
 
 **Complete** is the number of `built` features divided by all of them. `ideas` are not counted. `direction` holds the big ideas, what similar apps teach, and the rules for choosing.

@@ -230,6 +230,62 @@
   .matrix .where { color: var(--faint); width: 20%; }
   .empty { padding: 26px 20px; color: var(--muted); }
 
+  /* Everything in a life */
+  .hours { padding: 18px 20px 20px; margin-bottom: 16px; }
+  .hours .strip { display: flex; gap: 3px; height: 30px; margin: 14px 0 12px; }
+  .hours .strip i { border-radius: 5px; background: #33507F; min-width: 0; }
+  .hours .strip i.no { background: none; border: 1.5px dashed var(--amber); }
+  .hours ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 20px; margin-bottom: 12px; }
+  .hours li { font-size: 13px; }
+  .hours li b { display: block; font-weight: 500; }
+  .hours .strip i { display: grid; place-items: center; font-style: normal; font-size: 12px; }
+  .hours li span { color: var(--faint); }
+  .hours li p { color: var(--muted); margin-top: 2px; }
+  .source { color: var(--faint); font-size: 12px; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; }
+  .source:hover { color: var(--text); }
+  .bylife { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 16px; }
+  .bylife .legend { margin: 0; }
+  .bylife #life-shown { margin-left: auto; color: var(--faint); font-size: 13px; }
+  .shelves { columns: 3; column-gap: 16px; }
+  .shelf-of { break-inside: avoid; margin-bottom: 16px; padding: 15px 8px 9px; }
+  .shelf-of header { display: flex; justify-content: space-between; gap: 12px; padding: 0 10px 8px; }
+  .shelf-of header p, .shelf-of header > span { color: var(--faint); font-size: 13px; }
+  .shelf-of li button { display: grid; grid-template-columns: 15px minmax(0, 1fr) auto; gap: 0 9px; width: 100%; padding: 5px 10px; border-radius: 8px; font-size: 13px; line-height: 1.4; text-align: left; align-items: start; }
+  .shelf-of li button svg { margin-top: 1.5px; }
+  .shelf-of li button:hover { background: var(--raised); }
+  .shelf-of li small { color: var(--faint); font-size: 12px; white-space: nowrap; }
+  .shelf-of li small.self { color: var(--blue); }
+  .shelf-of li p { grid-column: 2 / -1; color: var(--muted); display: none; }
+  .told-all { columns: 2; }
+  .told-all li p { display: block; }
+  .told-all li button { padding: 7px 10px; }
+  .step { padding: 18px 20px; display: flex; flex-direction: column; }
+  .step .place { color: var(--faint); font-size: 13px; }
+  .step h3 { font-size: 16px; margin: 1px 0 5px; }
+  .step p { color: var(--muted); font-size: 13px; }
+  .step .opens { margin: 12px 0 14px; }
+  .step .opens b { color: var(--text); font-weight: 500; }
+  .step footer { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .gain { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .gain header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .gain h3 { font-size: 16px; line-height: 1.35; }
+  .gain p { color: var(--muted); }
+  .gain .ours { color: var(--text); border-left: 2px solid var(--blue); padding-left: 12px; margin: 4px 0; }
+  .gain .source { margin-top: auto; align-self: flex-start; }
+  .worth { align-items: stretch; }
+  .sure { white-space: nowrap; font-size: 12px; color: var(--muted); padding-top: 3px; }
+  .sure .steps { margin-right: 7px; }
+  .learned td { color: var(--muted); vertical-align: top; width: 38%; }
+  .learned tbody th { font-weight: 500; vertical-align: top; }
+  .learned td + td { color: var(--text); }
+  .learned :is(th, td):not(:last-child) { padding-right: 24px; }
+  .learned .source { display: inline-block; margin-top: 4px; }
+  .moment header { display: flex; justify-content: space-between; padding: 14px 18px 10px; }
+  .moment header span { color: var(--faint); font-size: 13px; }
+  .moment li { display: flex; gap: 9px; padding: 6px 18px; font-size: 13px; line-height: 1.45; }
+  .moment li svg { margin-top: 2px; }
+  .moment ul { padding-bottom: 10px; }
+
   /* Roadmap and ideas */
   .thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .lane > header { display: flex; justify-content: space-between; padding: 14px 18px 12px; }
@@ -293,6 +349,7 @@
     .web { grid-template-columns: minmax(0, 1fr); }
     .told { border-left: 0; border-top: 1px solid var(--line); }
   }
+  @media (max-width: 1100px) { .shelves { columns: 2; } }
   @media (max-width: 960px) {
     html { scroll-padding-top: 68px; }
     .side { position: sticky; top: 0; z-index: 2; inset: auto; width: auto; flex-direction: row; background: var(--background); border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 12px; overflow-x: auto; scrollbar-width: none; }
@@ -309,6 +366,16 @@
     h2 { font-size: 20px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .leaves { columns: 1; }
+    .shelves { columns: 1; }
+    .shelf-of li button { padding: 9px 10px; }
+    .bylife #life-shown { margin-left: 0; }
+    .hours ul { grid-template-columns: minmax(0, 1fr); }
+    .learned thead { display: none; }
+    .learned tr { display: block; padding: 14px 16px; border-top: 1px solid var(--line); }
+    .learned tbody tr:first-child { border-top: 0; }
+    .learned tr > :is(th, td) { display: block; border: 0; padding: 0; width: auto; }
+    .learned td { margin-top: 6px; }
+    .learned td::before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; }
     .leaves button, .left .leaves button { min-height: 38px; }
     .mind { padding: 16px 14px 18px; }
     .flow { padding: 14px 24px 18px 12px; grid-template-columns: repeat(3, minmax(0, 88px)); }
@@ -360,11 +427,16 @@
   <a href="#together">Working together</a>
   <p class="group">The app</p>
   <div id="area-links" style="display: contents"></div>
-  <p class="group">The project</p>
-  <a href="#testing">Testing</a>
-  <a href="#direction">What next</a>
+  <p class="group">What it could be</p>
+  <a href="#life">What can be tracked <span id="life-count"></span></a>
+  <a href="#first">What to add first</a>
+  <a href="#worth">What people get from it</a>
+  <a href="#use">What makes it good to use</a>
+  <a href="#direction">Where it could go</a>
   <a href="#roadmap">Roadmap</a>
   <a href="#ideas">Ideas <span id="idea-count"></span></a>
+  <p class="group">The project</p>
+  <a href="#testing">Testing</a>
   <a href="#log">Log</a>
 </nav>
 
@@ -411,22 +483,39 @@
 
     <div id="parts"></div>
 
-    <section class="part" id="testing">
-      <div class="head"><div><h2>Testing</h2><p id="testing-text"></p></div></div>
-      <div class="card kinds"><table><thead><tr id="kinds-head"></tr></thead><tbody id="kinds"></tbody></table></div>
-      <div class="filters">
-        <select id="by-area" aria-label="Area"></select>
-        <select id="by-kind" aria-label="Tested with"></select>
-        <div class="choices" id="by-result" role="group" aria-label="Test result"></div>
-        <span class="muted shown" id="shown" role="status"></span>
-      </div>
-      <div class="card matrix"><table>
-        <thead><tr id="matrix-head"></tr></thead><tbody id="matrix"></tbody>
-      </table><p class="empty" id="nothing" hidden>No feature matches these filters.</p></div>
+    <section class="part" id="life">
+      <div class="head"><div><h2>What can be tracked</h2><p id="life-text"></p></div>
+        <div class="choices" id="life-detail" role="group" aria-label="How much to show"></div></div>
+      <div class="card hours" id="hours"></div>
+      <div class="bylife"><div class="legend" id="life-state" role="group" aria-label="In the app or not"></div>
+        <select id="life-how" aria-label="How it gets in"></select><span id="life-shown" aria-live="polite"></span></div>
+      <div class="shelves" id="shelves"></div>
+      <p class="hint">Tap anything to see what it is good for. All of it would stay on the phone, and each kind would be off until you turn it on.</p>
+    </section>
+
+    <section class="part" id="first">
+      <div class="head"><div><h2>What to add first</h2><p>A suggested order. These fill themselves or take one tap, happen on most days, and make the other parts better.</p></div></div>
+      <div class="thirds even" id="first-steps"></div>
+    </section>
+
+    <section class="part" id="worth">
+      <div class="head"><div><h2>What people get from it</h2><p>What research and long-time trackers say, and how sure it is.</p></div></div>
+      <div class="columns worth" id="gains"></div>
+    </section>
+
+    <section class="part" id="use">
+      <div class="head"><div><h2>What makes it good to use</h2><p>Record widely what costs nothing. Ask rarely. Give something back every day.</p></div></div>
+      <div class="thirds even" id="moments"></div>
+      <h3 class="rules-title">What others learned the hard way</h3>
+      <div class="card learned"><table>
+        <thead><tr><th scope="col">Lesson</th><th scope="col">What happened</th><th scope="col">So this app should</th></tr></thead>
+        <tbody id="lessons"></tbody></table></div>
+      <h3 class="rules-title">Better left alone</h3>
+      <ul class="thirds even rules" id="leave"></ul>
     </section>
 
     <section class="part" id="direction">
-      <div class="head"><div><h2>What next</h2><p id="lead"></p></div></div>
+      <div class="head"><div><h2>Where it could go</h2><p id="lead"></p></div></div>
       <div class="columns big" id="big"></div>
       <div class="card similar"><table>
         <thead><tr><th scope="col">Similar app</th><th scope="col">Does well</th><th scope="col">Worth taking</th><th scope="col">Worth leaving</th></tr></thead>
@@ -446,6 +535,20 @@
       <div id="pool"></div>
     </section>
 
+    <section class="part" id="testing">
+      <div class="head"><div><h2>Testing</h2><p id="testing-text"></p></div></div>
+      <div class="card kinds"><table><thead><tr id="kinds-head"></tr></thead><tbody id="kinds"></tbody></table></div>
+      <div class="filters">
+        <select id="by-area" aria-label="Area"></select>
+        <select id="by-kind" aria-label="Tested with"></select>
+        <div class="choices" id="by-result" role="group" aria-label="Test result"></div>
+        <span class="muted shown" id="shown" role="status"></span>
+      </div>
+      <div class="card matrix"><table>
+        <thead><tr id="matrix-head"></tr></thead><tbody id="matrix"></tbody>
+      </table><p class="empty" id="nothing" hidden>No feature matches these filters.</p></div>
+    </section>
+
     <section class="part" id="log">
       <div class="head"><div><h2>Log</h2></div></div>
       <div class="thirds log">
@@ -461,6 +564,7 @@
 <dialog id="feature" aria-labelledby="feature-name"></dialog>
 
 <script src="status.js"></script>
+<script src="life.js"></script>
 <script>
 "use strict";
 const STATES = { built: "Built", building: "Being built", planned: "Planned", missing: "Missing" };
@@ -471,6 +575,10 @@ const SIZES = { small: "Small", medium: "Medium", large: "Large" };
 /** How far a feature is, worked out from its state and its tests. */
 const MATURITY = { proven: "Proven on a real phone", checked: "Works on the emulator", unproven: "Built, not fully checked", building: "Being built", planned: "Planned", missing: "Missing" };
 const LEVELS = { none: "Not started", early: "Early", good: "Good", strong: "Strong" };
+/** What a life holds: whether the app has it, and how it gets in. */
+const KEPT = { now: "Recorded today", hand: "You can keep it by hand", could: "Not there yet" };
+const WAYS = { self: ["by itself", "By itself"], device: ["watch or scale", "From a watch, ring or scale"], tap: ["one tap", "With one tap"], words: ["a few words", "In a few words"], photo: ["a photo", "With a photo"] };
+const SURE = { "weak": "Hardly shown", "only linked": "Linked, not proven", "some": "Some evidence", "well shown": "Well shown" };
 const NONE = "not applicable";
 const LOOK = { built: "good", building: "some", planned: "none", missing: "none", "passed": "good", "partly": "some", "not tested": "none" };
 
@@ -500,7 +608,7 @@ function sign(name) {
     "not tested": '<circle cx="8" cy="8" r="6.25" fill="none" stroke="#7F8791" stroke-width="1.5"/>',
     [NONE]: '<path d="M5.5 8h5" stroke="#7F8791" stroke-width="1.5" stroke-linecap="round"/>',
     "open": '<path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="#7F8791" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
-  }[name === "checked" ? "built" : name];
+  }[{ checked: "built", now: "built", hand: "unproven", could: "missing" }[name] ?? name];
   return box;
 }
 
@@ -545,6 +653,15 @@ function read(data) {
     if (state && !["planned", "missing"].includes(state)) problems.push(`Working together, ${from} and ${to}: unknown state "${state}".`);
   }
   for (const picture of new Set(areas.flatMap(area => area.pictures ?? []))) if (!data.pictures?.[picture]) problems.push(`The picture "${picture}" has no description.`);
+  if (typeof LIFE === "undefined") problems.push("The file life.js could not be read. It is missing, or has a typing mistake.");
+  else {
+    for (const area of LIFE.areas) for (const [name, how, state] of area.things) {
+      if (!Object.hasOwn(WAYS, how)) problems.push(`life.js, ${name}: unknown way in "${how}".`);
+      if (!Object.hasOwn(KEPT, state)) problems.push(`life.js, ${name}: unknown state "${state}".`);
+    }
+    for (const { name, sure } of LIFE.worth) if (!Object.hasOwn(SURE, sure)) problems.push(`life.js, ${name}: unknown word for how sure it is, "${sure}".`);
+    for (const { name, how, size } of LIFE.first) if (!Object.hasOwn(WAYS, how) || !Object.hasOwn(SIZES, size)) problems.push(`life.js, ${name}: unknown way in or size.`);
+  }
   return { areas, problems };
 }
 
@@ -901,6 +1018,85 @@ function showTesting(features) {
   filter();
 }
 
+const source = ([name, link]) => make("a", { class: "source", href: link, target: "_blank", rel: "noopener noreferrer" }, name);
+const steps3 = amount => make("span", { class: "steps", "aria-hidden": "true" }, ...[1, 2, 3].map(step => make("i", step <= amount ? { class: "on" } : {})));
+
+/** What a life holds, what of it is recorded, and what the rest would be good for. */
+function showLife(life) {
+  const things = life.areas.flatMap(area => area.things.map(([name, how, state, about, note]) => ({ area: area.name, name, how, state, about, note })));
+  const alone = count(things, thing => thing.state === "could" && ["self", "device"].includes(thing.how));
+  $("life-count").textContent = String(things.length);
+  $("life-text").textContent = `${things.length} things in ${life.areas.length} parts of life. ${count(things, t => t.state === "now")} are recorded today. Of the ${count(things, t => t.state === "could")} that are not there yet, ${alone} would need no typing at all. ${life.lead}`;
+
+  const width = part => part.hours / life.day.parts.reduce((sum, other) => sum + other.hours, 0) * 100;
+  $("hours").append(make("h3", {}, life.day.text),
+    make("div", { class: "strip", "aria-hidden": "true" }, ...life.day.parts.map((part, index) => { const piece = make("i", { class: part.known }, String(index + 1)); piece.style.flex = `${width(part)} 1 0`; return piece; })),
+    make("ul", {}, ...life.day.parts.map((part, index) => make("li", {}, make("b", {}, `${index + 1}. ${part.name}`), make("span", {}, `${part.hours.toFixed(1)} hours`), make("p", {}, part.note)))), source(life.day.source));
+
+  const open = thing => {
+    const box = $("feature");
+    const close = make("button", { type: "button", class: "close", "aria-label": "Close" }, "×");
+    close.addEventListener("click", () => box.close());
+    box.replaceChildren(
+      make("header", {}, make("div", {}, make("h3", { id: "feature-name" }, thing.name), make("p", { class: "muted" }, thing.area)), close),
+      make("p", { class: "at" }, sign(thing.state), `${KEPT[thing.state]} · ${WAYS[thing.how]?.[1] ?? ""}`),
+      make("div", { class: "detail" }, make("p", {}, thing.about), ...(thing.note ? [make("p", { class: "muted" }, thing.note)] : [])));
+    box.showModal();
+  };
+  const shelves = life.areas.map(area => {
+    const own = things.filter(thing => thing.area === area.name).map(thing => {
+      const button = make("button", { type: "button" }, sign(thing.state), make("span", {}, thing.name, make("span", { class: "hidden-text" }, `, ${KEPT[thing.state]}`)),
+        make("small", { class: thing.how }, WAYS[thing.how]?.[0] ?? ""), make("p", {}, thing.about));
+      button.addEventListener("click", () => open(thing));
+      return { thing, item: make("li", {}, button) };
+    });
+    const number = make("span", {});
+    return { own, number, box: make("article", { class: "card shelf-of" }, make("header", {}, make("div", {}, make("h3", {}, area.name), make("p", {}, area.asks)), number), make("ul", {}, ...own.map(({ item }) => item))) };
+  });
+  $("shelves").append(...shelves.map(({ box }) => box));
+
+  let state = null, how = "all";
+  const filter = () => {
+    let shown = 0;
+    for (const { own, box, number } of shelves) {
+      for (const { thing, item } of own) item.hidden = state !== null && thing.state !== state || how !== "all" && thing.how !== how;
+      const here = count(own, ({ item }) => !item.hidden);
+      box.hidden = !here;
+      number.textContent = String(here);
+      shown += here;
+    }
+    $("life-shown").textContent = shown === things.length ? "" : `${shown} of ${things.length}`;
+  };
+  const buttons = Object.entries(KEPT).map(([key, label]) => {
+    const button = make("button", { type: "button", "aria-pressed": "false" }, sign(key), label, make("span", {}, String(count(things, thing => thing.state === key))));
+    button.addEventListener("click", () => {
+      state = state === key ? null : key;
+      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button && state !== null));
+      filter();
+    });
+    return button;
+  });
+  $("life-state").append(...buttons);
+  $("life-how").append(make("option", { value: "all" }, "Every way in"), ...Object.entries(WAYS).map(([key, [, label]]) => make("option", { value: key }, label)));
+  $("life-how").addEventListener("change", event => { how = event.target.value; filter(); });
+  choices($("life-detail"), { names: "Names", all: "With reasons" }, value => $("shelves").classList.toggle("told-all", value === "all"));
+  filter();
+
+  $("first-steps").append(...life.first.map((step, index) => make("article", { class: "card step" }, make("span", { class: "place" }, String(index + 1)), make("h3", {}, step.name), make("p", {}, step.why),
+    make("p", { class: "opens" }, "Makes better: ", make("b", {}, step.opens.join(", "))),
+    make("footer", {}, make("span", { class: "tag strong" }, WAYS[step.how]?.[1] ?? ""), make("span", { class: "tag" }, `${SIZES[step.size]} amount of work`)))));
+
+  $("gains").append(...life.worth.map(gain => make("article", { class: "card gain" },
+    make("header", {}, make("h3", {}, gain.name), make("span", { class: "sure" }, steps3(Object.keys(SURE).indexOf(gain.sure)), SURE[gain.sure] ?? "")),
+    make("p", {}, gain.about), make("p", { class: "ours" }, gain.app), source(gain.source))));
+
+  $("moments").append(...life.moments.map(moment => make("article", { class: "card moment" }, make("header", {}, make("h3", {}, moment.when), make("span", {}, moment.takes)),
+    make("ul", {}, ...moment.items.map(([text, there]) => make("li", there ? {} : { class: "muted" }, sign(there ? "now" : "could"), make("span", {}, text, make("span", { class: "hidden-text" }, there ? ", works today" : ", not there yet"))))))));
+  $("lessons").append(...life.lessons.map(lesson => make("tr", {}, make("th", { scope: "row" }, lesson.name),
+    make("td", { "data-label": "What happened" }, lesson.learned, document.createElement("br"), source(lesson.source)), make("td", { "data-label": "So this app should" }, lesson.so))));
+  $("leave").append(...life.leave.map(item => make("li", {}, make("b", {}, item.name), make("p", {}, item.why))));
+}
+
 function showDirection({ lead = "", big = [], similar = [], rules = [] } = {}) {
   $("lead").textContent = lead;
   $("big").append(...big.map(idea => make("article", { class: "card vision" },
@@ -966,7 +1162,7 @@ function followReading() {
 function showProblems(problems) {
   if (!problems.length) return;
   $("problems").hidden = false;
-  $("problems").append(make("h3", {}, "Check status.js"), make("ul", {}, ...problems.map(text => make("li", {}, text))));
+  $("problems").append(make("h3", {}, "Check the data"), make("ul", {}, ...problems.map(text => make("li", {}, text))));
 }
 
 if (typeof STATUS === "undefined") {
@@ -986,6 +1182,7 @@ if (typeof STATUS === "undefined") {
   showTogether(STATUS.together);
   showAreas(areas);
   showTesting(features);
+  if (typeof LIFE !== "undefined") showLife(LIFE);
   showDirection(STATUS.direction);
   showPlans(STATUS);
   showLog(STATUS);
