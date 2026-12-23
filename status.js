@@ -26,7 +26,7 @@
   ideas     Things the app could do one day, in groups. They do not count as missing.
 */
 const STATUS = {
-  updated: "2026-12-23",
+  updated: "2026-12-24",
   app: "You",
   about: "One private place for a life: plans, goals, gym, diary, places and things to do. Everything recorded stays on the phone. Android first, iPhone later.",
 
@@ -34,10 +34,10 @@ const STATUS = {
     {
       name: "Today", icon: "sun",
       level: "strong",
-      best: "The whole day on one page, and one line to add anything.",
+      best: "What you did today in one look: your path on a map and how far, with the whole day one tap away.",
       weak: "Nothing on the home screen of the phone: you have to open the app.",
-      summary: "Opens first. What matters now in large letters, the day as one line, goals as rings to tap, and one tap for how it was.",
-      pictures: ["today", "calm", "add", "voice", "tour"],
+      summary: "Opens first and shows what you did: the path of the day on a map, steps and distance, one tap for the day hour by hour, for goals and how it was. Planning is in the calendar.",
+      pictures: ["today", "yourday", "calm", "add", "voice", "tour"],
       features: [
         {
           name: "Add anything in one line",
@@ -58,10 +58,16 @@ const STATUS = {
           tests: { unit: "partly", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles, but the pages were not opened."] },
         },
         {
-          name: "The day's schedule",
-          about: "What is on now or comes next, the whole day as one line, and the events. What is over is folded into one row.",
+          name: "Today's path on a map",
+          about: "Only the way of that day, from dark in the morning to bright, with a glow where you are now. It moves along when you choose another day.",
           state: "built",
-          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "passed" },
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles."] },
+        },
+        {
+          name: "Your day, in order",
+          about: "Tap the map for the day hour by hour: places, the way in between, workouts and plans, going on in dots to what is still to come.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles."] },
         },
         {
           name: "Goals at a glance",
@@ -71,7 +77,7 @@ const STATUS = {
         },
         {
           name: "Activity figures",
-          about: "Steps, distance and screen time, each with its last seven days.",
+          about: "Steps, distance and screen time in large figures, with the steps by hour. Each opens its last seven days.",
           state: "built",
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
         },
@@ -90,8 +96,14 @@ const STATUS = {
       best: "Counts times, hours or a unit of your own, and always says if you are on track.",
       weak: "Changing a target also changes how the past looks, and a walk does not count by itself.",
       summary: "What you want to do every day, week or month, counted in times, sessions, hours or a unit of your own.",
-      pictures: ["goals", "goal", "monthly"],
+      pictures: ["timeleft", "goals", "goal", "monthly"],
       features: [
+        {
+          name: "Time left, as a moon that gets thinner",
+          about: "The moon is full when a day, week or month begins, and a thin crescent at its end. Next to it stands how long is left, and each goal says what it still takes.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles."] },
+        },
         {
           name: "Goals per day, week or month",
           about: "Such as 8 glasses a day, the gym 5 times a week, or dinner with friends twice a month.",
@@ -699,9 +711,11 @@ const STATUS = {
     add: "Adding: one line, and what the app understood of it",
     tour: "Tour: everything the app does, and what was tried is lit",
     voice: "Speaking: the words appear in the line while you talk",
-    today: "Today: what comes next, the day as a line, and goals as rings to tap",
-    calm: "Today with nothing planned and no goals: only the sloth, the diary and activity",
-    goals: "Goals: what counts for today and for this week, with every day marked",
+    today: "Today: your path on the map, how far you went, and your steps by hour",
+    calm: "Today in the morning: the path so far",
+    goals: "Goals: what counts for today and for this week, with journeys, counters and last times next to it",
+    timeleft: "One goal: the moon is the time that is left, the blue ring what is done, and below it what it still takes",
+    yourday: "One tap on the map: the day hour by hour",
     goal: "One goal: weeks in a row, the last 12 weeks and every day",
     monthly: "A monthly goal: every day of this month, and the last 12 months",
     week: "Calendar: a week with coloured events",
@@ -776,15 +790,15 @@ const STATUS = {
       { from: "Gym", to: "Diary", how: "The day tells what you trained and which bests you beat." },
       { from: "Places", to: "Goals", how: "A visit counts for a goal: once a day, or for the time you were there." },
       { from: "Places", to: "Diary", how: "The day tells where you were, and for how long." },
-      { from: "Places", to: "Today", how: "Shows where you are now, and since when." },
-      { from: "Steps", to: "Today", how: "Steps and distance with the last seven days." },
+      { from: "Places", to: "Today", how: "The path of the day on a map, and behind it every place in the order you were there." },
+      { from: "Steps", to: "Today", how: "Steps and distance, and the steps by hour." },
       { from: "Steps", to: "Diary", how: "Each day keeps its steps and distance." },
-      { from: "Phone use", to: "Today", how: "Screen time with the last seven days." },
+      { from: "Phone use", to: "Today", how: "Screen time of the day." },
       { from: "Phone use", to: "Diary", how: "Each day keeps its screen time." },
       { from: "Check-ins", to: "Photo of the day", how: "The question for a photo is a check-in, with its own hours." },
       { from: "Check-ins", to: "Diary", how: "An answer or a mood is added to that day." },
       { from: "Calendar", to: "Last time", how: "A dentist appointment counts as planned. Afterwards the app asks if it happened." },
-      { from: "Calendar", to: "Today", how: "What is on now, what comes next, and the day as one line." },
+      { from: "Calendar", to: "Today", how: "One row says what comes next. The hours of the day have the plans between the places." },
       { from: "Calendar", to: "Diary", how: "What was planned is part of what the day was." },
       { from: "Goals", to: "Today", how: "Rings to tap." },
       { from: "Goals", to: "Journeys", how: "Goals can belong to a journey." },
@@ -792,10 +806,8 @@ const STATUS = {
       { from: "Counters", to: "Today", how: "One tap adds one." },
       { from: "Counters", to: "Journeys", how: "Counters can belong to a journey." },
       { from: "Counters", to: "Diary", how: "The day tells how many." },
-      { from: "Last time", to: "Today", how: "Mentioned when it is about time again." },
       { from: "Last time", to: "Diary", how: "What was done shows on its day." },
       { from: "Photo of the day", to: "Diary", how: "The photo leads the page of its day." },
-      { from: "Things to do", to: "Today", how: "A taste of the coming weekend." },
       { from: "Diary", to: "Today", how: "A mood in one tap, from Today." },
       { from: "Steps", to: "Goals", how: "A walk or a run could count for a goal by itself.", state: "planned" },
       { from: "People", to: "Diary", how: "Who you were with, and how they were.", state: "planned" },
@@ -937,6 +949,8 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-24", text: "Goals show how much time is left, as a moon that gets thinner." },
+    { date: "2026-12-23", text: "Today shows what you did: the path of the day on a map, steps and distance, and one tap for the day hour by hour. Goals have new, clearer rings. Planning moved to the calendar, and Goals has four clear parts." },
     { date: "2026-12-23", text: "Bubbles of friends overlap: somebody you know from two places sits where they meet, and a new group around a friend takes one line of names." },
     { date: "2026-12-23", text: "People is one picture now: family and friends around you, with zoom, and a tap shows how somebody belongs to you." },
     { date: "2026-12-23", text: "One map of where your time goes, by day, week, month or year: it glows where you stay longest, and a tap gives a warm spot a name." },
