@@ -271,9 +271,21 @@ const STATUS = {
     },
     {
       name: "Diary",
-      summary: "One line a day about what you did or how you feel, asked at the times you choose. Your moods become a pattern you can see.",
-      pictures: ["diary", "moments", "checkins", "checkin", "popup", "answer"],
+      summary: "Every day fills itself with what happened. Add a line about what you did or how you feel, asked at the times you choose, and your moods become a pattern you can see.",
+      pictures: ["diary", "day", "moments", "checkins", "checkin", "popup", "answer"],
       features: [
+        {
+          name: "The day writes itself",
+          about: "Every day is there without writing: a few sentences, the figures, and places, workouts and plans hour by hour.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "Only compiled for it."] },
+        },
+        {
+          name: "Written by the phone's own AI",
+          about: "Turns the facts of a day into natural sentences. Anything that is not in the facts is refused, and nothing is saved until you want it.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["partly", "Google's AI does not run on an emulator, so a stand-in was used for it."], phone: "not tested", iphone: ["not tested", "Apple's AI wrote six made-up days well, but on a computer, not in the app."] },
+        },
         {
           name: "Daily entry",
           about: "One short entry a day about what you did or how you feel.",
@@ -557,7 +569,8 @@ const STATUS = {
     week: "Calendar: a week with coloured events",
     agenda: "Calendar: a list of what is coming up",
     month: "Calendar: a month, with the chosen day below",
-    diary: "Diary: a small face for the mood of every day, and the latest entries",
+    diary: "Diary: today so far, told by the app itself, and a small face for the mood of every day",
+    day: "One day of the diary: a photo, a few sentences made from the day, how it was, and its figures",
     world: "World: countries visited in the colours of an atlas, wishes dashed",
     movement: "Movement: steps of the last 7 days and places",
     phone: "Phone: screen time and the most used apps",
@@ -582,9 +595,6 @@ const STATUS = {
   direction: {
     lead: "The app already records a life. Next, the parts should know about each other, so that you type less and understand more. The examples below are made up.",
     big: [
-      { name: "The day writes itself", question: "What did I do today?",
-        about: "In the evening the diary holds a draft, made on the phone from your places, photos, workouts and plans. Change a word, add how it felt, done.",
-        example: "Climbing until eight, then a walk home by the river. 9,400 steps. How was it?", uses: ["Diary", "Movement", "Calendar", "Gym"] },
       { name: "What makes a good day", question: "What is good for me?",
         about: "Every Sunday one page: what you reached, how you felt, and one or two things that go together. Only said once there are enough days to mean it.",
         example: "8 of your 10 best days had a workout or a long walk. Thursday evening is still free.", uses: ["Diary", "Goals", "Gym", "Phone use"] },
@@ -624,7 +634,6 @@ const STATUS = {
     ],
     next: [
       { name: "Goals that fill themselves", why: "The first step to typing less: a workout, a walk or a place counts by itself." },
-      { name: "The day writes itself", why: "Makes the diary effortless, which is what all the rest learns from." },
       { name: "The Sunday page", why: "Week in review and what makes a good day, in one place." },
       { name: "Home screen widget", why: "One tap for a goal, a counter or a mood, without opening the app." },
       { name: "App lock", why: "The diary and places deserve more than the phone's own lock." },
@@ -642,7 +651,6 @@ const STATUS = {
   // pick: true marks the ones suggested to try first.
   ideas: [
     { group: "Less typing", name: "Goals that fill themselves", why: "Arriving at the gym counts as a visit, and a walk adds its kilometres.", size: "medium", pick: true },
-    { group: "Less typing", name: "The day writes itself", why: "A draft of the day in the diary, from places, photos, workouts and plans.", size: "large", pick: true },
     { group: "Less typing", name: "Sleep, weight and heart rate", why: "Read from the phone's own health store, if a watch, a scale or another app records them.", size: "medium" },
     { group: "Less typing", name: "Find time for goals", why: "Four gym visits a week, and three free evenings: the calendar suggests when.", size: "medium" },
     { group: "Less typing", name: "Bedtime, estimated", why: "The last and first use of the phone show roughly when you slept.", size: "small" },
@@ -675,6 +683,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "The day writes itself: every day in the diary fills itself, hour by hour, with a few sentences to keep or change." },
     { date: "2026-12-23", text: "New on this page: where the app could go next, and what similar apps teach." },
     { date: "2026-12-23", text: "Things to do: a street of events in seven cities, ideas for a free day, and questions answered on the phone." },
     { date: "2026-12-23", text: "A style of its own: brush strokes and pen lines, faces for moods, an atlas of the world, and the sloth in quiet places." },
