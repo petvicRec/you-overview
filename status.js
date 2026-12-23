@@ -407,9 +407,9 @@ const STATUS = {
         },
         {
           name: "Friends in bubbles",
-          about: "Groups with a name and colour, and how you know each other. One friend can be in several.",
+          about: "Groups with a name and colour. They overlap where they share a friend, and show whom they have in common. Several names can be added at once.",
           state: "built",
-          tests: { unit: ["partly", "How they are placed is covered."], emulator: "passed", phone: "not tested", iphone: ["not tested", "Only compiled for it."] },
+          tests: { unit: ["partly", "How they are placed, overlap and share people is covered."], emulator: "passed", phone: "not tested", iphone: ["not tested", "Only compiled for it."] },
         },
         {
           name: "Everybody in one picture",
@@ -937,6 +937,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "Bubbles of friends overlap: somebody you know from two places sits where they meet, and a new group around a friend takes one line of names." },
     { date: "2026-12-23", text: "People is one picture now: family and friends around you, with zoom, and a tap shows how somebody belongs to you." },
     { date: "2026-12-23", text: "One map of where your time goes, by day, week, month or year: it glows where you stay longest, and a tap gives a warm spot a name." },
     { date: "2026-12-23", text: "The map of everything is new and at the top: tap a part to look inside, point at it to see what it works with, and find any feature by its name." },
