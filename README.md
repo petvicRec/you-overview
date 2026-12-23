@@ -15,6 +15,8 @@ read a JSON file.
 
 - The **map** is made from the features. How mature each one is follows from its `state` and `tests`, so there is nothing to
   keep up to date: a built feature that passed on the emulator "works on the emulator", and one that passed on a phone is "proven".
+- The map is drawn by `map.js`. A new area needs an `icon` (one of `ICONS` there), and a `short` name when its own is long.
+  `homes` in `together` says in which area a part lives, so that the map knows which areas use each other.
 - Each area has a `level`, and `best` and `weak` in one sentence each. That is a judgement. Look at it again when an area changes.
   "strong": complete enough to rely on, and it does something special. "good": useful, with gaps you would notice.
   "early": a first version, or its core is not proven yet. "none": not started.

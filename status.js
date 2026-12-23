@@ -4,6 +4,7 @@
   Pictures must show made-up data only.
 
   areas     What the app consists of. Each has a summary, pictures and features.
+    icon    its drawing on the map, one of ICONS in map.js. short: a shorter name for the map, when the name is long.
     level   how mature the area is, a judgement: "none", "early", "good" or "strong". best and weak say why, in a sentence each.
     state   "built"     finished and in the app
             "building"  being worked on, or in the app but not finished
@@ -18,6 +19,7 @@
             To add a short note, write ["partly", "What is missing"].
   verdict   The strong and weak sides of the app as a whole. Each weak one says what would help.
   together  How parts work together. columns are the parts from left to right, links go from one to another, with how.
+            homes says in which area a part lives, when it has another name: the map needs it.
             state "missing" is a link that would make sense but does not exist, "planned" one that is agreed. both: it goes both ways.
   direction Where the app could go: the big ideas, what similar apps do well, and rules for choosing.
   roadmap   What comes now, next and later.
@@ -30,7 +32,7 @@ const STATUS = {
 
   areas: [
     {
-      name: "Today",
+      name: "Today", icon: "sun",
       level: "strong",
       best: "The whole day on one page, and one line to add anything.",
       weak: "Nothing on the home screen of the phone: you have to open the app.",
@@ -83,7 +85,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Goals",
+      name: "Goals", icon: "target",
       level: "strong",
       best: "Counts times, hours or a unit of your own, and always says if you are on track.",
       weak: "Changing a target also changes how the past looks, and a walk does not count by itself.",
@@ -156,7 +158,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Counters, journeys and gym",
+      name: "Counters, journeys and gym", short: "Counters and gym", icon: "weights",
       level: "strong",
       best: "The gym knows your last weights and your best, and workouts count for goals.",
       weak: "No whole workout has been logged in a real gym yet.",
@@ -202,7 +204,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Calendar",
+      name: "Calendar", icon: "calendar",
       level: "good",
       best: "Planning is one tap or one line, with repeating events and reminders.",
       weak: "No events over several days, and nothing from calendars you already use.",
@@ -272,7 +274,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Things to do",
+      name: "Things to do", icon: "ticket",
       level: "good",
       best: "Ideas that fit around your plans, and one tap puts them in the calendar.",
       weak: "Depends on one public list of seven cities, and the answers by the phone's AI were never tried for real.",
@@ -300,7 +302,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Diary",
+      name: "Diary", icon: "book",
       level: "strong",
       best: "Every day fills itself from the rest of the app, even if you write nothing.",
       weak: "It does not know who you were with, and the version written by the phone's AI was never tried for real.",
@@ -390,7 +392,7 @@ const STATUS = {
       ],
     },
     {
-      name: "People",
+      name: "People", icon: "people",
       level: "early",
       best: "A tree that works out who everybody is to you.",
       weak: "Works with no other part yet: people cannot be added to a day or a plan.",
@@ -414,7 +416,7 @@ const STATUS = {
       ],
     },
     {
-      name: "World",
+      name: "World", icon: "globe",
       level: "good",
       best: "A map you want to fill, with states, wishes and always a next goal.",
       weak: "Stands alone: trips are not linked to the diary, photos or places.",
@@ -474,7 +476,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Movement",
+      name: "Movement", icon: "route",
       level: "early",
       best: "Your own places, where visits count by themselves.",
       weak: "Everything depends on real sensors, and their accuracy and battery use are unknown.",
@@ -555,7 +557,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Phone use",
+      name: "Phone use", short: "Phone", icon: "phone",
       level: "early",
       best: "Time per app and website, next to the rest of your day.",
       weak: "It only shows. There are no limits, and the version to download leaves websites out.",
@@ -580,7 +582,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Privacy and data",
+      name: "Privacy and data", short: "Privacy", icon: "lock",
       level: "good",
       best: "Nothing recorded is sent anywhere, updates keep everything, and a backup brings it all back.",
       weak: "No lock on the app or on the backup file.",
@@ -630,7 +632,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Platforms",
+      name: "Platforms", icon: "layers",
       level: "early",
       best: "One set of code for both kinds of phone.",
       weak: "iPhone has no tracking, reminders or backup yet.",
@@ -666,7 +668,7 @@ const STATUS = {
       ],
     },
     {
-      name: "Two people",
+      name: "Two people", icon: "rings",
       level: "none",
       best: "A clear idea of what to share, and what never.",
       weak: "Not started, and it needs a safe way to connect two phones.",
@@ -743,6 +745,7 @@ const STATUS = {
 
   // How parts work together.
   together: {
+    homes: { "Add line": "Today", "Check-ins": "Diary", "Gym": "Counters, journeys and gym", "Counters": "Counters, journeys and gym", "Journeys": "Counters, journeys and gym", "Last time": "Counters, journeys and gym", "Photo of the day": "Diary", "Places": "Movement", "Steps": "Movement" },
     columns: [
       { name: "What goes in", parts: ["Add line", "Things to do", "Check-ins", "Gym", "Places", "Steps", "Phone use"] },
       { name: "What is kept", parts: ["Calendar", "Last time", "Counters", "Goals", "Photo of the day", "World", "People"] },
@@ -923,6 +926,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-23", text: "The map of everything is new and at the top: tap a part to look inside, point at it to see what it works with, and find any feature by its name." },
     { date: "2026-12-23", text: "New on this page: 143 things in a life that could be tracked, what to add first, what people get from it, and what makes such an app good to use. More ideas, and a new order for the roadmap." },
     { date: "2026-12-23", text: "New on this page: a map of everything in the app, how parts work together, and the strong and weak sides." },
     { date: "2026-12-23", text: "People: a family tree that starts with you, and friends in bubbles." },

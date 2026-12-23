@@ -103,28 +103,92 @@
   .legend button:hover { color: var(--text); border-color: var(--edge); }
   .legend button[aria-pressed="true"] { color: var(--text); background: var(--raised); border-color: var(--faint); }
   .legend button span { color: var(--faint); }
-  .mind { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); gap: 0 56px; padding: 28px 24px; align-items: center; }
   .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .wires path { fill: none; stroke: var(--edge); stroke-width: 1.4; transition: stroke .15s, opacity .15s; }
   .wires .lit { stroke: var(--blue); }
-  .heart { position: relative; width: 84px; height: 84px; border-radius: 24px; border: 1px solid var(--edge); background: var(--raised); display: grid; place-items: center; }
-  .heart img { width: 56px; height: 56px; border-radius: 14px; }
-  .wing { display: grid; gap: 20px; }
-  .branch { position: relative; display: flex; align-items: center; gap: 34px; }
-  .left .branch { flex-direction: row-reverse; }
-  .limb { position: relative; width: 158px; flex: none; padding: 9px 12px 10px; border: 1px solid var(--edge); border-radius: 11px; background: var(--raised); }
-  .limb:hover { border-color: var(--faint); }
-  .limb b { display: block; font-weight: 600; line-height: 1.3; }
-  .limb small { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 12px; color: var(--muted); }
   .steps { display: inline-flex; gap: 2px; vertical-align: 1px; }
   .steps i { width: 11px; height: 5px; border-radius: 1.5px; background: #2B3037; }
   .steps i.on { background: var(--blue); }
-  .leaves { min-width: 0; flex: 1; }
-  .leaves button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 23px; font-size: 13px; border-radius: 6px; padding: 0 5px; line-height: 1.3; }
-  .leaves button:hover { background: var(--raised); }
-  .leaves .off button { color: var(--muted); }
-  .left .leaves button { flex-direction: row-reverse; text-align: right; }
-  .folded .leaves { visibility: hidden; height: 0; overflow: hidden; }
+  .mind { position: relative; height: clamp(540px, calc(100vh - 250px), 760px); overflow: hidden; background: radial-gradient(ellipse at 50% 52%, #161B24 0, var(--surface) 62%); user-select: none; -webkit-user-select: none; }
+  .mind canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #mind-items :is(.heart, .node, .leaf) { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+  .heart:focus-visible, .node:focus-visible, .leaf:focus-visible { outline: 0; }
+  .heart { z-index: 2; }
+  .heart img { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 30px; border: 1px solid var(--edge); box-shadow: 0 0 0 7px rgba(122, 167, 255, .07); transform: scale(var(--size)); }
+  .heart:focus-visible img { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .node { z-index: 2; text-align: center; }
+  .disc { position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #14181E; transform: scale(var(--size)); }
+  .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 26px 2px rgba(122, 167, 255, .5); opacity: 0; transition: opacity .25s; }
+  .node:hover .disc::after, .node.open .disc::after, .node:focus-visible .disc::after { opacity: 1; }
+  .icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ring { position: absolute; inset: 0; }
+  .ring circle { fill: none; stroke-width: 2.6; }
+  .ring .rail { stroke: #2B323C; }
+  .ring .done { stroke: var(--blue); stroke-linecap: round; }
+  .node .name { position: absolute; left: -62px; top: calc(28px * var(--size) + 5px); width: 124px; line-height: 1.2; pointer-events: none; text-shadow: 0 0 5px #11151B, 0 0 5px #11151B, 0 0 9px #11151B; transition: opacity .2s; }
+  .node .name b { display: block; font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
+  .node .name small { font-size: 12px; color: var(--muted); }
+  .node.east .name { left: calc(28px * var(--size) + 9px); top: -17px; text-align: left; }
+  .node.west .name { left: auto; right: calc(28px * var(--size) + 9px); top: -17px; text-align: right; }
+  .leaf svg { position: absolute; left: -7.5px; top: -7.5px; transform: scale(var(--size)); transition: scale .15s; }
+  .leaf::before { content: ""; position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; }
+  .leaf:hover svg { scale: 1.5; }
+  .leaf > span:not(.hidden-text) { position: absolute; left: 11px; top: 0; width: max-content; max-width: 240px; padding: 5px 8px; border-radius: 8px; font-size: 13px; line-height: 1.25; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .2s, background .15s; }
+  .leaf.left > span:not(.hidden-text) { left: auto; right: 11px; text-align: right; }
+  .leaf.off > span { color: var(--muted); }
+  .inside .leaf > span:not(.hidden-text) { opacity: 1; pointer-events: auto; }
+  .inside .leaf:hover svg { scale: 1.15; }
+  .inside .leaf:hover > span { background: rgba(255, 255, 255, .06); }
+  .inside .leaf.chosen > span { background: var(--text); color: var(--background); }
+  .inside .leaf:focus-visible > span:not(.hidden-text) { outline: 2px solid var(--blue); }
+  .inside .node:not(.open) .name { opacity: 0; }
+  .inside .node:not(.open) { color: var(--muted); }
+  .inside .node:not(.open):hover, .inside .node.lit { color: var(--text); }
+  .inside .node:hover:not(.open) .name, .inside .node:focus-visible:not(.open) .name { opacity: 1; top: calc(-28px * var(--size) - 22px); white-space: nowrap; }
+  .inside .node:not(.open) .name small { display: none; }
+  .mind-title { position: absolute; left: 22px; top: 18px; z-index: 3; }
+  .mind-title h2 { font-size: 17px; letter-spacing: -.015em; }
+  .mind-title p { color: var(--muted); font-size: 13px; }
+  .back { color: var(--muted); min-height: 32px; font-size: 13px; }
+  .mind-title .back { padding: 0 12px 1px 10px; margin: -2px 0 0 -4px; border: 1px solid var(--edge); border-radius: 9px; background: var(--raised); color: var(--text); font-size: 14px; }
+  .back:hover { color: var(--text); }
+  .mind-find { position: absolute; right: 16px; top: 16px; width: 200px; z-index: 3; }
+  .mind-find input { width: 100%; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: rgba(16, 18, 21, .8); color: var(--text); font: inherit; }
+  .mind-find input:focus { outline: 0; border-color: var(--blue); }
+  .mind-find input::placeholder { color: var(--faint); opacity: 1; }
+  .mind-find ul { margin-top: 6px; padding: 5px; border: 1px solid var(--edge); border-radius: 11px; background: var(--raised); box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+  .mind-find li button { display: flex; gap: 9px; align-items: flex-start; width: 100%; padding: 7px 8px; border-radius: 7px; font-size: 13px; line-height: 1.3; }
+  .mind-find li button:hover, .mind-find li button:focus-visible { background: rgba(255, 255, 255, .06); }
+  .mind-find small { display: block; color: var(--muted); font-size: 12px; }
+  .mind-find .none { padding: 7px 8px; color: var(--muted); font-size: 13px; }
+  .mind-tip { position: absolute; left: 0; top: 0; z-index: 4; display: flex; gap: 9px; max-width: 280px; padding: 9px 13px 10px 11px; border: 1px solid var(--edge); border-radius: 10px; background: var(--raised); box-shadow: 0 10px 28px rgba(0, 0, 0, .5); pointer-events: none; font-size: 13px; line-height: 1.35; }
+  .mind-tip svg { margin-top: 1px; }
+  .mind-tip b { display: block; font-weight: 600; }
+  .mind-tip small { color: var(--muted); font-size: 12px; }
+  .inside .mind-find { right: 340px; }
+  .mind-box { position: relative; overflow: hidden; border-radius: 14px; }
+  .mind-panel { position: absolute; right: 1px; top: 1px; bottom: 1px; border-radius: 0 13px 13px 0; width: 324px; z-index: 3; overflow-y: auto; padding: 22px 22px 20px; border-left: 1px solid var(--line); background: var(--surface); user-select: text; -webkit-user-select: text; }
+  @media (prefers-reduced-motion: no-preference) { .mind-panel { animation: enter .35s cubic-bezier(.2, .8, .2, 1); } @keyframes enter { from { transform: translateX(60px); opacity: 0; } } }
+  .mind-panel h3 { font-size: 20px; letter-spacing: -.02em; }
+  .mind-panel .back + h3 { margin-top: 6px; }
+  .mind-panel .lead { display: flex; justify-content: space-between; gap: 16px; }
+  .mind-panel .lead .phone { width: 74px; flex: none; border-radius: 13px; padding: 2px; }
+  .mind-panel .lead .phone img { border-radius: 10px; }
+  .mind-panel .at { display: flex; align-items: center; gap: 8px; color: var(--muted); margin-top: 6px; font-size: 13px; }
+  .mind-panel .tells { margin-top: 14px; }
+  .mind-panel .detail { padding: 0; margin-top: 14px; }
+  .mind-panel > dl { margin-top: 16px; }
+  .mind-panel > dl dt, .mind-panel h4 { color: var(--faint); font-size: 12px; font-weight: 400; margin-top: 12px; }
+  .mind-panel > dl dd { margin: 1px 0 0; font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px 0 8px; border: 1px solid var(--edge); border-radius: 9px; font-size: 13px; }
+  .chips button:hover { border-color: var(--faint); background: var(--raised); }
+  .chips .open { border-style: dashed; color: var(--muted); }
+  .chips .icon { width: 16px; height: 16px; }
+  .mind-panel .more { display: inline-block; margin-top: 18px; color: var(--blue); font-size: 13px; }
+  .mind-panel .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #map { padding-top: 26px; }
+  #map .legend { margin: 14px 0 0; }
   .hint { color: var(--faint); font-size: 13px; margin-top: 12px; }
 
   /* Strong and weak */
@@ -325,27 +389,13 @@
   dialog .phone img { height: min(86vh, 1000px); width: auto; border-radius: 27px; }
 
   @media (max-width: 1240px) {
+    .inside .mind-find { right: 16px; }
+    .mind-panel { position: static; width: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; }
     .columns { grid-template-columns: minmax(0, 1fr); }
     .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .shelf > :nth-child(5) { display: none; }
   }
-  @media (max-width: 1400px) { .mind { gap: 0 30px; padding: 28px 14px; } .branch { gap: 28px; } }
-  /* Too narrow for two wings: the same map as a tree. */
   @media (max-width: 1220px) {
-    .mind { display: block; padding: 20px 20px 22px; }
-    .mind .wires { display: none; }
-    .heart { width: 60px; height: 60px; border-radius: 18px; }
-    .heart img { width: 40px; height: 40px; border-radius: 10px; }
-    .wing { gap: 0; margin-left: 29px; }
-    .branch, .left .branch { display: block; padding: 14px 0 0 26px; }
-    .branch::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.4px solid var(--edge); }
-    .left .branch:last-child::before { bottom: auto; height: 40px; }
-    .branch::after { content: ""; position: absolute; left: 0; top: 40px; width: 26px; border-top: 1.4px solid var(--edge); }
-    .limb { width: min(100%, 300px); }
-    .leaves { margin: 4px 0 0 14px; border-left: 1.4px solid var(--line); padding-left: 10px; columns: 2; column-gap: 20px; }
-    .leaves li { break-inside: avoid; }
-    .leaves button, .left .leaves button { flex-direction: row; text-align: left; min-height: 30px; }
-    .folded .leaves { display: none; }
     .web { grid-template-columns: minmax(0, 1fr); }
     .told { border-left: 0; border-top: 1px solid var(--line); }
   }
@@ -359,13 +409,25 @@
     main { margin-left: 0; padding: 32px 24px 64px; }
     .thirds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     main section.part { padding-top: 56px; }
+    #map { padding-top: 20px; }
   }
   @media (max-width: 680px) {
     main { padding: 24px 16px 48px; }
     h1 { font-size: 27px; }
+    .mind-title { left: 16px; top: 14px; }
+    .mind-find { right: 12px; top: 12px; width: 150px; }
+    .mind-find input { font-size: 16px; }
+    .mind-find ul { width: 240px; margin-left: -90px; }
+    .tight .node .name { width: 84px; left: -42px; top: calc(28px * var(--size) + 3px); }
+    .tight .node .name b { font-size: 11px; line-height: 1.15; }
+    .tight:not(.inside) .node .name small { display: none; }
+    .tight .node.open .name { left: 36px; top: -20px; width: 240px; text-align: left; }
+    .tight .node.open .name b { font-size: 17px; }
+    .tight .leaf > span:not(.hidden-text) { max-width: calc(100vw - 150px) !important; }
+    .inside .mind-find { right: 12px; }
+    #mind { scroll-margin-top: 0; }
     h2 { font-size: 20px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .leaves { columns: 1; }
     .shelves { columns: 1; }
     .shelf-of li button { padding: 9px 10px; }
     .bylife #life-shown { margin-left: 0; }
@@ -376,8 +438,6 @@
     .learned tr > :is(th, td) { display: block; border: 0; padding: 0; width: auto; }
     .learned td { margin-top: 6px; }
     .learned td::before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; }
-    .leaves button, .left .leaves button { min-height: 38px; }
-    .mind { padding: 16px 14px 18px; }
     .flow { padding: 14px 24px 18px 12px; grid-template-columns: repeat(3, minmax(0, 88px)); }
     .flow button { font-size: 12px; padding: 6px 4px; min-height: 44px; }
     .levels thead { display: none; }
@@ -423,6 +483,7 @@
   <div class="brand"><b id="app">You</b><span id="updated"></span></div>
   <a href="#overview">Overview</a>
   <a href="#map">Map of everything</a>
+  <a href="#numbers">In numbers</a>
   <a href="#sides">Strong and weak</a>
   <a href="#together">Working together</a>
   <p class="group">The app</p>
@@ -447,6 +508,22 @@
     <section id="overview" class="top">
       <h1>Project overview</h1>
       <p id="about"></p>
+    </section>
+
+    <section class="part" id="map" aria-label="Map of everything">
+      <div class="mind-box"><div class="card mind" id="mind">
+        <canvas aria-hidden="true"></canvas>
+        <div id="mind-items"></div>
+        <div class="mind-title" id="mind-title"></div>
+        <div class="mind-find"><input id="mind-find" type="search" placeholder="Find a feature" aria-label="Find a feature" autocomplete="off"><ul id="mind-found" hidden></ul></div>
+        <div class="mind-tip" id="mind-tip" hidden></div>
+      </div>
+      <aside class="mind-panel" id="mind-panel" aria-live="polite" hidden></aside></div>
+      <div class="legend" id="legend" role="group" aria-label="Show only"></div>
+    </section>
+
+    <section class="part top" id="numbers">
+      <div class="head"><h2>In numbers</h2></div>
       <ul class="card stats" id="stats"></ul>
       <div class="card shelf" id="shelf"></div>
       <div class="card areas"><table>
@@ -454,14 +531,6 @@
         <tbody id="areas"></tbody>
       </table></div>
       <p class="how" id="how"></p>
-    </section>
-
-    <section class="part" id="map">
-      <div class="head"><div><h2>Map of everything</h2><p id="map-text"></p></div>
-        <div class="choices" id="folding" role="group" aria-label="Branches"></div></div>
-      <div class="legend" id="legend" role="group" aria-label="How mature"></div>
-      <div class="card mind" id="mind"></div>
-      <p class="hint">Tap a feature to see what it does and how it was tested. Tap an area to fold it.</p>
     </section>
 
     <section class="part" id="sides">
@@ -565,6 +634,7 @@
 
 <script src="status.js"></script>
 <script src="life.js"></script>
+<script src="map.js"></script>
 <script>
 "use strict";
 const STATES = { built: "Built", building: "Being built", planned: "Planned", missing: "Missing" };
@@ -647,6 +717,8 @@ function read(data) {
     return { name: raw.name ?? "", about: raw.about ?? "", area: area.name, size: raw.size, state, tests };
   }) }));
   for (const area of areas) if (!Object.hasOwn(LEVELS, area.level)) problems.push(`${area.name}: unknown level "${area.level}".`);
+  for (const area of areas) if (!Object.hasOwn(ICONS, area.icon)) problems.push(`${area.name}: unknown icon "${area.icon}".`);
+  for (const [part, home] of Object.entries(data.together?.homes ?? {})) if (!areas.some(area => area.name === home)) problems.push(`Working together: ${part} is at home in "${home}", which is no area.`);
   const parts = (data.together?.columns ?? []).flatMap(column => column.parts);
   for (const { from, to, state } of data.together?.links ?? []) {
     for (const name of [from, to]) if (!parts.includes(name)) problems.push(`Working together: there is no part "${name}".`);
@@ -823,83 +895,6 @@ function spot(element, box) {
   return { left: own.left - all.left - box.clientLeft, right: own.right - all.left - box.clientLeft, middle: own.top + own.height / 2 - all.top - box.clientTop };
 }
 const curve = (x1, y1, x2, y2) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
-
-function showMap(areas, features) {
-  $("map-text").textContent = `All ${features.length} known features in ${areas.length} areas: what works, how far it was checked, and what is still open.`;
-  const box = $("mind");
-  // Two sides of about the same height, read clockwise from the top right.
-  const half = areas.reduce((sum, area) => sum + area.features.length + 2, 0) / 2;
-  let sum = 0;
-  const right = areas.filter(area => (sum += area.features.length + 2) - (area.features.length + 2) / 2 <= half);
-  const left = areas.filter(area => !right.includes(area));
-  let only = null;
-  const branches = [];
-  const small = matchMedia("(max-width: 1220px)");
-
-  const branch = area => {
-    const limb = make("button", { type: "button", class: "limb", "aria-expanded": "true" }, make("b", {}, area.name),
-      make("small", {}, make("span", {}, steps(area.level), " ", LEVELS[area.level] ?? ""), make("span", {}, `${count(area.features, isBuilt)}/${area.features.length}`)));
-    const order = Object.keys(MATURITY);
-    const leaves = [...area.features].sort((a, b) => order.indexOf(maturity(a)) - order.indexOf(maturity(b))).map(feature => {
-      const button = make("button", { type: "button" }, sign(maturity(feature)), make("span", {}, feature.name), make("span", { class: "hidden-text" }, `, ${MATURITY[maturity(feature)]}`));
-      button.addEventListener("click", () => openFeature(feature));
-      return { feature, item: make("li", isThere(feature) ? {} : { class: "off" }, button) };
-    });
-    const element = make("div", { class: "branch" }, limb, make("ul", { class: "leaves" }, ...leaves.map(leaf => leaf.item)));
-    const own = { limb, leaves, element, folded: false, lit: false };
-    limb.addEventListener("click", () => { own.folded = !own.folded; draw(); });
-    element.addEventListener("pointerenter", () => { own.lit = true; draw(); });
-    element.addEventListener("pointerleave", () => { own.lit = false; draw(); });
-    branches.push(own);
-    return element;
-  };
-  const heart = make("div", { class: "heart" }, make("img", { src: "icon.png", alt: STATUS.app }));
-  const wings = [make("div", { class: "wing left" }, ...left.map(branch)), make("div", { class: "wing right" }, ...right.map(branch))];
-  let tree;
-
-  function draw() {
-    for (const { leaves, element, limb, folded } of branches) {
-      for (const { feature, item } of leaves) item.hidden = only !== null && maturity(feature) !== only;
-      element.classList.toggle("folded", folded);
-      limb.setAttribute("aria-expanded", String(!folded));
-    }
-    // As a tree, the lines are borders.
-    if (tree !== small.matches) {
-      tree = small.matches;
-      box.append(...(tree ? [heart, wings[1], wings[0]] : [wings[0], heart, wings[1]]));
-    }
-    if (tree) return;
-    const middle = spot(heart, box);
-    const lines = [];
-    for (const { leaves, limb, folded, lit } of branches) {
-      const onLeft = wings[0].contains(limb), at = spot(limb, box), name = lit ? "lit" : "";
-      lines.push([curve(onLeft ? middle.left : middle.right, middle.middle, onLeft ? at.right : at.left, at.middle), name]);
-      if (!folded) for (const { item } of leaves) if (!item.hidden) {
-        const leaf = spot(item, box);
-        lines.push([curve(onLeft ? at.left : at.right, at.middle, onLeft ? leaf.right : leaf.left, leaf.middle), name]);
-      }
-    }
-    lines.sort((a, b) => a[1].length - b[1].length);
-    wires(box, lines);
-  }
-
-  const buttons = Object.entries(MATURITY).map(([key, label]) => {
-    const button = make("button", { type: "button", "aria-pressed": "false" }, sign(key), label, make("span", {}, String(count(features, f => maturity(f) === key))));
-    button.addEventListener("click", () => {
-      only = only === key ? null : key;
-      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button && only !== null));
-      draw();
-    });
-    return button;
-  });
-  $("legend").append(...buttons);
-  const fold = folded => { for (const one of branches) one.folded = folded; draw(); };
-  choices($("folding"), { open: "Show all", closed: "Areas only" }, value => fold(value === "closed"));
-  // On a phone everything at once is too long a list.
-  if (matchMedia("(max-width: 680px)").matches) $("folding").lastElementChild.click();
-  new ResizeObserver(draw).observe(box);
-  draw();
-}
 
 function showSides(data, areas) {
   const fill = (id, items = []) => $(id).append(...items.map(({ name, why, fix }) => make("li", {}, make("b", {}, name), make("p", {}, why), ...(fix ? [make("p", { class: "fix" }, `What would help: ${fix[0].toLowerCase()}${fix.slice(1)}`)] : []))));
@@ -1165,7 +1160,7 @@ function showProblems(problems) {
   $("problems").append(make("h3", {}, "Check the data"), make("ul", {}, ...problems.map(text => make("li", {}, text))));
 }
 
-if (typeof STATUS === "undefined") {
+if (typeof STATUS === "undefined" || typeof showMap === "undefined") {
   showProblems(["The file could not be read. It is missing, or has a typing mistake such as a forgotten comma or quote."]);
 } else {
   const { areas, problems } = read(STATUS);
@@ -1177,7 +1172,7 @@ if (typeof STATUS === "undefined") {
   showProblems(problems);
   $("content").hidden = false;
   showOverview(areas, features);
-  showMap(areas, features);
+  showMap(areas, features, STATUS.together);
   showSides(STATUS, areas);
   showTogether(STATUS.together);
   showAreas(areas);
