@@ -47,9 +47,9 @@ const STATUS = {
         },
         {
           name: "Speak instead of typing",
-          about: "Say it, and the phone writes it down by itself. When you are done, it listens to all of it once more and corrects misheard words. In the diary it waits while you think, and it spells the names you saved your way. Sound is never sent anywhere. English only.",
+          about: "While you speak, everything melts away but the waves of your voice. When you are done, the phone listens to all of it once more, corrects misheard words, and loose letters fly into place as your sentence. In the diary it waits while you think, and it spells the names you saved your way. Sound is never sent anywhere. English only.",
           state: "built",
-          tests: { unit: ["partly", "How saved names are spelled, and which corrections are trusted."], emulator: ["partly", "Recording, listening twice, correcting and undo, with a stand-in for Gemini. How well Gemini itself understands, on a Pixel 10 or newer, could not be tested on an emulator."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
+          tests: { unit: ["partly", "How saved names are spelled, and which corrections are trusted."], emulator: ["partly", "Recording, listening twice, correcting, adding to a text, cancelling, closing the page and leaving the app halfway, with a stand-in for Gemini. How well Gemini itself understands, on a Pixel 10 or newer, could not be tested on an emulator."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
         },
         {
           name: "Tour with things to try",
@@ -716,7 +716,7 @@ const STATUS = {
   pictures: {
     add: "Adding: one line, and what the app understood of it",
     tour: "Tour: everything the app does, and what was tried is lit",
-    voice: "Speaking: the words appear in the line while you talk",
+    voice: "Speaking: only the waves of your voice, until you are done",
     today: "Today: your path on the map, how far you went, and your steps by hour",
     calm: "Today in the morning: the path so far",
     goals: "Goals: what counts for today and for this week, with journeys, counters and last times next to it",
@@ -956,6 +956,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-24", text: "While you speak there are only waves, and then loose letters fly into place as the finished sentence." },
     { date: "2026-12-24", text: "Speaking listens twice: once while you talk, and once more to all of it, and then corrects misheard words." },
     { date: "2026-12-24", text: "Press Play on the map of a day and watch it again: a small person walks your way, and a small car drives it." },
     { date: "2026-12-24", text: "Goals show how much time is left, as a moon that gets thinner." },
