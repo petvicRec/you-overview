@@ -47,9 +47,9 @@ const STATUS = {
         },
         {
           name: "Speak instead of typing",
-          about: "Say it, and the phone writes it down by itself. In the diary it waits while you think, and it spells the names you saved your way. Sound is never sent anywhere. English only.",
+          about: "Say it, and the phone writes it down by itself. When you are done, it listens to all of it once more and corrects misheard words. In the diary it waits while you think, and it spells the names you saved your way. Sound is never sent anywhere. English only.",
           state: "built",
-          tests: { unit: ["partly", "How saved names are spelled."], emulator: ["partly", "With a computer voice, by Android's own recogniser, before it learned to listen through pauses. Gemini on the phone itself, on a Pixel 10 or newer, could not be tested on an emulator."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
+          tests: { unit: ["partly", "How saved names are spelled, and which corrections are trusted."], emulator: ["partly", "Recording, listening twice, correcting and undo, with a stand-in for Gemini. How well Gemini itself understands, on a Pixel 10 or newer, could not be tested on an emulator."], phone: "not tested", iphone: ["not applicable", "Speaking does not exist on iPhone yet."] },
         },
         {
           name: "Tour with things to try",
@@ -956,6 +956,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-24", text: "Speaking listens twice: once while you talk, and once more to all of it, and then corrects misheard words." },
     { date: "2026-12-24", text: "Press Play on the map of a day and watch it again: a small person walks your way, and a small car drives it." },
     { date: "2026-12-24", text: "Goals show how much time is left, as a moon that gets thinner." },
     { date: "2026-12-23", text: "Today shows what you did: the path of the day on a map, steps and distance, and one tap for the day hour by hour. Goals have new, clearer rings. Planning moved to the calendar, and Goals has four clear parts." },
