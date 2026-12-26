@@ -26,7 +26,7 @@
   ideas     Things the app could do one day, in groups. They do not count as missing.
 */
 const STATUS = {
-  updated: "2026-12-24",
+  updated: "2026-12-26",
   app: "You",
   about: "One private place for a life: plans, goals, gym, diary, places and things to do. Everything recorded stays on the phone. Android first, iPhone later.",
 
@@ -37,7 +37,7 @@ const STATUS = {
       best: "What you did today in one look: your path on a map and how far, with the whole day one tap away.",
       weak: "Nothing on the home screen of the phone: you have to open the app.",
       summary: "Opens first and shows what you did: the path of the day on a map, steps and distance, one tap for the day hour by hour, for goals and how it was. Planning is in the calendar.",
-      pictures: ["today", "play", "yourday", "calm", "add", "voice", "tour"],
+      pictures: ["today", "play", "film", "yourday", "calm", "add", "voice", "tour"],
       features: [
         {
           name: "Add anything in one line",
@@ -74,6 +74,12 @@ const STATUS = {
           about: "Press Play on the map of a day: a small 3D person walks your way and a small car drives it, with the time above them, in 10 to 25 seconds. A line below shows every place with its times, and can be pulled to any moment. How fast it went tells which of the two it was, so a bicycle, bus or train looks like a car.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "The code compiles."] },
+        },
+        {
+          name: "Share the day as a video",
+          about: "One day or two together, as an upright video for a chat: the way, the places, the times, and how far it was. It is made on the phone and goes nowhere until you send it. Home is left out, with the last few hundred metres to it, and so is any place you tap.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "Not offered there yet."] },
         },
         {
           name: "Goals at a glance",
@@ -722,6 +728,7 @@ const STATUS = {
     goals: "Goals: what counts for today and for this week, with journeys, counters and last times next to it",
     timeleft: "One goal: the moon is the time that is left, the blue ring what is done, and below it what it still takes",
     play: "The day played again: a small car on the way to the gym, and the whole day as a line below",
+    film: "The end of a video to share: the whole way of the day, with home left out",
     yourday: "One tap on the map: the day hour by hour",
     goal: "One goal: weeks in a row, the last 12 weeks and every day",
     monthly: "A monthly goal: every day of this month, and the last 12 months",
@@ -956,6 +963,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-26", text: "Send somebody your day as a video: one day or two together, with home left out." },
     { date: "2026-12-24", text: "While you speak there are only waves, and then loose letters fly into place as the finished sentence." },
     { date: "2026-12-24", text: "Speaking listens twice: once while you talk, and once more to all of it, and then corrects misheard words." },
     { date: "2026-12-24", text: "Press Play on the map of a day and watch it again: a small person walks your way, and a small car drives it." },
