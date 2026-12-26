@@ -509,15 +509,21 @@ const STATUS = {
       name: "Movement", icon: "route",
       level: "early",
       best: "Your own places, where visits count by themselves.",
-      weak: "Everything depends on real sensors, and their accuracy and battery use are unknown.",
+      weak: "A first real drive had large gaps. The causes found are fixed, but that was not tried on a real road yet.",
       summary: "Where you went, how far, how many steps, and how often you are at your own places.",
-      pictures: ["movement", "places", "place"],
+      pictures: ["movement", "gaps", "places", "place"],
       features: [
         {
           name: "Route and distance",
-          about: "Records where you went and how far.",
+          about: "Records where you went and how far: every few seconds on a drive, once a minute while you stay. If recording stops, it tells you.",
           state: "built",
-          tests: { unit: "passed", emulator: ["partly", "A simulated walk of 504 m was recorded as about 480 m."], phone: ["not tested", "Real accuracy and battery use are unknown."], iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+          tests: { unit: "passed", emulator: ["passed", "A simulated drive of 2.1 km stayed within 6 m of the road."], phone: ["partly", "One real drive with an older version had large gaps. The new way of recording and its battery use were not tried yet."], iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
+        },
+        {
+          name: "Gaps are shown as gaps",
+          about: "Where nothing was recorded, pink dots go straight across, on the map, in the player and in videos. The distance then says that it is only about right.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not applicable", "Tracking does not exist on iPhone yet."] },
         },
         {
           name: "Stops",
@@ -747,6 +753,7 @@ const STATUS = {
     world: "World: green where you have been, yellow and dashed where you want to go",
     states: "The United States: each state marked on its own",
     movement: "Movement: steps of the last 7 days and places",
+    gaps: "A made-up day with gaps: pink dots where nothing was recorded",
     places: "Places: a map that glows where most time was spent, with made-up places",
     place: "One place: its circle to drag, its kind, and how long to stay before it counts",
     phone: "Phone: screen time and the most used apps",
@@ -780,9 +787,9 @@ const STATUS = {
       { name: "Private by design", why: "No account and no server. Even the phone's AI and speech work without sending anything." },
     ],
     weak: [
-      { name: "Not proven in real life", why: "Nothing has been checked on a real phone, and nobody has used the app for weeks.", fix: "Use it for a week and note what annoys." },
+      { name: "Not proven in real life", why: "Hardly anything has been checked on a real phone, and nobody has used the app for weeks.", fix: "Use it for a week and note what annoys." },
       { name: "Parts that stand alone", why: "People works with nothing else yet, and World only with the line for adding.", fix: "Add who you were with to a day, and link trips to days." },
-      { name: "Movement is a guess so far", why: "Steps, route and battery use were only tried on a simulated phone.", fix: "Compare a few real walks with another app." },
+      { name: "Movement is a guess so far", why: "Steps and battery use were only tried on a simulated phone, and the first real drive had large gaps.", fix: "Drive and walk with the new version, and compare it with another app." },
       { name: "Open backups", why: "The app can be locked, but a backup file can be read by anybody who has it.", fix: "A password for backups." },
       { name: "The calendar is an island", why: "Work and shared calendars stay outside, so the day is only complete if you enter it twice.", fix: "Show the phone's other calendars, read only." },
       { name: "iPhone is far behind", why: "No tracking, reminders, check-ins or backup there.", fix: "Leave it until Android has proven itself." },
@@ -970,6 +977,8 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-26", text: "Drives are recorded every few seconds instead of once a minute, and what was not recorded is shown as pink dots." },
+    { date: "2026-12-26", text: "If recording your location stops, a notification says so, and one tap starts it again." },
     { date: "2026-12-26", text: "Lock the app with your fingerprint, face or the phone's code." },
     { date: "2026-12-26", text: "Counters show when they were added and how often they changed, and what you forgot can be added on its day." },
     { date: "2026-12-26", text: "Send somebody your day as a video: one day or two together, with home left out." },
