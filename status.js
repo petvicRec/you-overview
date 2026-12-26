@@ -26,7 +26,7 @@
   ideas     Things the app could do one day, in groups. They do not count as missing.
 */
 const STATUS = {
-  updated: "2026-12-26",
+  updated: "2026-12-27",
   app: "You",
   about: "One private place for a life: plans, goals, gym, diary, places and things to do. Everything recorded stays on the phone. Android first, iPhone later.",
 
@@ -34,9 +34,9 @@ const STATUS = {
     {
       name: "Today", icon: "sun",
       level: "strong",
-      best: "What you did today in one look: your path on a map and how far, with the whole day one tap away.",
+      best: "The day in one look: your path on a map, steps, goals, what comes next and how it was, with the whole day one tap away.",
       weak: "Nothing on the home screen of the phone: you have to open the app.",
-      summary: "Opens first and shows what you did: the path of the day on a map, steps and distance, one tap for the day hour by hour, for goals and how it was. Planning is in the calendar.",
+      summary: "Opens first and shows what you did: the path of the day on a map that melts into the page, with the steps on it. Below it goals in one row to tap, what comes next, and how the day was. Planning is in the calendar.",
       pictures: ["today", "play", "film", "yourday", "calm", "add", "voice", "tour"],
       features: [
         {
@@ -734,7 +734,7 @@ const STATUS = {
     add: "Adding: one line, and what the app understood of it",
     tour: "Tour: everything the app does, and what was tried is lit",
     voice: "Speaking: only the waves of your voice, until you are done",
-    today: "Today: your path on the map, how far you went, and your steps by hour",
+    today: "Today: your path on the map with your steps on it, goals in one row, what comes next, and how the day is",
     calm: "Today in the morning: the path so far",
     goals: "Goals: what counts for today and for this week, with journeys, counters and last times next to it",
     timeleft: "One goal: the moon is the time that is left, the blue ring what is done, and below it what it still takes",
@@ -977,6 +977,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-27", text: "Today has no frames any more: the map melts into the page with your steps on it, and goals, what comes next and your mood fit on the same screen." },
     { date: "2026-12-26", text: "Drives are recorded every few seconds instead of once a minute, and what was not recorded is shown as pink dots." },
     { date: "2026-12-26", text: "If recording your location stops, a notification says so, and one tap starts it again." },
     { date: "2026-12-26", text: "Lock the app with your fingerprint, face or the phone's code." },
