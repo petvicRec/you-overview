@@ -187,11 +187,11 @@ const STATUS = {
       best: "The gym knows your last weights and your best, and workouts count for goals.",
       weak: "No whole workout has been logged in a real gym yet.",
       summary: "Count anything you like, follow something big over months with photos, and log your workouts.",
-      pictures: ["lasttime", "journey", "gym", "workout"],
+      pictures: ["counter", "lasttime", "journey", "gym", "workout"],
       features: [
         {
           name: "Counters",
-          about: "Coffees, push-ups, anything: today, in total and since when. No goal needed.",
+          about: "Coffees, push-ups, anything: today, in total, since when, and how often you changed it. Forgot one? Tap its day and add it there. No goal needed.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -620,9 +620,9 @@ const STATUS = {
       name: "Privacy and data", short: "Privacy", icon: "lock",
       level: "good",
       best: "Nothing recorded is sent anywhere, updates keep everything, and a backup brings it all back.",
-      weak: "No lock on the app or on the backup file.",
+      weak: "A backup file is not locked.",
       summary: "Everything recorded stays on the phone. Each kind of tracking has its own switch.",
-      pictures: ["settings"],
+      pictures: ["lock", "settings"],
       features: [
         {
           name: "Tracking switches",
@@ -661,7 +661,12 @@ const STATUS = {
           tests: { unit: ["partly", "Everything around it is checked on the emulator."], emulator: ["passed", "Saved, uninstalled, installed and imported: every value and photo was the same. Also under another app name. Damaged files are refused."], phone: "not tested", iphone: ["not applicable", "Backups do not exist on iPhone yet."] },
         },
         { name: "Locked backups", about: "A password on the file, and a reminder to save a new one.", state: "missing", size: "small" },
-        { name: "App lock", about: "Fingerprint or face before the diary and places can be seen.", state: "missing", size: "small" },
+        {
+          name: "App lock",
+          about: "Opens with your fingerprint, face or the phone's code. It locks when you leave, or after a minute, and what you were writing is still there afterwards. Off until you turn it on. Notifications still show.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["partly", "With the phone's code. A fingerprint was not tried yet."], phone: "not tested", iphone: ["not tested", "Not offered there yet."] },
+        },
         { name: "Export", about: "Your data as files other programs can read.", state: "missing", size: "small" },
         { name: "Delete old data by itself", about: "Such as places older than a year.", state: "missing", size: "small" },
       ],
@@ -728,6 +733,8 @@ const STATUS = {
     goals: "Goals: what counts for today and for this week, with journeys, counters and last times next to it",
     timeleft: "One goal: the moon is the time that is left, the blue ring what is done, and below it what it still takes",
     play: "The day played again: a small car on the way to the gym, and the whole day as a line below",
+    counter: "A counter: one tap for today, or for the day that was forgotten",
+    lock: "The locked app",
     film: "The end of a video to share: the whole way of the day, with home left out",
     yourday: "One tap on the map: the day hour by hour",
     goal: "One goal: weeks in a row, the last 12 weeks and every day",
@@ -776,7 +783,7 @@ const STATUS = {
       { name: "Not proven in real life", why: "Nothing has been checked on a real phone, and nobody has used the app for weeks.", fix: "Use it for a week and note what annoys." },
       { name: "Parts that stand alone", why: "People works with nothing else yet, and World only with the line for adding.", fix: "Add who you were with to a day, and link trips to days." },
       { name: "Movement is a guess so far", why: "Steps, route and battery use were only tried on a simulated phone.", fix: "Compare a few real walks with another app." },
-      { name: "No lock", why: "Whoever holds the open phone can read the diary, and a backup file can be read by anybody who has it.", fix: "Fingerprint for the app, and a password for backups." },
+      { name: "Open backups", why: "The app can be locked, but a backup file can be read by anybody who has it.", fix: "A password for backups." },
       { name: "The calendar is an island", why: "Work and shared calendars stay outside, so the day is only complete if you enter it twice.", fix: "Show the phone's other calendars, read only." },
       { name: "iPhone is far behind", why: "No tracking, reminders, check-ins or backup there.", fix: "Leave it until Android has proven itself." },
     ],
@@ -880,7 +887,7 @@ const STATUS = {
       { name: "Goals that fill themselves", why: "Workouts and places count by themselves already. A walk or a run should too." },
       { name: "Whom you met", why: "The family tree and friends are there. Next: one tap for who you were with, and how they were." },
       { name: "The Sunday page", why: "Week in review and what makes a good day, in one place." },
-      { name: "Lock, and backups that make themselves", why: "Both come before health, money and more about people. One lost phone should not end the story." },
+      { name: "Backups that are locked and make themselves", why: "They come before health, money and more about people. One lost phone should not end the story." },
     ],
     later: [
       { name: "Home screen widget", why: "One tap for a goal, a counter or a mood, without opening the app." },
@@ -963,6 +970,8 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-26", text: "Lock the app with your fingerprint, face or the phone's code." },
+    { date: "2026-12-26", text: "Counters show when they were added and how often they changed, and what you forgot can be added on its day." },
     { date: "2026-12-26", text: "Send somebody your day as a video: one day or two together, with home left out." },
     { date: "2026-12-24", text: "While you speak there are only waves, and then loose letters fly into place as the finished sentence." },
     { date: "2026-12-24", text: "Speaking listens twice: once while you talk, and once more to all of it, and then corrects misheard words." },
