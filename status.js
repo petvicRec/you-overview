@@ -26,7 +26,7 @@
   ideas     Things the app could do one day, in groups. They do not count as missing.
 */
 const STATUS = {
-  updated: "2026-12-30",
+  updated: "2026-12-31",
   app: "You",
   about: "One private place for a life: plans, goals, gym, diary, places and things to do. Everything recorded stays on the phone. For Android and iPhone.",
 
@@ -59,7 +59,7 @@ const STATUS = {
         },
         {
           name: "Today's path on a map",
-          about: "Only the way of that day, from dark in the morning to bright, with a glow where you are now. It moves along when you choose another day.",
+          about: "Only the way of that day as a soft line with round turns, from dark in the morning to bright, with a glow where you are now. It moves along when you choose another day.",
           state: "built",
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "passed" },
         },
@@ -1042,6 +1042,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-31", text: "The way of a day is a soft line with round turns, on every map, while it is played and in videos." },
     { date: "2026-12-30", text: "22 pages were drawn anew. Goals are one page instead of four tabs, a goal is a sentence, and Today asks one question at a time." },
     { date: "2026-12-30", text: "The world is a globe to turn with your finger." },
     { date: "2026-12-30", text: "People shows who is near and who it has been long with." },
