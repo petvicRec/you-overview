@@ -91,9 +91,9 @@ const LIFE = {
     ] },
     { name: "People and care", asks: "Who matters to me?", things: [
       ["Family and friends", "words", "now", "Your tree and your bubbles."],
-      ["Whom you were with", "tap", "could", "The most important thing the app does not know yet."],
+      ["Whom you were with", "tap", "now", "One tap on a face, and the last time you met."],
       ["When you last met", "self", "could", "From plans, the diary and visits to their place."],
-      ["Birthdays and anniversaries", "self", "hand", "The phone’s contacts have them already."],
+      ["Birthdays and anniversaries", "words", "now", "Added once on somebody’s page."],
       ["Gift ideas", "words", "could", "Noted when you hear them, back in time for the day."],
       ["What they told you", "words", "could", "A new job, an exam, a child’s name. So you can ask about it."],
       ["Calls, and with whom", "self", "could", "The phone keeps a list. Sensitive, so only for people you choose.", "Needs a permission of its own. Messages are left alone."],
@@ -203,7 +203,6 @@ const LIFE = {
   // What to add first. Chosen because it fills itself or takes one tap, happens on most days, and helps the most other parts.
   first: [
     { name: "Your nights", size: "medium", how: "self", why: "A third of life, on every day, with nothing to do for it. Mood, training and coffee only make sense next to it.", opens: ["Diary", "Mood", "Gym", "Sunday page"] },
-    { name: "Whom you were with", size: "medium", how: "tap", why: "One tap on a face. It turns the family tree and the bubbles from a drawing into something alive.", opens: ["People", "Diary", "Things to do"] },
     { name: "What was different today", size: "small", how: "tap", why: "Six small marks, offered only on days that stand out: ill, visitors, travelling, drinks, stress, bad night. “Ill” also lets goals wait.", opens: ["Mood", "Goals", "Sunday page"] },
     { name: "Photos you took anyway", size: "medium", how: "self", why: "They are on the phone already and make every page of the diary worth opening.", opens: ["Diary", "World", "People"] },
     { name: "Walk, bike, car or train", size: "medium", how: "self", why: "Walks and rides then count for goals by themselves, and the day tells how you got there.", opens: ["Goals", "Places", "Diary"] },
@@ -241,7 +240,7 @@ const LIFE = {
   moments: [
     { when: "Morning", takes: "10 seconds", items: [["What is on today, and what comes first", true], ["“Asleep about 23:40 to 7:10”", false], ["A year ago today, if there was something", true]] },
     { when: "During the day", takes: "Nothing", items: [["Places, steps and phone time by themselves", true], ["A walk or a ride counts for its goal", false], ["One line when you want to add something", true]] },
-    { when: "Evening", takes: "20 seconds", items: [["The day has written itself. A face, and done", true], ["Tap who was there", false], ["A mark if something was different", false]] },
+    { when: "Evening", takes: "20 seconds", items: [["The day has written itself. A face, and done", true], ["Tap who was there", true], ["A mark if something was different", false]] },
     { when: "Sunday", takes: "3 minutes", items: [["The week on one page, with three photos to keep", false], ["One thing that seems to do you good, with the days behind it", false], ["The free evenings of the coming week", false]] },
     { when: "December", takes: "An evening", items: [["The year as a book: months, map, people, songs", false], ["Firsts and records", false], ["What to let go of next year", false]] },
     { when: "When you need it", takes: "One question", items: [["“When was I last at the dentist?”", true], ["A page for the doctor", false], ["“What was that restaurant called?”", false]] },
