@@ -46,6 +46,12 @@ const STATUS = {
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "passed" },
         },
         {
+          name: "Counts what you already did",
+          about: "“Ran 7 km” or “Drank 2 coffees” adds to your own goal or counter. What is over never becomes a plan, and who you were with is noted.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "One sentence tried."] },
+        },
+        {
           name: "Speak instead of typing",
           about: "While you speak, everything melts away but the waves of your voice. When you are done, the phone listens to all of it once more, corrects misheard words, and loose letters fly into place as your sentence. In the diary it waits while you think, and it spells the names you saved your way. Sound is never sent anywhere. English only.",
           state: "built",
@@ -159,6 +165,12 @@ const STATUS = {
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "passed" },
         },
         {
+          name: "Plus suggests your usual amount",
+          about: "Kilometres differ from run to run, so plus asks, with your usual amount filled in. Change it, or pick one you had before.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "passed" },
+        },
+        {
           name: "Plans and places count by themselves",
           about: "“Read 21:00” counts for the reading goal once you say it happened. Being at the gym is offered for the gym goal, and the goal lists what counts for it.",
           state: "built",
@@ -209,7 +221,7 @@ const STATUS = {
     {
       name: "Counters, journeys and gym", short: "Counters and gym", icon: "weights",
       level: "strong",
-      best: "The gym knows your last weights and your best, and workouts count for goals.",
+      best: "The gym is one page: it knows your last weights and your best, and workouts count for goals.",
       weak: "No whole workout has been logged in a real gym yet.",
       summary: "Count anything you like, follow something big over months with photos, and log your workouts.",
       pictures: ["counters", "lasttime", "journey", "gym", "workout"],
@@ -237,6 +249,12 @@ const STATUS = {
           about: "The same picture every so often, then slide between before and after, or play them all.",
           state: "built",
           tests: { unit: "not applicable", emulator: ["passed", "With made-up photos."], phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "One gym",
+          about: "The goal, the journey, the place and the workouts are on one page. Plus on the gym goal starts the routine whose turn it is, or only counts it.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at, and a visit counted. No workout logged."] },
         },
         {
           name: "Workouts",
@@ -452,7 +470,7 @@ const STATUS = {
       best: "Shows who is near and who it has been long with, and works out who everybody is to you.",
       weak: "Only knows the days you tapped somebody, and not how they were.",
       summary: "You in the middle, and whoever you were with lately close to you. Behind it your family as a tree, and your friends in bubbles.",
-      pictures: ["near", "person", "family", "friends"],
+      pictures: ["near", "person", "family", "friends", "you"],
       features: [
         {
           name: "Near and far",
@@ -799,6 +817,7 @@ const STATUS = {
     add: "Adding: one line for anything, or six buttons to choose from",
     tour: "Tour: one thing to play with, a line about it, and one button",
     voice: "Speaking: only the waves of your voice, until you are done",
+    you: "You: one tile each for the world, people, places, the gym and your numbers, with made-up data",
     today: "Today: your path on the map with your steps on it, one question at a time, and goals to tap",
     calm: "Today in the morning: the path so far",
     goals: "Goals: one line for each, with the days of the week, and below them counters and what it is time to do again",
@@ -824,7 +843,7 @@ const STATUS = {
     popup: "A check-in in the notifications, with a face for each mood",
     answer: "Answering: a small card over whatever is on screen, to write or speak",
     journey: "A journey: drag between the first day and now, and what changed in numbers",
-    gym: "The gym: routines, muscles trained in the last 7 days, and your best",
+    gym: "The gym: the days of this week, routines, the way to its journey and place, and muscles trained",
     workout: "A workout: sets to tick off, the rest timer, and a new best",
     street: "Things to do: a street where every house is a day, and a wall of posters",
     event: "One event: a poster, when, where and what it costs",
@@ -911,7 +930,7 @@ const STATUS = {
       { from: "Places", to: "World", how: "A new country could be suggested when you are there.", state: "missing" },
       { from: "World", to: "Diary", how: "A trip could collect its days and photos.", state: "missing" },
       { from: "Phone use", to: "Goals", how: "Such as at most an hour of social media a day.", state: "missing" },
-      { from: "Add line", to: "People", how: "“Met Tom at the gym” could be understood.", state: "missing" },
+      { from: "Add line", to: "People", how: "“Lunch with Tom yesterday” notes that you met." },
     ],
   },
 
@@ -1042,6 +1061,9 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-31", text: "The line to add knows your own things: “Ran 7 km” and “Drank 2 coffees” are counted, and what is over never becomes a plan." },
+    { date: "2026-12-31", text: "A new tab, You, is the one home of the world, people, places, the gym, your numbers and the settings." },
+    { date: "2026-12-31", text: "The gym is one page, and plus on its goal asks about the workout." },
     { date: "2026-12-31", text: "The way of a day is a soft line with round turns, on every map, while it is played and in videos." },
     { date: "2026-12-30", text: "22 pages were drawn anew. Goals are one page instead of four tabs, a goal is a sentence, and Today asks one question at a time." },
     { date: "2026-12-30", text: "The world is a globe to turn with your finger." },
