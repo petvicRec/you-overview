@@ -26,7 +26,7 @@
   ideas     Things the app could do one day, in groups. They do not count as missing.
 */
 const STATUS = {
-  updated: "2026-12-31",
+  updated: "2027-01-01",
   app: "You",
   about: "One private place for a life: plans, goals, gym, diary, places and things to do. Everything recorded stays on the phone. For Android and iPhone.",
 
@@ -50,6 +50,12 @@ const STATUS = {
           about: "“Ran 7 km” or “Drank 2 coffees” adds to your own goal or counter. What is over never becomes a plan, and who you were with is noted.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "One sentence tried."] },
+        },
+        {
+          name: "Hold the app’s icon",
+          about: "Starts the workout whose turn it is, opens the diary, takes today’s photo or adds something, without looking for it first.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["passed", "On a simulated iPhone, which has no camera, so without the photo."] },
         },
         {
           name: "Speak instead of typing",
@@ -221,10 +227,10 @@ const STATUS = {
     {
       name: "Counters, journeys and gym", short: "Counters and gym", icon: "weights",
       level: "strong",
-      best: "The gym is one page: it knows your last weights and your best, and workouts count for goals.",
+      best: "The app notices the gym: it offers the next workout when you arrive, and asks whether you are done when you leave.",
       weak: "No whole workout has been logged in a real gym yet.",
       summary: "Count anything you like, follow something big over months with photos, and log your workouts.",
-      pictures: ["counters", "lasttime", "journey", "gym", "workout"],
+      pictures: ["atgym", "gym", "workout", "counters", "lasttime", "journey"],
       features: [
         {
           name: "Counters",
@@ -255,6 +261,18 @@ const STATUS = {
           about: "The goal, the journey, the place and the workouts are on one page. Plus on the gym goal starts the routine whose turn it is, or only counts it.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at, and a visit counted. No workout logged."] },
+        },
+        {
+          name: "The gym notices you",
+          about: "Two minutes after you arrive, a notification offers the workout whose turn it is, and Today shows the same. Leave with it still going on, and one tap ends it at the time you left. Walking past says nothing, and a weak signal indoors takes nothing back. Once each visit, and off for any gym you like.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With simulated positions."], phone: ["not tested", "How well the phone knows where it is inside a real gym is not known yet."], iphone: ["passed", "Hold the notification for its buttons. With simulated positions, on a simulated iPhone."] },
+        },
+        {
+          name: "It finds your gym",
+          about: "Where you were during your workouts says where the gym is. The app asks once and shows it on a map, and one tap confirms it.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["passed", "On a simulated iPhone."] },
         },
         {
           name: "Workouts",
@@ -623,7 +641,7 @@ const STATUS = {
         },
         {
           name: "Where you are now",
-          about: "On Today and in the notification: at the gym, since 18:05. A locked phone does not show it.",
+          about: "On Places and in the notification, and at the gym on Today too: at the gym, since 18:05. A locked phone does not show it.",
           state: "built",
           tests: { unit: "passed", emulator: ["partly", "The locked screen was not looked at."], phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -817,7 +835,7 @@ const STATUS = {
     add: "Adding: one line for anything, or six buttons to choose from",
     tour: "Tour: one thing to play with, a line about it, and one button",
     voice: "Speaking: only the waves of your voice, until you are done",
-    you: "You: one tile each for the world, people, places, the gym and your numbers, with made-up data",
+    you: "You: the gym with its next workout at the top, then people, your numbers, places and the world, with made-up data",
     today: "Today: your path on the map with your steps on it, one question at a time, and goals to tap",
     calm: "Today in the morning: the path so far",
     goals: "Goals: one line for each, with the days of the week, and below them counters and what it is time to do again",
@@ -843,6 +861,7 @@ const STATUS = {
     popup: "A check-in in the notifications, with a face for each mood",
     answer: "Answering: a small card over whatever is on screen, to write or speak",
     journey: "A journey: drag between the first day and now, and what changed in numbers",
+    atgym: "At the gym: the workout whose turn it is, one tap away",
     gym: "The gym: the days of this week, routines, the way to its journey and place, and muscles trained",
     workout: "A workout: sets to tick off, the rest timer, and a new best",
     street: "Things to do: a street where every house is a day, and a wall of posters",
@@ -1061,6 +1080,10 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2026-12-31", text: "The gym notices you: it offers the next workout when you arrive, and asks whether you are done when you leave." },
+    { date: "2026-12-31", text: "Your gym is found from your workouts, and confirmed with one tap." },
+    { date: "2026-12-31", text: "Hold the app’s icon to start the next workout, write in the diary, take today’s photo or add something." },
+    { date: "2026-12-31", text: "The gym is at the top of You, and starts the next workout from there. Check-ins are a bell in Diary, and Things to do is a button with words." },
     { date: "2026-12-31", text: "The line to add knows your own things: “Ran 7 km” and “Drank 2 coffees” are counted, and what is over never becomes a plan." },
     { date: "2026-12-31", text: "A new tab, You, is the one home of the world, people, places, the gym, your numbers and the settings." },
     { date: "2026-12-31", text: "The gym is one page, and plus on its goal asks about the workout." },
