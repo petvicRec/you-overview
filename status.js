@@ -26,7 +26,7 @@
   ideas     Things the app could do one day, in groups. They do not count as missing.
 */
 const STATUS = {
-  updated: "2027-01-01",
+  updated: "2027-01-02",
   app: "You",
   about: "One private place for a life: plans, goals, gym, diary, places and things to do. Everything recorded stays on the phone. For Android and iPhone.",
 
@@ -629,9 +629,9 @@ const STATUS = {
         },
         {
           name: "Your places",
-          about: "Home, work, the gym or a friend's house: a circle on the map, made larger or smaller by dragging its edge.",
+          about: "Home, work, the gym or a friend's house: a circle on the map. A slider makes it as small as a house or as large as a part of town, and the map zooms along. A small place inside a large one is still found.",
           state: "built",
-          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only, before the new look."] },
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "On a simulated iPhone the size was set, but no place was saved."] },
         },
         {
           name: "Visits that count themselves",
@@ -854,7 +854,7 @@ const STATUS = {
     movement: "Your numbers: everything a day can be measured by, with the last seven days",
     gaps: "A made-up day with gaps: pink dots where nothing was recorded",
     places: "Places: where most time was spent glows, and the week in the colours of made-up places",
-    place: "One place: its circle to drag, its kind, and how long to stay before it counts",
+    place: "A new place: a slider for its size, its kind, and how long to stay before it counts",
     phone: "Phone: screen time and the most used apps",
     checkins: "Check-ins: the line of the day, with a mark where each question comes",
     checkin: "One check-in: the question, when to ask it, how to answer and on which days",
@@ -1080,6 +1080,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2027-01-02", text: "The size of a place has its own slider, wherever you make one, and a small place inside a large one counts." },
     { date: "2026-12-31", text: "The gym notices you: it offers the next workout when you arrive, and asks whether you are done when you leave." },
     { date: "2026-12-31", text: "Your gym is found from your workouts, and confirmed with one tap." },
     { date: "2026-12-31", text: "Hold the app’s icon to start the next workout, write in the diary, take today’s photo or add something." },
