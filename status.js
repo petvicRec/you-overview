@@ -46,6 +46,12 @@ const STATUS = {
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "passed" },
         },
         {
+          name: "Several things in one line",
+          about: "“Gym, two coffees and lunch with Tom” becomes three entries. You see each one before saving, and a tap leaves one out.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "The rules were tested there, the screen was not."] },
+        },
+        {
           name: "Counts what you already did",
           about: "“Ran 7 km” or “Drank 2 coffees” adds to your own goal or counter. What is over never becomes a plan, and who you were with is noted.",
           state: "built",
@@ -113,7 +119,7 @@ const STATUS = {
         },
         {
           name: "One question at a time",
-          about: "Whatever waits for you is a small stack of cards: did this happen, when did you stop, and from five in the afternoon how today is. Answer one and the next comes up. Empty means done.",
+          about: "Questions wait for the evening and come as a small stack of cards. Everything that was planned is on one card, ticked off already, so one tap answers it all. What the phone saw itself is not asked.",
           state: "built",
           tests: { unit: "partly", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -145,6 +151,12 @@ const STATUS = {
           about: "One line for each goal, with the seven days of the week and a button to add. A ring has one piece for each time.",
           state: "built",
           tests: { unit: ["partly", "Being on track or behind is covered."], emulator: "passed", phone: "not tested", iphone: "passed" },
+        },
+        {
+          name: "Put a day right from the list",
+          about: "Tap any day of the week in the list of goals, and it opens with a minus and a plus.",
+          state: "built",
+          tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
         {
           name: "Plus, minus and undo",
@@ -540,7 +552,7 @@ const STATUS = {
         },
         {
           name: "Who you were with",
-          about: "One tap on a face for any day. Those named in the plans of the day come first, and a page shows when you were last in touch.",
+          about: "One tap on a face for any day. Only those who are likely are offered, and a few letters find anybody else, a whole group of friends, or add somebody new.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -691,7 +703,7 @@ const STATUS = {
           name: "Steps",
           about: "Counts steps for each hour of the day.",
           state: "built",
-          tests: { unit: "passed", emulator: ["not tested", "The emulator has no step counter."], phone: ["not tested", "Real step counting has not been checked."], iphone: ["not tested", "Built. A simulated iPhone has no step counter."] },
+          tests: { unit: "passed", emulator: ["partly", "Reading the phone's own steps and putting wrong days right works. The emulator has no step counter."], phone: ["partly", "It counted far too many on one day. The fix has not been tried there yet."], iphone: ["not tested", "Built. A simulated iPhone has no step counter."] },
         },
         {
           name: "How you walk",
@@ -722,6 +734,12 @@ const STATUS = {
           about: "Steps, distance, screen, time at home, counters and mood, one row each with the last seven days. You see what goes together.",
           state: "built",
           tests: { unit: ["partly", "Comparing weeks is covered."], emulator: ["partly", "Looked at, but choosing a day from a chart was not tested."], phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "Compared with the same time of day",
+          about: "“Usually 8,900 by now”, and what today is likely to come to, instead of half a day against whole ones.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
         {
           name: "Daily step goal",
@@ -802,7 +820,7 @@ const STATUS = {
     {
       name: "Privacy and data", short: "Privacy", icon: "lock",
       level: "good",
-      best: "Nothing recorded is sent anywhere, updates keep everything, and a backup brings it all back.",
+      best: "Nothing recorded is sent anywhere, updates keep everything, and a backup makes itself every night.",
       weak: "A backup file is not locked.",
       summary: "Everything recorded stays on the phone. Each kind of tracking has its own switch.",
       pictures: ["lock", "settings"],
@@ -849,7 +867,13 @@ const STATUS = {
           state: "built",
           tests: { unit: "not tested", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
-        { name: "Locked backups", about: "A password on the file, and a reminder to save a new one.", state: "missing", size: "small" },
+        {
+          name: "A backup every night",
+          about: "Choose once where it goes, and it saves itself while the phone is charging. If a night fails, or nothing is saved yet, the app says so plainly.",
+          state: "built",
+          tests: { unit: ["partly", "When it warns is covered."], emulator: ["passed", "Nights were played through, one of them failing. Saving to Google Drive needs an account, so that was not tried."], phone: "not tested", iphone: ["partly", "Saves to a folder once a day, when the app is opened. The next day was not waited for."] },
+        },
+        { name: "Locked backups", about: "A password on the file.", state: "missing", size: "small" },
         {
           name: "App lock",
           about: "Opens with your fingerprint, face or the phone's code. It locks when you leave, or after a minute, and what you were writing is still there afterwards. Off until you turn it on. Notifications still show.",
@@ -1090,7 +1114,7 @@ const STATUS = {
       { name: "Kind to bad days", why: "“Ill” or “away” lets every goal wait, and a few spare days keep a run going. Broken runs make people quit." },
       { name: "Goals that fill themselves", why: "Workouts and places count by themselves already. A walk or a run should too." },
       { name: "The Sunday page", why: "Week in review and what makes a good day, in one place." },
-      { name: "Backups that are locked and make themselves", why: "They come before health, money and more about people. One lost phone should not end the story." },
+      { name: "Backups that are locked", why: "They already make themselves. This comes before health, money and more about people. One lost phone should not end the story." },
     ],
     later: [
       { name: "Home screen widget", why: "One tap for a goal, a counter or a mood, without opening the app." },
@@ -1162,7 +1186,6 @@ const STATUS = {
     { group: "Kind to bad days", name: "A small version of a goal", why: "Gym, or ten minutes of stretching. On a bad day the small one counts.", size: "medium" },
     { group: "Kind to bad days", name: "Welcome back", why: "After days away: no list of what was missed, only what the app kept for you, and one easy thing.", size: "small" },
     { group: "Kind to bad days", name: "You know this now", why: "A habit that has held for months moves to a shelf, and no longer has to be counted.", size: "small" },
-    { group: "Safe and yours", name: "A backup that makes itself", why: "Every night while charging, locked, in a folder you choose once. It speaks up only when something is wrong.", size: "medium", pick: true },
     { group: "Safe and yours", name: "A box for the attic", why: "Everything as plain pages, tables and photos that open in twenty years, without this app.", size: "medium" },
     { group: "Safe and yours", name: "Is everything all right?", why: "One small page with ticks: recording works, last backup last night, four hours missing on Tuesday.", size: "small" },
     { group: "Safe and yours", name: "A budget for interruptions", why: "You decide how often the app may speak in a day. What does not fit waits for the evening.", size: "small" },
@@ -1171,6 +1194,12 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2027-01-02", text: "The backup saves itself every night, and the app says so clearly if it could not." },
+    { date: "2027-01-02", text: "Fewer questions: they wait for the evening, several are answered with one tap, and what the phone saw itself is not asked." },
+    { date: "2027-01-02", text: "Several things in one line are kept apart: “Gym, two coffees and lunch with Tom” is three entries." },
+    { date: "2027-01-02", text: "Today is compared with the same time on other days, and any day of a goal can be put right from the list." },
+    { date: "2027-01-02", text: "Saying who you were with is quick with many people too: type a few letters, or take a whole group." },
+    { date: "2027-01-02", text: "Steps are checked against what a body can do, and can come from the phone's own count. Days with far too many are put right." },
     { date: "2027-01-02", text: "An event can say where it is. Being there counts it by itself, and otherwise the question comes with a guess." },
     { date: "2027-01-02", text: "Draw around any part of the city to see how much of it you have walked." },
     { date: "2027-01-02", text: "Your city lights up street by street as you walk it, at night and in 3D, and one button plays how it grew." },
@@ -1262,7 +1291,7 @@ const STATUS = {
   limits: [
     "Nothing has been checked on a real phone since the latest changes.",
     "Nobody has used the app for weeks at a time yet.",
-    "Backups are saved by hand and are not locked with a password.",
+    "Backups are not locked with a password.",
     "Android shows a permanent notification while location or steps are on.",
     "Website tracking works only in Chrome, cannot tell incognito tabs apart, and a Chrome update could break it.",
   ],
