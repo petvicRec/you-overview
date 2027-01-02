@@ -136,7 +136,7 @@ const STATUS = {
       features: [
         {
           name: "Time left, as a moon that gets thinner",
-          about: "The moon is full when a day, week or month begins, and a thin crescent at its end. It stands above all goals once, and the page of a goal says what it still takes.",
+          about: "The moon is full when a day, week or month begins, and a thin crescent at its end. It stands in the sky over the goals, and the page of a goal says what it still takes.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -148,13 +148,13 @@ const STATUS = {
         },
         {
           name: "Progress you can count",
-          about: "One line for each goal, with the seven days of the week and a button to add. A ring has one piece for each time.",
+          about: "Each goal is a tree that grows when you do it, and flowers in gold when it is reached. Tap the tree to add, hold it to take back. A goal's own page has a ring with one piece for each time.",
           state: "built",
           tests: { unit: ["partly", "Being on track or behind is covered."], emulator: "passed", phone: "not tested", iphone: "passed" },
         },
         {
-          name: "Put a day right from the list",
-          about: "Tap any day of the week in the list of goals, and it opens with a minus and a plus.",
+          name: "Put a day right",
+          about: "Tap any day of the week on the page of a goal, and it opens with a minus and a plus.",
           state: "built",
           tests: { unit: "not applicable", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
@@ -246,7 +246,7 @@ const STATUS = {
       features: [
         {
           name: "Counters",
-          about: "Coffees, push-ups, anything: today, in total, since when, and how often you changed it. Forgot one? Tap its day and add it there. No goal needed.",
+          about: "Coffees, push-ups, anything. Everything you had this week lies on the card: a cup for every coffee. Its page has today, in total, since when, and how often you changed it. Forgot one? Tap its day and add it there. No goal needed.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -300,7 +300,7 @@ const STATUS = {
         },
         {
           name: "Your best",
-          about: "The most you can lift per exercise, how it grows, goals for it, and which muscles you trained.",
+          about: "The most you can lift per exercise, how it grows, and goals for it. On the page of the gym your body shines where you trained in the last seven days.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -435,6 +435,12 @@ const STATUS = {
           about: "The list shows what you did on each day, always in the same order: places as a coloured line, steps, events, people, workouts, goals and counters. Scroll to compare your days.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "A page in a book",
+          about: "Open a day, and it is a printed page: your words or the day's own, its photos laid on the paper, and the day as a small painting of where you were under the sky of each hour.",
+          state: "built",
+          tests: { unit: "partly", emulator: ["passed", "With made-up photos."], phone: "not tested", iphone: ["partly", "Read, and written on. Without photos."] },
         },
         {
           name: "Written by the phone's own AI",
@@ -575,9 +581,9 @@ const STATUS = {
       features: [
         {
           name: "A globe to turn",
-          about: "Your countries glow on it. Turn it, come closer, tap one to open it. The flat map is one button away.",
+          about: "The earth from space, with your countries glowing on it and a ring for each part of the world. Turn it, come closer, tap one to open it. The flat map is one button away.",
           state: "built",
-          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Turning it works. Choosing a country was not tried."] },
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Turning it works, and the new look was seen. Choosing a country was not tried."] },
         },
         {
           name: "Country map",
@@ -637,7 +643,7 @@ const STATUS = {
       best: "Your own places, where visits count by themselves, and a city that lights up where you walked.",
       weak: "A first real drive had large gaps. The causes found are fixed, but that was not tried on a real road yet.",
       summary: "Where you went, how far, how many steps, and how often you are at your own places.",
-      pictures: ["streets", "zone", "lightup", "movement", "walking", "gaps", "places", "place"],
+      pictures: ["streets", "zone", "lightup", "movement", "steps", "walking", "gaps", "places", "place"],
       features: [
         {
           name: "Route and distance",
@@ -941,10 +947,10 @@ const STATUS = {
     add: "Adding: one line for anything, or six buttons to choose from",
     tour: "Tour: one thing to play with, a line about it, and one button",
     voice: "Speaking: only the waves of your voice, until you are done",
-    you: "You: the gym with its next workout at the top, then people, your numbers, places and the world, with made-up data",
+    you: "You: a room in which everything recorded is a thing to tap, and which turns dark in the evening, with made-up data",
     today: "Today: your path on the map with your steps on it, one question at a time, and goals to tap",
     calm: "Today in the morning: the path so far",
-    goals: "Goals: one line for each, with the days of the week, and below them counters and what it is time to do again",
+    goals: "Goals: a garden in which every goal is a tree that grows when you do it, and flowers in gold when it is reached",
     play: "The day played again: a small car on the way to the gym, and the whole day as a line below",
     lock: "The locked app",
     film: "The end of a video to share: the whole way of the day, with home left out",
@@ -954,8 +960,8 @@ const STATUS = {
     agenda: "Calendar: a list of what is coming up",
     month: "Calendar: a month with a word for what is special, and the chosen day below",
     diary: "Diary: today so far, told by the app itself, and a small face for the mood of every day",
-    day: "One day of the diary: the words as its title, the figures, and the places with what was done there",
-    world: "World: a globe to turn, green where you have been and yellow where you want to go",
+    day: "One day of the diary as a page in a book, with drawn photos and made-up data",
+    world: "World: the earth from space, green where you have been and yellow where you want to go, with made-up countries",
     states: "The United States: each state marked on its own",
     movement: "Your numbers: everything a day can be measured by, with the last seven days",
     gaps: "A made-up day with gaps: pink dots where nothing was recorded",
@@ -968,7 +974,7 @@ const STATUS = {
     answer: "Answering: a small card over whatever is on screen, to write or speak",
     journey: "A journey: drag between the first day and now, and what changed in numbers",
     atgym: "At the gym: the workout whose turn it is, one tap away",
-    gym: "The gym: the days of this week, routines, the way to its journey and place, and muscles trained",
+    gym: "The gym: your body shines where you trained, and the next workout is one large button, with made-up data",
     workout: "A workout: sets to tick off, the rest timer, and a new best",
     street: "Things to do: a street where every house is a day, and a wall of posters",
     event: "One event: a poster, when, where and what it costs",
@@ -978,7 +984,7 @@ const STATUS = {
     family: "People: the way from you to a cousin lit up in the family tree, with made-up people",
     friends: "People: the family tree with bubbles of friends below it, with made-up people",
     goalform: "A goal is a sentence: tap a blue word to change it",
-    counters: "Counters: a large number, the last seven days and a large plus",
+    counters: "Counters: everything of this week lies on the card, with made-up data",
     yesno: "A yes-or-no counter: on how many of each weekday it was a yes, and the month, with made-up data",
     daybyday: "The diary's list: what was done on each day, in the same order every day, with made-up data",
     streets: "The streets you walked at night in 3D, lit from amber to white, with made-up walks",
@@ -987,6 +993,7 @@ const STATUS = {
     where: "Where an event is: your places, a new one, and a switch to count every visit for the goal",
     lightup: "Light it up: the same city on a day months ago, with fewer streets lit, with made-up walks",
     sleep: "Sleep: the last night as the way of the moon, and all nights above each other, with made-up data",
+    steps: "Steps: every hour of the day is a hill, and the sloth stands where you are now, with made-up data",
     walking: "How you walk: an average day as a clock, and every hour of the week, with made-up data",
     near: "People: the closer somebody is, the more lately you were together, with made-up people",
     person: "One person: every day together, the next plan and the birthday",
@@ -1194,6 +1201,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2027-01-02", text: "Seven pages have a new look: goals are a garden, You is a room, the steps of a day are hills, the world is seen from space, the gym shows your body, counters show what you had, and a day in the diary is a page in a book." },
     { date: "2027-01-02", text: "The backup saves itself every night, and the app says so clearly if it could not." },
     { date: "2027-01-02", text: "Fewer questions: they wait for the evening, several are answered with one tap, and what the phone saw itself is not asked." },
     { date: "2027-01-02", text: "Several things in one line are kept apart: “Gym, two coffees and lunch with Tom” is three entries." },
