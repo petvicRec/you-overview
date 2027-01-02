@@ -178,7 +178,7 @@ const STATUS = {
         },
         {
           name: "Plans and places count by themselves",
-          about: "“Read 21:00” counts for the reading goal once you say it happened. Being at the gym is offered for the gym goal, and the goal lists what counts for it.",
+          about: "“Read 21:00” counts for the reading goal once you say it happened, or by itself if you were at its place. Being at the gym is offered for the gym goal, and the goal lists what counts for it.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "not tested" },
         },
@@ -300,7 +300,7 @@ const STATUS = {
       best: "Planning is one tap or one line, with a short form that opens only what you need.",
       weak: "No events over several days, and nothing from calendars you already use.",
       summary: "What you have planned, by day, week, month or as a list, with colours, repeats and reminders.",
-      pictures: ["week", "agenda", "month"],
+      pictures: ["week", "where", "guess", "agenda", "month"],
       features: [
         {
           name: "Day, week and month",
@@ -345,6 +345,18 @@ const STATUS = {
           tests: { unit: "passed", emulator: ["passed", "A real notification arrived on time."], phone: "not tested", iphone: "passed" },
         },
         {
+          name: "Where an event is",
+          about: "One of your places, or a new one put on the map without leaving the form. Being there while it is planned counts it, also for its goal.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "passed" },
+        },
+        {
+          name: "A question with a guess",
+          about: "“You were at home. So it did not happen?” The question after a plan says where you were, and the likely answer is the large button.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "passed" },
+        },
+        {
           name: "Now and next",
           about: "Shows what is on now and what comes after it.",
           state: "built",
@@ -358,7 +370,7 @@ const STATUS = {
         },
         { name: "Events over several days", about: "A trip has to be entered once for each day.", state: "missing", size: "medium" },
         { name: "Search", about: "Finding when something was, or will be.", state: "missing", size: "small" },
-        { name: "Place of an event", about: "Where it is, with a tap to open the way there.", state: "missing", size: "small" },
+        { name: "The way to an event", about: "A tap that opens how to get to its place, and when to leave.", state: "missing", size: "small" },
         { name: "Every second week, or chosen days", about: "Repeats are daily, on weekdays, weekly, monthly or yearly.", state: "missing", size: "small" },
         { name: "Whole names in the week view", about: "Names now wrap and shrink, but three events at the same time still show only a letter or two.", state: "missing", size: "small" },
         { name: "Events from other calendars", about: "Showing what is already in the phone's own calendar.", state: "missing", size: "medium" },
@@ -470,7 +482,7 @@ const STATUS = {
           name: "Only what really happened",
           about: "A plan is told as a plan until something shows that it took place, or you say so with one tap.",
           state: "built",
-          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "What happened is told. Answering was not tried."] },
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: "passed" },
         },
         {
           name: "Diary search",
@@ -947,6 +959,8 @@ const STATUS = {
     daybyday: "The diary's list: what was done on each day, in the same order every day, with made-up data",
     streets: "The streets you walked at night in 3D, lit from amber to white, with made-up walks",
     zone: "A zone drawn with a finger: 35% of its streets walked, and those still to walk in blue, with made-up walks",
+    guess: "After a plan, the question says where you were and has the likely answer as the large button, with made-up data",
+    where: "Where an event is: your places, a new one, and a switch to count every visit for the goal",
     lightup: "Light it up: the same city on a day months ago, with fewer streets lit, with made-up walks",
     sleep: "Sleep: the last night as the way of the moon, and all nights above each other, with made-up data",
     walking: "How you walk: an average day as a clock, and every hour of the week, with made-up data",
@@ -1023,6 +1037,7 @@ const STATUS = {
       { from: "People", to: "Diary", how: "Who you were with." },
       { from: "People", to: "Goals", how: "“Call a friend” knows which friend." },
       { from: "Calendar", to: "Goals", how: "A plan that happened counts for its goal." },
+      { from: "Places", to: "Calendar", how: "Being at the place of a plan says that it happened." },
       { from: "Calendar", to: "People", how: "“Dinner with Anna” could know who Anna is.", state: "missing" },
       { from: "Places", to: "World", how: "A new country could be suggested when you are there.", state: "missing" },
       { from: "World", to: "Diary", how: "A trip could collect its days and photos.", state: "missing" },
@@ -1156,6 +1171,7 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2027-01-02", text: "An event can say where it is. Being there counts it by itself, and otherwise the question comes with a guess." },
     { date: "2027-01-02", text: "Draw around any part of the city to see how much of it you have walked." },
     { date: "2027-01-02", text: "Your city lights up street by street as you walk it, at night and in 3D, and one button plays how it grew." },
     { date: "2027-01-02", text: "Your nights work themselves out, and if you like, the app asks in the morning when you woke up." },
