@@ -18,7 +18,7 @@ const LIFE = {
     text: "An average day, and what the app knows of it",
     source: ["US time use survey, 2025", "https://www.bls.gov/news.release/atus.nr0.htm"],
     parts: [
-      { name: "Sleep", hours: 9.03, known: "no", note: "Nothing yet. The largest gap." },
+      { name: "Sleep", hours: 9.03, known: "yes", note: "When it began and ended, from when the phone rests. Not how deep." },
       { name: "Free time and sport", hours: 5.16, known: "some", note: "Workouts, walks, outings and phone time. Not television, books, music or hobbies." },
       { name: "Household", hours: 1.99, known: "some", note: "Only what you keep under Last time." },
       { name: "Eating and drinking", hours: 1.21, known: "some", note: "Only counters, such as coffees." },
@@ -28,8 +28,8 @@ const LIFE = {
 
   areas: [
     { name: "Sleep and rest", asks: "Why am I tired?", things: [
-      ["When you fell asleep and woke up", "self", "could", "The missing third of the day. Worked out from the last and first use of the phone, and shown as “about”.", "In a small study such estimates were off by 24 minutes for students and 53 for working mothers."],
-      ["How steady your nights are", "self", "could", "Two weeks of nights under each other show at once whether they line up."],
+      ["When you fell asleep and woke up", "self", "now", "A third of the day. Worked out from the last and first use of the phone.", "In a small study such estimates were off by 24 minutes for students and 53 for working mothers."],
+      ["How steady your nights are", "self", "now", "Weeks of nights under each other show at once whether they line up."],
       ["Sleep measured by a watch or ring", "device", "could", "More exact than the phone alone, with waking up in between."],
       ["The phone in bed", "self", "could", "Minutes between lying down and putting it away."],
       ["Alarm, and when you really got up", "self", "could", "How long mornings take."],
@@ -148,7 +148,7 @@ const LIFE = {
       ["Countries from old photos", "self", "could", "Your photos know when and where. Years fill up in a minute."],
       ["Old places from Google Maps", "self", "could", "One file, and the diary reaches back for years."],
       ["Cities and regions", "self", "could", "Finer than countries."],
-      ["Streets you have walked", "self", "could", "Your own city lights up, street by street."],
+      ["Streets you have walked", "self", "now", "Your own city lights up, street by street."],
       ["Flights and train rides", "photo", "could", "From the ticket you share with the app."],
       ["Time outdoors", "self", "could", "Parks, walks and rides together."],
       ["Waiting and delays", "self", "could", "Mostly good for a laugh in December."],
@@ -202,7 +202,6 @@ const LIFE = {
 
   // What to add first. Chosen because it fills itself or takes one tap, happens on most days, and helps the most other parts.
   first: [
-    { name: "Your nights", size: "medium", how: "self", why: "A third of life, on every day, with nothing to do for it. Mood, training and coffee only make sense next to it.", opens: ["Diary", "Mood", "Gym", "Sunday page"] },
     { name: "What was different today", size: "small", how: "tap", why: "Six small marks, offered only on days that stand out: ill, visitors, travelling, drinks, stress, bad night. “Ill” also lets goals wait.", opens: ["Mood", "Goals", "Sunday page"] },
     { name: "Photos you took anyway", size: "medium", how: "self", why: "They are on the phone already and make every page of the diary worth opening.", opens: ["Diary", "World", "People"] },
     { name: "Walk, bike, car or train", size: "medium", how: "self", why: "Walks and rides then count for goals by themselves, and the day tells how you got there.", opens: ["Goals", "Places", "Diary"] },
@@ -216,7 +215,7 @@ const LIFE = {
   worth: [
     { name: "You reach more of what you set out to do", sure: "well shown", about: "Across 138 experiments with almost 20,000 people, those who were helped to follow their progress reached their goals more often. Writing it down made it stronger.", app: "Rings, history, and goals that count themselves.", source: ["Harkin and others, 2016", "https://eprints.whiterose.ac.uk/id/eprint/87431/"] },
     { name: "Old days turn into gifts", sure: "some", about: "Students who opened a time capsule of ordinary things enjoyed it more than they had expected, most of all the plain everyday parts.", app: "Every day keeps itself, also the boring ones. They should come back more often.", source: ["Zhang and others, 2014", "https://www.psychologicalscience.org/news/releases/rediscovering-our-mundane-moments-brings-us-unexpected-pleasure.html"] },
-    { name: "You see what a day really does to you", sure: "some", about: "In 5 million nights of about 21,000 people with a wristband, more drinks meant a higher pulse, shorter sleep and less movement the next day. The figures come from the maker’s own users.", app: "Needs your nights first. Then one sentence, with the number of days behind it.", source: ["PLOS Digital Health, 2026", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12970902/"] },
+    { name: "You see what a day really does to you", sure: "some", about: "In 5 million nights of about 21,000 people with a wristband, more drinks meant a higher pulse, shorter sleep and less movement the next day. The figures come from the maker’s own users.", app: "Nights next to what you did the day before, each with the number of nights behind it.", source: ["PLOS Digital Health, 2026", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12970902/"] },
     { name: "The people you love stay close", sure: "only linked", about: "In 148 studies with 300,000 people, those with stronger ties were 50% more likely to be alive years later. That is a link, not proof of a cause.", app: "Whom you met, and a small reason to write to somebody.", source: ["Holt-Lunstad and others, 2010", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2910600/"] },
     { name: "Steadier nights", sure: "only linked", about: "In about 61,000 people, how regular their sleep was told more about living long than how many hours they slept.", app: "Show how your nights line up. Never call one bad.", source: ["Windred and others, UK Biobank", "https://www.ukbiobank.ac.uk/publications/sleep-regularity-is-a-stronger-predictor-of-mortality-risk-than-sleep-duration-a-prospective-cohort-study/"] },
     { name: "A better talk with the doctor", sure: "some", about: "62 people kept a headache diary on their phone for about three months. It showed possible triggers more often than their memory did.", app: "One page for the doctor: what, how often, and since when.", source: ["PLOS ONE, 2016", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4764678/"] },
@@ -238,7 +237,7 @@ const LIFE = {
 
   // What using it could feel like. there: true if it works today.
   moments: [
-    { when: "Morning", takes: "10 seconds", items: [["What is on today, and what comes first", true], ["“Asleep about 23:40 to 7:10”", false], ["A year ago today, if there was something", true]] },
+    { when: "Morning", takes: "10 seconds", items: [["What is on today, and what comes first", true], ["“Asleep 23:40 to 7:10”", true], ["A year ago today, if there was something", true]] },
     { when: "During the day", takes: "Nothing", items: [["Places, steps and phone time by themselves", true], ["A walk or a ride counts for its goal", false], ["One line when you want to add something", true]] },
     { when: "Evening", takes: "20 seconds", items: [["The day has written itself. A face, and done", true], ["Tap who was there", true], ["A mark if something was different", false]] },
     { when: "Sunday", takes: "3 minutes", items: [["The week on one page, with three photos to keep", false], ["One thing that seems to do you good, with the days behind it", false], ["The free evenings of the coming week", false]] },

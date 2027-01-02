@@ -65,7 +65,7 @@ const STATUS = {
         },
         {
           name: "Tour with things to try",
-          about: "Everything the app does on 17 pages, like a story: one thing to play with, a line or two and one button. Swipe for the next one. Nothing done there is saved.",
+          about: "Everything the app does on 19 pages, like a story: one thing to play with, a line or two and one button. Swipe for the next one. Nothing done there is saved.",
           state: "built",
           tests: { unit: "partly", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only, before the new look."] },
         },
@@ -610,10 +610,10 @@ const STATUS = {
     {
       name: "Movement", icon: "route",
       level: "early",
-      best: "Your own places, where visits count by themselves.",
+      best: "Your own places, where visits count by themselves, and a city that lights up where you walked.",
       weak: "A first real drive had large gaps. The causes found are fixed, but that was not tried on a real road yet.",
       summary: "Where you went, how far, how many steps, and how often you are at your own places.",
-      pictures: ["movement", "walking", "gaps", "places", "place"],
+      pictures: ["streets", "zone", "lightup", "movement", "walking", "gaps", "places", "place"],
       features: [
         {
           name: "Route and distance",
@@ -688,6 +688,18 @@ const STATUS = {
           tests: { unit: "passed", emulator: ["passed", "With a made-up year of steps and positions."], phone: ["not tested", "Not seen with real steps yet."], iphone: ["partly", "Looked at only, with made-up data."] },
         },
         {
+          name: "Streets you have walked",
+          about: "The city you are in, at night and in 3D. Every street you walked along is lit, and the more often, the brighter. One button plays how it grew. It shows what is still dark nearby and how much of each part of town is lit. Your way is never sent.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With 150 days of made-up walks along real streets, also without internet and with the map turned off."], phone: ["not tested", "Real positions are less exact, so some streets may light up wrongly or not at all."], iphone: ["partly", "With the same walks. Without internet was not tried there."] },
+        },
+        {
+          name: "How much of a zone you walked",
+          about: "Draw around any part of the city with a finger, or tap a neighbourhood, and see what share of its streets you walked and which are still to walk. A zone can be kept, to watch it fill up.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With the same made-up walks, from a few streets to 150 km of them."], phone: "not tested", iphone: ["passed", "One drawn zone, with the same walks."] },
+        },
+        {
           name: "Street map",
           about: "Shows the day's route and stops on a street map of the world.",
           state: "built",
@@ -714,6 +726,40 @@ const STATUS = {
         { name: "Find a place by its address", about: "Would ask a server, so for now places are chosen on the map only.", state: "missing", size: "small" },
         { name: "Walking, cycling or driving", about: "All movement counts as the same kind of distance.", state: "missing", size: "large" },
         { name: "Correct a route", about: "A wrong reading cannot be removed on its own.", state: "missing", size: "medium" },
+      ],
+    },
+    {
+      name: "Sleep", icon: "moon",
+      level: "early",
+      best: "Your nights work themselves out, from when the phone rests.",
+      weak: "Not compared with real nights yet, and an iPhone only knows it roughly, from steps.",
+      summary: "When you fell asleep and woke up, without doing anything for it, and how steady your nights are.",
+      pictures: ["sleep"],
+      features: [
+        {
+          name: "Your nights, by themselves",
+          about: "The longest rest of the phone is the night, or of your steps. A look at the phone at night does not end it. Any night can be corrected.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With a made-up year of phone use."], phone: ["not tested", "Not compared with real nights yet."], iphone: ["partly", "Looked at only, with made-up data."] },
+        },
+        {
+          name: "Asking when you woke up",
+          about: "If you like, one question in the morning with one tap to answer it. You choose whether it comes after you first use the phone or at a set time, and on which days. Falling asleep is never asked about.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["partly", "It came and its buttons worked. Waiting for a real morning was not tried."], phone: "not tested", iphone: ["partly", "The example arrived. A real morning was not tried."] },
+        },
+        {
+          name: "How steady your nights are",
+          about: "All nights above each other for four weeks, three months or a year, what is usual for you, and how much later weekends are. No score.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only, with made-up data."] },
+        },
+        {
+          name: "What goes with it",
+          about: "Counters, workouts and moods that go along with longer or shorter nights, only when there are enough of them. It says what goes together, not why.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With made-up data."], phone: "not tested", iphone: "not tested" },
+        },
       ],
     },
     {
@@ -771,7 +817,7 @@ const STATUS = {
           name: "Safe updates",
           about: "Updating the app keeps everything recorded with an older version.",
           state: "built",
-          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all eleven older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: ["passed", "From the previous version of the stored data. Every value was unchanged."] },
+          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all twelve older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: ["passed", "From the previous version of the stored data. Every value was unchanged."] },
         },
         {
           name: "Ready for years of data",
@@ -899,6 +945,10 @@ const STATUS = {
     counters: "Counters: a large number, the last seven days and a large plus",
     yesno: "A yes-or-no counter: on how many of each weekday it was a yes, and the month, with made-up data",
     daybyday: "The diary's list: what was done on each day, in the same order every day, with made-up data",
+    streets: "The streets you walked at night in 3D, lit from amber to white, with made-up walks",
+    zone: "A zone drawn with a finger: 35% of its streets walked, and those still to walk in blue, with made-up walks",
+    lightup: "Light it up: the same city on a day months ago, with fewer streets lit, with made-up walks",
+    sleep: "Sleep: the last night as the way of the moon, and all nights above each other, with made-up data",
     walking: "How you walk: an average day as a clock, and every hour of the week, with made-up data",
     near: "People: the closer somebody is, the more lately you were together, with made-up people",
     person: "One person: every day together, the next plan and the birthday",
@@ -906,15 +956,15 @@ const STATUS = {
   },
 
   // The pictures at the top.
-  shelf: ["street", "today", "diary", "workout", "world"],
+  shelf: ["streets", "today", "sleep", "diary", "world"],
 
   // Strong and weak sides of the app as a whole.
   verdict: {
     strong: [
-      { name: "It fills itself", why: "Ten other parts fill the diary: places, steps, workouts, plans and more. You only add words if you like." },
+      { name: "It fills itself", why: "Eleven other parts fill the diary: nights, places, steps, workouts, plans and more. You only add words if you like." },
       { name: "Adding is one line", why: "Plans, goals, counters, last times, diary and countries, written or spoken the way you would say it." },
       { name: "Goals and the gym", why: "The deepest parts. Workouts and visits count by themselves, and every goal says how it is going." },
-      { name: "Your data is safe", why: "Eleven older versions were updated with every value kept, and a backup brought everything back after a reinstall." },
+      { name: "Your data is safe", why: "Twelve older versions were updated with every value kept, and a backup brought everything back after a reinstall." },
       { name: "Private by design", why: "No account and no server. Even the phone's AI and speech work without sending anything." },
     ],
     weak: [
@@ -931,7 +981,7 @@ const STATUS = {
   together: {
     homes: { "Add line": "Today", "Check-ins": "Diary", "Gym": "Counters, journeys and gym", "Counters": "Counters, journeys and gym", "Journeys": "Counters, journeys and gym", "Last time": "Counters, journeys and gym", "Photo of the day": "Diary", "Places": "Movement", "Steps": "Movement" },
     columns: [
-      { name: "What goes in", parts: ["Add line", "Things to do", "Check-ins", "Gym", "Places", "Steps", "Phone use"] },
+      { name: "What goes in", parts: ["Add line", "Things to do", "Check-ins", "Gym", "Places", "Steps", "Phone use", "Sleep"] },
       { name: "What is kept", parts: ["Calendar", "Last time", "Counters", "Goals", "Photo of the day", "World", "People"] },
       { name: "Where it comes together", parts: ["Today", "Journeys", "Diary"] },
     ],
@@ -952,6 +1002,7 @@ const STATUS = {
       { from: "Places", to: "Today", how: "The path of the day on a map, and behind it every place in the order you were there." },
       { from: "Steps", to: "Today", how: "Steps and distance, and the steps by hour." },
       { from: "Steps", to: "Diary", how: "Each day keeps its steps and distance." },
+      { from: "Sleep", to: "Diary", how: "The night is the first line of each day." },
       { from: "Phone use", to: "Today", how: "Screen time of the day." },
       { from: "Phone use", to: "Diary", how: "Each day keeps its screen time." },
       { from: "Check-ins", to: "Photo of the day", how: "The question for a photo is a check-in, with its own hours." },
@@ -1021,7 +1072,6 @@ const STATUS = {
       { name: "A week on a real phone", why: "Steps, route, cameras and battery use can only be judged there. Everything below also needs real days to work with." },
     ],
     next: [
-      { name: "Your nights", why: "Worked out by the phone, about right, with nothing to do for it. The largest part of a day the app does not know." },
       { name: "Kind to bad days", why: "“Ill” or “away” lets every goal wait, and a few spare days keep a run going. Broken runs make people quit." },
       { name: "Goals that fill themselves", why: "Workouts and places count by themselves already. A walk or a run should too." },
       { name: "The Sunday page", why: "Week in review and what makes a good day, in one place." },
@@ -1077,7 +1127,6 @@ const STATUS = {
     { group: "What you love", name: "Songs of the day", why: "Each day keeps what you listened to, and a year has its soundtrack.", size: "medium" },
     { group: "What you love", name: "Favourite places", why: "Cafés, parks and viewpoints you go back to, with a word of your own.", size: "medium" },
     { group: "The world", name: "Trip pages", why: "A country, its days, the route, photos and diary together.", size: "large" },
-    { group: "The world", name: "Streets you have walked", why: "Your own city lights up, street by street.", size: "medium" },
     { group: "Money and home", name: "Say what you spent", why: "“Lunch 14”, kept with the day. A normal week, and no budget.", size: "small" },
     { group: "Money and home", name: "What you pay every month", why: "Subscriptions, and a question before one renews.", size: "small" },
     { group: "Money and home", name: "Dates that run out", why: "A photo of a passport or guarantee, and a reminder in time.", size: "medium" },
@@ -1107,6 +1156,9 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2027-01-02", text: "Draw around any part of the city to see how much of it you have walked." },
+    { date: "2027-01-02", text: "Your city lights up street by street as you walk it, at night and in 3D, and one button plays how it grew." },
+    { date: "2027-01-02", text: "Your nights work themselves out, and if you like, the app asks in the morning when you woke up." },
     { date: "2027-01-02", text: "The diary shows day after day what you did: places, steps, goals, counters and people, in the same order every day." },
     { date: "2027-01-02", text: "Nothing asks how today is before five in the afternoon." },
     { date: "2027-01-02", text: "Hours at one place are one stay, also when the phone was asleep, and on Android the app now looks by itself every ten minutes." },
