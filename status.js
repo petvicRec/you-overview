@@ -113,7 +113,7 @@ const STATUS = {
         },
         {
           name: "One question at a time",
-          about: "Whatever waits for you is a small stack of cards: did this happen, when did you stop, how is today. Answer one and the next comes up. Empty means done.",
+          about: "Whatever waits for you is a small stack of cards: did this happen, when did you stop, and from five in the afternoon how today is. Answer one and the next comes up. Empty means done.",
           state: "built",
           tests: { unit: "partly", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -230,11 +230,17 @@ const STATUS = {
       best: "The app notices the gym: it offers the next workout when you arrive, and asks whether you are done when you leave.",
       weak: "No whole workout has been logged in a real gym yet.",
       summary: "Count anything you like, follow something big over months with photos, and log your workouts.",
-      pictures: ["atgym", "gym", "workout", "counters", "lasttime", "journey"],
+      pictures: ["atgym", "gym", "workout", "counters", "yesno", "lasttime", "journey"],
       features: [
         {
           name: "Counters",
           about: "Coffees, push-ups, anything: today, in total, since when, and how often you changed it. Forgot one? Tap its day and add it there. No goal needed.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
+        },
+        {
+          name: "Yes or no",
+          about: "For what only matters once a day, such as sweets: was there any, or not. It never asks. Its page shows on which weekdays it is a yes most, and a month in which a tap changes any day.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
@@ -392,13 +398,19 @@ const STATUS = {
       best: "Every day fills itself from the rest of the app, even if you write nothing.",
       weak: "The version written by the phone's AI was never tried for real.",
       summary: "Every day fills itself with what happened. Add a line about what you did or how you feel, asked at the times you choose, and your moods become a pattern you can see.",
-      pictures: ["diary", "day", "moments", "checkins", "checkin", "popup", "answer"],
+      pictures: ["diary", "daybyday", "day", "moments", "checkins", "checkin", "popup", "answer"],
       features: [
         {
           name: "The day writes itself",
           about: "Every day is there without writing: your sentence or a few of the app's as the title, the figures, the day as one bar, and the places with what you did there.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only, on a simulated iPhone."] },
+        },
+        {
+          name: "Day after day",
+          about: "The list shows what you did on each day, always in the same order: places as a coloured line, steps, events, people, workouts, goals and counters. Scroll to compare your days.",
+          state: "built",
+          tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["partly", "Looked at only."] },
         },
         {
           name: "Written by the phone's own AI",
@@ -601,7 +613,7 @@ const STATUS = {
       best: "Your own places, where visits count by themselves.",
       weak: "A first real drive had large gaps. The causes found are fixed, but that was not tried on a real road yet.",
       summary: "Where you went, how far, how many steps, and how often you are at your own places.",
-      pictures: ["movement", "gaps", "places", "place"],
+      pictures: ["movement", "walking", "gaps", "places", "place"],
       features: [
         {
           name: "Route and distance",
@@ -614,6 +626,12 @@ const STATUS = {
           about: "Where nothing was recorded, pink dots go straight across, on the map, in the player and in videos. The distance then says that it is only about right.",
           state: "built",
           tests: { unit: "passed", emulator: "passed", phone: "not tested", iphone: ["not tested", "The same code as on Android."] },
+        },
+        {
+          name: "No gaps while the phone sleeps",
+          about: "A phone that lies still holds back its position. Every ten minutes the app looks by itself, and a stay at home is one stay, not three.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["partly", "Works there with a stand-in for the motion sensor, which an emulator does not have."], phone: ["not tested", "Needs some real days."], iphone: "not applicable" },
         },
         {
           name: "Stops",
@@ -662,6 +680,12 @@ const STATUS = {
           about: "Counts steps for each hour of the day.",
           state: "built",
           tests: { unit: "passed", emulator: ["not tested", "The emulator has no step counter."], phone: ["not tested", "Real step counting has not been checked."], iphone: ["not tested", "Built. A simulated iPhone has no step counter."] },
+        },
+        {
+          name: "How you walk",
+          about: "When you usually walk, as a clock of the day and hour by hour through the week. How long your walks are, the ways you walk most, and where your steps are.",
+          state: "built",
+          tests: { unit: "passed", emulator: ["passed", "With a made-up year of steps and positions."], phone: ["not tested", "Not seen with real steps yet."], iphone: ["partly", "Looked at only, with made-up data."] },
         },
         {
           name: "Street map",
@@ -747,7 +771,7 @@ const STATUS = {
           name: "Safe updates",
           about: "Updating the app keeps everything recorded with an older version.",
           state: "built",
-          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all nine older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: ["passed", "From the previous version of the stored data. Every value was unchanged."] },
+          tests: { unit: ["partly", "The stored names are guarded."], emulator: ["passed", "Updating from all eleven older versions of the stored data worked. Every value was compared and unchanged."], phone: "not tested", iphone: ["passed", "From the previous version of the stored data. Every value was unchanged."] },
         },
         {
           name: "Ready for years of data",
@@ -873,6 +897,9 @@ const STATUS = {
     friends: "People: the family tree with bubbles of friends below it, with made-up people",
     goalform: "A goal is a sentence: tap a blue word to change it",
     counters: "Counters: a large number, the last seven days and a large plus",
+    yesno: "A yes-or-no counter: on how many of each weekday it was a yes, and the month, with made-up data",
+    daybyday: "The diary's list: what was done on each day, in the same order every day, with made-up data",
+    walking: "How you walk: an average day as a clock, and every hour of the week, with made-up data",
     near: "People: the closer somebody is, the more lately you were together, with made-up people",
     person: "One person: every day together, the next plan and the birthday",
     settings: "Settings: what is not recording comes first, with a button that fixes it",
@@ -887,7 +914,7 @@ const STATUS = {
       { name: "It fills itself", why: "Ten other parts fill the diary: places, steps, workouts, plans and more. You only add words if you like." },
       { name: "Adding is one line", why: "Plans, goals, counters, last times, diary and countries, written or spoken the way you would say it." },
       { name: "Goals and the gym", why: "The deepest parts. Workouts and visits count by themselves, and every goal says how it is going." },
-      { name: "Your data is safe", why: "Nine older versions were updated with every value kept, and a backup brought everything back after a reinstall." },
+      { name: "Your data is safe", why: "Eleven older versions were updated with every value kept, and a backup brought everything back after a reinstall." },
       { name: "Private by design", why: "No account and no server. Even the phone's AI and speech work without sending anything." },
     ],
     weak: [
@@ -1080,6 +1107,11 @@ const STATUS = {
 
   // Newest first.
   changes: [
+    { date: "2027-01-02", text: "The diary shows day after day what you did: places, steps, goals, counters and people, in the same order every day." },
+    { date: "2027-01-02", text: "Nothing asks how today is before five in the afternoon." },
+    { date: "2027-01-02", text: "Hours at one place are one stay, also when the phone was asleep, and on Android the app now looks by itself every ten minutes." },
+    { date: "2027-01-02", text: "Steps show how you walk: at which hours, for how long, which ways, and where." },
+    { date: "2027-01-02", text: "A counter can be only yes or no for each day, and shows on which weekdays it is a yes most." },
     { date: "2027-01-02", text: "The size of a place has its own slider, wherever you make one, and a small place inside a large one counts." },
     { date: "2026-12-31", text: "The gym notices you: it offers the next workout when you arrive, and asks whether you are done when you leave." },
     { date: "2026-12-31", text: "Your gym is found from your workouts, and confirmed with one tap." },
